@@ -37,6 +37,9 @@
   .orb{font-family:'Orbitron',monospace; letter-spacing:0.02em;}
   .zkgn{font-family:'Zen Kaku Gothic New',sans-serif;}
   #app{padding-bottom:96px; max-width:520px; margin:0 auto;}
+  /* Netlify無料プランの「Powered by Netlify」バッジ(約60px)を避ける。.netlify.app で開いたときだけ有効 */
+  html.on-netlify #app{padding-bottom:calc(96px + 60px + env(safe-area-inset-bottom,0px));}
+  html.on-netlify nav{bottom:calc(70px + env(safe-area-inset-bottom,0px));}
   header{padding:22px 18px 8px; display:flex; align-items:center; gap:10px;}
   header h1{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:1.25rem; margin:0; letter-spacing:0.02em;}
   header h1 .gold{background:linear-gradient(135deg,#f6d98c,#d9a33c); -webkit-background-clip:text; background-clip:text; color:transparent;}
@@ -190,6 +193,7 @@
 </style>
 </head>
 <body>
+<script>try{ if(/\.netlify\.app$/i.test(location.hostname)) document.documentElement.classList.add("on-netlify"); }catch(e){}</script>
 <div id="app">
   <header>
     <h1>サラリーマン<span class="gold">パチ太郎</span></h1>
