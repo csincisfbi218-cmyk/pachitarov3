@@ -1,6 +1,6 @@
 // サラリーマンパチ太郎 service worker — オフライン起動用
 // 画面や機能を更新したら CACHE のバージョン文字列を変えてください
-const CACHE = 'pachitaro-v18';
+const CACHE = 'pachitaro-v24';
 const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

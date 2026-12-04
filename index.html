@@ -218,6 +218,7 @@ function normalizeStores(list){
     const fix={};
     if(o.slotRate==null || !(Number(o.slotRate)>0)) fix.slotRate=20;
     if(o.slotLend==null || !(Number(o.slotLend)>0)) fix.slotLend=50;
+    if(o.evRule!=="rate" && o.evRule!=="model") fix.evRule="model";
     if(o.ballsPer1000==null || !(Number(o.ballsPer1000)>0)) fix.ballsPer1000=250;
     return Object.keys(fix).length ? Object.assign({}, o, fix) : o;
   });
@@ -258,13 +259,13 @@ let state = {
   // stores tab
   showStoreForm:false,
   editingStoreId:null,
-  stf:{name:"",isEqual:true,exchangeRate:"4",slotRate:"20",slotUnit:"yen",slotLend:"50",ballsPer1000:"250",stockBalance:""},
+  stf:{name:"",isEqual:true,exchangeRate:"4",slotRate:"20",slotUnit:"yen",slotLend:"50",ballsPer1000:"250",evRule:"model",stockBalance:""},
   // calc tab
   calcModelId:"",
   calcCash:"",calcStock:"",calcWin:"",calcRotations:"",calcCashAsStock:false,
   simpleCalcShow:false, simpleDisplay:"0", simplePrev:null, simpleOp:null, simpleResetNext:false,
   // home
-  chartExpanded:false, homeKind:"all", csvPending:null,
+  chartExpanded:false, homeKind:"all", modelSort:"recent", modelQuery:"", model3:false, modelOpen:{}, modelMore:{pachi:false,slot:false}, monthOpen:{}, monthMore:false, csvPending:null,
   calcSlotModelId:"", calcSlotSetting:"", calcSlotGames:"", calcSlotStore:"", calcSlotCash:"",
   backupShow:false, carry:null, carryForm:{investment:"",payout:"",days:"",winRate:""}, carryMsg:"", restoreText:"", restoreStage:0, restoreMsg:"", importText:"", importMsg:"",
 };
@@ -394,6 +395,24 @@ function slotExpected(games, model, setting, rate, cash, lendMai){
   if(!(mr>0)) return null;
   return g*3*(mr/100-1)*rate - slotCashAdj(cash, rate, lendMai);
 }
+const RUSH_KEYS=["rushN","rushRounds","rushTheory","rushActual","rushLoss","rushSpins"];
+function rushFromRaw(r){
+  if(!r || r.rushTheory===null || r.rushTheory===undefined || r.rushTheory==="" || !isFinite(Number(r.rushTheory))) return null;
+  const n=v=>{ const x=Number(v); return isFinite(x)?x:0; };
+  const o={rushN:n(r.rushN), rushRounds:n(r.rushRounds), rushTheory:n(r.rushTheory), rushActual:n(r.rushActual),
+    rushLoss:(r.rushLoss===null||r.rushLoss===undefined||r.rushLoss==="")?(n(r.rushTheory)-n(r.rushActual)):n(r.rushLoss)};
+  o.rushSpins=(r.rushSpins===null||r.rushSpins===undefined||r.rushSpins===""||!isFinite(Number(r.rushSpins)))?null:Number(r.rushSpins);
+  return o;
+}
+function fmtLoss(v,d){ const a=Math.abs(v); const t=d?a.toFixed(d):Math.round(a).toLocaleString("ja-JP"); return v>0?"−"+t:(v<0?"+"+t:"0"); }
+function hasRush(s){ return s && s.rushTheory!=null; }
+function rushHtml(s){
+  if(!hasRush(s)) return "";
+  let t="右の削り:"+fmtLoss(s.rushLoss||0)+"発("+(s.rushRounds||0)+"R・"+(s.rushN||0)+"回)";
+  if(s.rushTheory>0) t+=" / 理論に対する削り:"+((s.rushLoss||0)/s.rushTheory*100).toFixed(1)+"%";
+  if(s.rushSpins!=null && s.rushSpins>0) t+=" / 右打ち1回転あたり:"+fmtLoss((s.rushLoss||0)/s.rushSpins,1)+"発";
+  return `<div style="font-size:0.64rem;margin-top:2px" class="muted">${t}</div>`;
+}
 function hasBehav(s){ return (s.sectionN||0)>0 || (s.senbare||0)>0 || (s.holdN||0)>0; }
 const STROKE_ORDER=["弱","やや弱","普通","やや強","強"];
 function behaviorAdd(m,s){
@@ -401,6 +420,12 @@ function behaviorAdd(m,s){
   if(hasBehav(s)) m.bRot=(m.bRot||0)+(s.rotations||0);
   const hv=(s.holdAvg!=null)?s.holdAvg:s.holdMaxAvg;
   if(hv!=null && (s.holdN||0)>0){ m.holdSum=(m.holdSum||0)+hv*s.holdN; m.holdN=(m.holdN||0)+s.holdN; }
+  if(hasRush(s)){
+    const so=state.stores.find(st=>st.name===s.store); const ex=(so&&Number(so.exchangeRate)>0)?Number(so.exchangeRate):RATE;
+    m.rN=(m.rN||0)+(s.rushN||0); m.rR=(m.rR||0)+(s.rushRounds||0); m.rLoss=(m.rLoss||0)+(s.rushLoss||0);
+    m.rTheory=(m.rTheory||0)+(s.rushTheory||0); m.rYen=(m.rYen||0)+(s.rushLoss||0)*ex; m.rCnt=(m.rCnt||0)+1;
+    if(s.rushSpins!=null && s.rushSpins>0){ m.rsLoss=(m.rsLoss||0)+(s.rushLoss||0); m.rsSpins=(m.rsSpins||0)+s.rushSpins; }
+  }
   m.overSum=(m.overSum||0)+(s.overCount||0); m.sectionN=(m.sectionN||0)+(s.sectionN||0);
   if(s.stroke){
     m.strokes=m.strokes||{};
@@ -432,6 +457,17 @@ function behaviorHtml(m){
       + rows.map(r=>`<span class="chip ${best!=null&&r.rate===best?"hot":""}">${r.k} ${r.rate!=null?r.rate.toFixed(1):"-"}${best!=null&&r.rate===best?" ★":""}</span>`).join("")
       + `</div>`;
   }
+  if((m.rCnt||0)>0){
+    const c=[];
+    c.push(`<span class="chip gold">測れた当たり ${m.rN}回(${m.rR}R)</span>`);
+    c.push(`<span class="chip">削りの合計 ${fmtLoss(m.rLoss)}発</span>`);
+    if(m.rR>0) c.push(`<span class="chip">1ラウンドあたり ${fmtLoss(m.rLoss/m.rR,1)}発</span>`);
+    if(m.rTheory>0) c.push(`<span class="chip">理論に対する削り ${(m.rLoss/m.rTheory*100).toFixed(1)}%</span>`);
+    if((m.rsSpins||0)>0) c.push(`<span class="chip">右打ち1回転あたり ${fmtLoss(m.rsLoss/m.rsSpins,1)}発</span>`);
+    const yen=Math.round(m.rYen);
+    c.push(`<span class="chip">金額換算 約${yen<0?"+":(yen>0?"−":"")}${Math.abs(yen).toLocaleString("ja-JP")}円</span>`);
+    html += `<div class="msub" style="margin-top:8px">右の削り</div><div class="chips" style="margin-top:4px">${c.join("")}</div>`;
+  }
   return html;
 }
 function enrichSlot(s){
@@ -458,11 +494,18 @@ function enrichSession(s){
   const model = state.models.find(m=>m.id===s.modelId);
   const bp = (storeObj && Number(storeObj.ballsPer1000)>0) ? Number(storeObj.ballsPer1000) : 250;
   const nonCashRot = ((s.stock||0)+(s.win||0))*(1000/bp);
-  const rotInvest = cashYen+nonCashRot;
-  const wb = weightedBorder(cashYen, nonCashRot, model, s.cashAsStock);
-  let expectedProfit = null;
-  if(wb && s.rotations){
-    expectedProfit = (1000*s.rotations)/wb - rotInvest;
+  let wb, expectedProfit = null, rotInvest = cashYen+nonCashRot;
+  if(storeObj && storeObj.evRule==="rate"){
+    // 貸出・換金から計算: 玉は換金レートで数え、等価(持ち玉)ボーダーだけを使う
+    rotInvest = investment;
+    const bS = model ? Number(model.borderStock) : 0;
+    wb = bS>0 ? bS*4/rate : null;
+    if(bS>0 && s.rotations) expectedProfit = s.rotations*250*rate/bS - rotInvest;
+  } else {
+    wb = weightedBorder(cashYen, nonCashRot, model, s.cashAsStock);
+    if(wb && s.rotations){
+      expectedProfit = (1000*s.rotations)/wb - rotInvest;
+    }
   }
   const rotRate = (s.rotations && rotInvest>0) ? s.rotations/(rotInvest/1000) : null;
   return Object.assign({}, s, {investment, rotInvest, payout, profit, expectedProfit, rotRate, border: wb||null, modelName: model ? model.name : (s.modelName||"")});
@@ -558,8 +601,9 @@ function renderHome(){
     const kd=kindOf(s);
     const nm=s.modelName||"(未設定)";
     const key=(kd==="slot"?"S:":"P:")+nm;
-    if(!modelMap[key]) modelMap[key]={name:nm,kind:kd,investment:0,payout:0,profit:0,count:0,rotations:0,hits:0,kakuhen:0,renchan:0,jitan:0,charge:0,expected:0,games:0,big:0,reg:0,rotInv:0};
+    if(!modelMap[key]) modelMap[key]={name:nm,kind:kd,investment:0,payout:0,profit:0,count:0,rotations:0,hits:0,kakuhen:0,renchan:0,jitan:0,charge:0,expected:0,games:0,big:0,reg:0,rotInv:0,last:""};
     const mo=modelMap[key];
+    if((s.date||"")>mo.last) mo.last=s.date;
     if(kd==="pachi") behaviorAdd(mo,s);
     mo.investment+=s.investment; mo.payout+=s.payout; mo.profit+=s.profit; mo.count+=1; mo.expected+=s.expectedProfit||0;
     if(kd==="pachi"){
@@ -578,7 +622,20 @@ function renderHome(){
     if((s.hitCount||0) > 0) modelMap[key].hamari = 0;
     else modelMap[key].hamari += (s.rotations||0);
   }
-  const modelStats = Object.values(modelMap).sort((a,b)=>b.profit-a.profit);
+  const modelStatsAll = Object.values(modelMap);
+  const mq=(state.modelQuery||"").trim().toLowerCase();
+  const modelStats = modelStatsAll.filter(m=>(!mq || String(m.name).toLowerCase().indexOf(mq)>=0) && (!state.model3 || m.count>=10))
+    .sort((a,b)=> state.modelSort==="count" ? (b.count-a.count || b.profit-a.profit) : state.modelSort==="recent" ? ((b.last<a.last?-1:(b.last>a.last?1:0)) || (b.profit-a.profit)) : (b.profit-a.profit));
+  const MODEL_LIMIT=5;
+  const modelView=[];
+  [["pachi","パチンコ"],["slot","スロット"]].forEach(([kd,label])=>{
+    const g=modelStats.filter(m=>m.kind===kd);
+    if(g.length===0) return;
+    const expanded = !!state.modelMore[kd] || mq!=="";
+    if(hk==="all") modelView.push({__head:label, n:g.length});
+    (expanded?g:g.slice(0,MODEL_LIMIT)).forEach(m=>modelView.push(m));
+    if(!mq && g.length>MODEL_LIMIT) modelView.push({__more:kd, remain:g.length-MODEL_LIMIT, expanded:!!state.modelMore[kd]});
+  });
 
   const aimStats = ["setting","ceiling","other"].map(k=>{
     const L = slotL.filter(s=>(AIM_LABEL[s.aim]?s.aim:"other")===k);
@@ -649,7 +706,6 @@ function renderHome(){
         </div>
       ` : ""}
     </div>
-    ${senbareSection}
 
     <div class="section">
       <div class="section-head"><h2 class="section-title">実際 vs 期待の推移</h2></div>
@@ -668,9 +724,10 @@ function renderHome(){
     <div class="section">
       <h2 class="section-title" style="margin-bottom:12px">月別収支</h2>
       ${monthlyStats.length===0 ? `<div class="empty">まだ記録がありません。</div>` :
-        monthlyStats.map(m=>`
+        (state.monthMore?monthlyStats:monthlyStats.slice(0,5)).map(m=>{ const open=!!state.monthOpen[m.month]; return `
           <div class="mrow">
-            <div class="mtop"><span class="mname">${m.month}</span><span class="orb" style="font-weight:900;font-size:0.9rem;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span></div>
+            <div class="mtop" data-motoggle="${m.month}" style="cursor:pointer"><span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${m.month}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span></span><span class="orb" style="font-weight:900;font-size:0.9rem;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span></div>
+            ${open ? `<div>
             <div class="msub">投資${jpy(m.investment)} → 回収${jpy(m.payout)} ・ ${m.count}件</div>
             <div class="chips">
               <span class="chip gold">勝率 ${m.days>0?(m.winDays/m.days*100).toFixed(1):"-"}%(${m.winDays}勝/${m.days}日)</span>
@@ -683,8 +740,10 @@ function renderHome(){
               <span class="chip">BIG ${m.big}/REG ${m.reg}</span>
               <span class="chip">合算 ${fmtProb(m.games,m.big+m.reg)}</span>` : ""}
             </div>
+            </div>` : ""}
           </div>
-        `).join("")}
+        `; }).join("")}
+      ${monthlyStats.length>5 ? `<button class="btn ghost full" id="monthMoreBtn" style="margin-top:6px">${state.monthMore?"直近5か月だけにする":"もっと見る(残り"+(monthlyStats.length-5)+"か月)"}</button>` : ""}
     </div>
 
     ${hk==="slot" ? `
@@ -701,13 +760,25 @@ function renderHome(){
 
     <div class="section">
       <h2 class="section-title" style="margin-bottom:12px">機種別収支</h2>
-      ${modelStats.length===0 ? `<div class="empty">まだ記録がありません。</div>` :
-        modelStats.map(m=>`
+      ${modelStatsAll.length>0 ? `
+      <div class="seg" style="margin:0 0 8px">
+        ${[["recent","直近"],["profit","収支"],["count","件数"]].map(([k,l])=>`<button class="${state.modelSort===k?"on":""}" data-msort="${k}">${l}順</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <input class="inp" id="mq" value="${escHtml(state.modelQuery)}" placeholder="機種名で検索" style="flex:1;margin:0">
+        <label style="font-size:0.74rem;white-space:nowrap;display:flex;align-items:center;gap:4px"><input type="checkbox" id="m3" ${state.model3?"checked":""}>10件以上</label>
+      </div>` : ""}
+      ${modelStats.length===0 ? `<div class="empty">${modelStatsAll.length>0?"条件に合う機種がありません。":"まだ記録がありません。"}</div>` :
+        modelView.map(m=>{
+          if(m.__head) return `<div class="msub" style="margin:10px 0 4px;font-weight:700">${m.__head}(${m.n}機種)</div>`;
+          if(m.__more) return `<button class="btn ghost full" data-mmore="${m.__more}" style="margin-top:6px">${m.expanded?"上位5機種だけにする":"もっと見る(残り"+m.remain+"機種)"}</button>`;
+          const mk=m.kind+":"+m.name; const open=!!state.modelOpen[mk]; return `
           <div class="mrow">
-            <div class="mtop">
-              <span class="mname">${hk==="all"?`<span class="kbadge ${m.kind==="slot"?"slot":""}">${m.kind==="slot"?"スロ":"パチ"}</span>`:""}${m.name}</span>
+            <div class="mtop" data-mtoggle="${escHtml(mk)}" style="cursor:pointer">
+              <span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${hk==="all"?`<span class="kbadge ${m.kind==="slot"?"slot":""}">${m.kind==="slot"?"スロ":"パチ"}</span>`:""}${m.name}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span></span>
               <span class="orb" style="font-weight:900;font-size:0.9rem;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span>
             </div>
+            ${open ? `<div>
             ${m.kind==="slot" ? `
             <div class="msub">投資${jpy(m.investment)} ・ ${m.games.toLocaleString("ja-JP")}G ・ ${m.count}件</div>` : `
             <div class="msub">投資${jpy(m.investment)} ・ ${m.rotations.toLocaleString("ja-JP")}回転 ・ 回転率${m.rotInv>0?(m.rotations/(m.rotInv/1000)).toFixed(1):"-"} ・ ${m.count}件</div>`}
@@ -729,8 +800,9 @@ function renderHome(){
               ${(m.hamari||0) > 0 ? `<span class="chip hot">🔥 ${m.hamari.toLocaleString("ja-JP")}回転ハマり中</span>` : ""}`}
             </div>
             ${m.kind==="slot" ? "" : behaviorHtml(m)}
+            </div>` : ""}
           </div>
-        `).join("")}
+        `; }).join("")}
     </div>
     <div class="section">
       <h2 class="section-title" style="margin-bottom:8px">他アプリからの引き継ぎ(合計値)</h2>
@@ -802,6 +874,7 @@ function sfInvestmentYen(){
 }
 function sfRotInvestYen(){
   const sf=state.sf; const so=state.stores.find(st=>st.name===sf.store);
+  if(so && so.evRule==="rate") return sfInvestmentYen();
   const bp=(so&&Number(so.ballsPer1000)>0)?Number(so.ballsPer1000):250;
   return (Number(sf.cash)||0)+((Number(sf.stock)||0)+(Number(sf.win)||0))*(1000/bp);
 }
@@ -1017,13 +1090,17 @@ function doImport(){
         stroke:(r.stroke===null||r.stroke===undefined||String(r.stroke).trim()==="")?null:String(r.stroke).trim()
       });
     }
+    const rush = (kind==="pachi") ? rushFromRaw(r) : null;
     if(xid && idxByXid.has(xid)){
       // 同じxidは上書き更新(idはそのまま)
       const i=idxByXid.get(xid); const old=work[i];
-      work[i] = (kindOf(old)===kind) ? Object.assign({}, old, rec, {id:old.id}) : Object.assign({}, rec, {id:old.id});
+      const merged = (kindOf(old)===kind) ? Object.assign({}, old, rec, {id:old.id}) : Object.assign({}, rec, {id:old.id});
+      RUSH_KEYS.forEach(k=>{ delete merged[k]; });
+      if(rush) Object.assign(merged, rush);
+      work[i] = merged;
       if(i<origLen) updatedIdx.add(i);
     } else {
-      work.push(Object.assign({id:String(base+seq)}, rec));
+      work.push(Object.assign({id:String(base+seq)}, rec, rush||{}));
       if(xid) idxByXid.set(xid, work.length-1);
       added++;
     }
@@ -1289,6 +1366,7 @@ function renderSessions(){
         <div>
           <div style="font-size:0.85rem;font-weight:700"><span class="kbadge ${kindOf(s)==="slot"?"slot":""}">${kindOf(s)==="slot"?"スロ":"パチ"}</span>${s.source==="pRecord"?`<span class="kbadge src">pRecord</span>`:""}${s.date} ${s.modelName?`・${s.modelName}`:""}</div>
           ${(s.payoutYen!=null && !(s.rotations>0) && !(s.games>0)) ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}投資${jpy(s.investment)} → 回収${jpy(s.payout)}</div>` : (kindOf(s)==="slot" ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${(s.games||0).toLocaleString("ja-JP")}G・BIG${s.bigCount||0}/REG${s.regCount||0}${s.estSetting?`・推測設定${s.estSetting}`:""}${AIM_LABEL[s.aim]?`・${AIM_LABEL[s.aim]}`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>` : `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${s.rotations}回転${(s.rotStart!=null&&s.rotEnd!=null)?`[${s.rotStart}→${s.rotEnd}]`:""}${s.rotRate!=null?` <span style="color:${s.border?(s.rotRate>=s.border?'var(--green)':'var(--red)'):'var(--text)'}">回転率${s.rotRate.toFixed(1)}${s.border?`(ボーダー${s.border.toFixed(1)})`:""}</span>`:""}${s.hitCount?`(大当たり${s.hitCount}回${s.kakuhenCount?`・確変突入${s.kakuhenCount}回`:""}${s.renchanCount?`・連チャン${s.renchanCount}回`:""}${s.jitanCount?`・時短${s.jitanCount}回`:""}${s.chargeCount?`(チャージ${s.chargeCount}回)`:""})`:""}${s.senbare>0?` <span style="font-size:0.64rem">先バレ${s.senbare}回(当たり${s.senbareHit||0}回)</span>`:""}${(s.stroke && s.stroke!=="普通")?` <span style="font-size:0.64rem">ストローク:${s.stroke}</span>`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>`)}
+          ${rushHtml(s)}
           ${s.memo?`<div style="font-size:0.66rem;margin-top:2px" class="muted">${escHtml(s.memo)}</div>`:""}
         </div>
         <div style="display:flex;align-items:center;gap:6px">
@@ -1419,6 +1497,13 @@ function renderStores(){
         <div style="flex:1" class="field"><span class="field-label">貯玉残高(発)</span><input class="inp" type="number" id="stf_stock" value="${stf.stockBalance}" placeholder="0"></div>
       </div>
       <div class="field"><span class="field-label">千円あたりの玉数(貸玉)</span><input class="inp" type="number" step="1" id="stf_balls" value="${stf.ballsPer1000}" placeholder="250"><div class="muted" style="font-size:0.66rem;margin-top:4px;line-height:1.6">4円パチンコは250。回転率の計算に使います(収支の計算は換金率のままです)。</div></div>
+      <div class="field"><span class="field-label">回転率・期待値の計算</span>
+        <select class="inp" id="stf_ev">
+          <option value="model" ${stf.evRule!=="rate"?"selected":""}>標準(現金は機種の現金ボーダー・玉は持ち玉ボーダー)</option>
+          <option value="rate" ${stf.evRule==="rate"?"selected":""}>貸出・換金から計算(等価ボーダーだけ使う)</option>
+        </select>
+        <div class="muted" style="font-size:0.66rem;margin-top:4px;line-height:1.6">貸出が250玉でない店など、公表の現金ボーダーが合わない店は『貸出・換金から計算』に。持ち玉・貯玉は換金レートで数え、現金は使った額のまま、等価ボーダーと比べます。</div>
+      </div>
       <span class="field-label">スロ交換率(円/枚 か ◯枚交換のどちらでも入力できます)</span>
       <div class="seg" style="margin:0 0 8px">
         <button class="${stf.slotUnit!=="mai"?"on":""}" data-slunit="yen">円/枚</button>
@@ -1450,6 +1535,7 @@ function renderStores(){
       </div>
       <div class="ic-stats two">
         <div><div class="ic-cap">貸玉</div><div class="orb ic-v">${st.ballsPer1000!=null?st.ballsPer1000:250}<span class="ms-u">発/千円</span></div></div>
+        <div><div class="ic-cap">回転率・期待値</div><div class="orb ic-v" style="font-size:0.78rem">${st.evRule==="rate"?"貸出・換金から":"標準"}</div></div>
       </div>
       <div class="ic-stats two">
         <div><div class="ic-cap">スロ交換率</div><div class="orb ic-v">${+Number(st.slotRate!=null?st.slotRate:20).toFixed(2)}<span class="ms-u">円/枚</span></div><div class="ic-cap" style="margin:2px 0 0">(${+(100/Number(st.slotRate>0?st.slotRate:20)).toFixed(2)}枚交換)</div></div>
@@ -1642,6 +1728,14 @@ function wireEvents(){
     const rt=document.getElementById("restoreText"); if(rt) rt.oninput=e=>{ state.restoreText=e.target.value; state.restoreStage=0; state.restoreMsg=""; };
     const rb=document.getElementById("restoreBtn"); if(rb) rb.onclick=doRestore;
     const it=document.getElementById("importText"); if(it) it.oninput=e=>{ state.importText=e.target.value; state.importMsg=""; };
+    document.querySelectorAll("[data-msort]").forEach(el=>{ el.onclick=()=>{ state.modelSort=el.dataset.msort; render(); }; });
+    document.querySelectorAll("[data-mtoggle]").forEach(el=>{ el.onclick=()=>{ const k=el.dataset.mtoggle; state.modelOpen=Object.assign({},state.modelOpen,{[k]:!state.modelOpen[k]}); render(); }; });
+    document.querySelectorAll("[data-mmore]").forEach(el=>{ el.onclick=()=>{ const k=el.dataset.mmore; state.modelMore=Object.assign({},state.modelMore,{[k]:!state.modelMore[k]}); render(); }; });
+    document.querySelectorAll("[data-motoggle]").forEach(el=>{ el.onclick=()=>{ const k=el.dataset.motoggle; state.monthOpen=Object.assign({},state.monthOpen,{[k]:!state.monthOpen[k]}); render(); }; });
+    const mmb=document.getElementById("monthMoreBtn"); if(mmb) mmb.onclick=()=>{ state.monthMore=!state.monthMore; render(); };
+    const m3=document.getElementById("m3"); if(m3) m3.onchange=e=>{ state.model3=e.target.checked; render(); };
+    const mqe=document.getElementById("mq"); if(mqe) mqe.oninput=e=>{ if(e.isComposing) return; state.modelQuery=e.target.value; const pos=e.target.selectionStart; render(); const n=document.getElementById("mq"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } };
+    if(mqe) mqe.addEventListener("compositionend",e=>{ state.modelQuery=e.target.value; render(); const n=document.getElementById("mq"); if(n){ n.focus(); const l=n.value.length; try{ n.setSelectionRange(l,l); }catch(x){} } });
     const ib=document.getElementById("importBtn"); if(ib) ib.onclick=doImport;
     const cf=document.getElementById("csvFile"); if(cf) cf.onchange=e=>{ const fl=e.target.files&&e.target.files[0]; onCsvFile(fl); try{e.target.value="";}catch(x){} };
     const cc2=document.getElementById("csvCommit"); if(cc2) cc2.onclick=commitCsv;
@@ -1762,6 +1856,7 @@ function wireEvents(){
     const rate=document.getElementById("stf_rate"); if(rate) rate.oninput=e=>state.stf.exchangeRate=e.target.value;
     const updSlHint=()=>{ const h=document.getElementById("slotRateHint"); if(h) h.textContent=slotRateHintText(); };
     const srate=document.getElementById("stf_slotrate"); if(srate) srate.oninput=e=>{ state.stf.slotRate=e.target.value; updSlHint(); };
+    const sev=document.getElementById("stf_ev"); if(sev) sev.onchange=e=>{ state.stf.evRule=e.target.value; };
     const sballs=document.getElementById("stf_balls"); if(sballs) sballs.oninput=e=>state.stf.ballsPer1000=e.target.value;
     const slend=document.getElementById("stf_slotlend"); if(slend) slend.oninput=e=>{ state.stf.slotLend=e.target.value; updSlHint(); };
     document.querySelectorAll("[data-slunit]").forEach(el=>{
@@ -1924,7 +2019,7 @@ function startEditModel(id){
 
 function resetStoreForm(){
   state.editingStoreId=null;
-  state.stf={name:"",isEqual:true,exchangeRate:"4",slotRate:"20",slotUnit:"yen",slotLend:"50",ballsPer1000:"250",stockBalance:""};
+  state.stf={name:"",isEqual:true,exchangeRate:"4",slotRate:"20",slotUnit:"yen",slotLend:"50",ballsPer1000:"250",evRule:"model",stockBalance:""};
   state.showStoreForm=false;
 }
 function saveStoreForm(){
@@ -1932,7 +2027,7 @@ function saveStoreForm(){
   if(!stf.name) return;
   const data={
     name:stf.name, isEqual:!!stf.isEqual,
-    exchangeRate:Number(stf.exchangeRate)||4, slotRate:slotYenFromForm(stf), slotLend:Number(stf.slotLend)>0?Number(stf.slotLend):50, ballsPer1000:Number(stf.ballsPer1000)>0?Number(stf.ballsPer1000):250, stockBalance:Number(stf.stockBalance)||0,
+    exchangeRate:Number(stf.exchangeRate)||4, slotRate:slotYenFromForm(stf), slotLend:Number(stf.slotLend)>0?Number(stf.slotLend):50, ballsPer1000:Number(stf.ballsPer1000)>0?Number(stf.ballsPer1000):250, evRule:(stf.evRule==="rate"?"rate":"model"), stockBalance:Number(stf.stockBalance)||0,
   };
   let next;
   if(state.editingStoreId){
@@ -1947,7 +2042,7 @@ function startEditStore(id){
   const st=state.stores.find(x=>x.id===id);
   if(!st) return;
   state.editingStoreId=id;
-  state.stf={name:st.name, isEqual: st.isEqual!==false, exchangeRate:String(st.exchangeRate!=null?st.exchangeRate:4), slotRate:String(+Number(st.slotRate!=null?st.slotRate:20).toFixed(4)), slotUnit:"yen", slotLend:String(st.slotLend!=null?st.slotLend:50), ballsPer1000:String(st.ballsPer1000!=null?st.ballsPer1000:250), stockBalance:String(st.stockBalance||0)};
+  state.stf={name:st.name, isEqual: st.isEqual!==false, exchangeRate:String(st.exchangeRate!=null?st.exchangeRate:4), slotRate:String(+Number(st.slotRate!=null?st.slotRate:20).toFixed(4)), slotUnit:"yen", slotLend:String(st.slotLend!=null?st.slotLend:50), ballsPer1000:String(st.ballsPer1000!=null?st.ballsPer1000:250), evRule:(st.evRule==="rate"?"rate":"model"), stockBalance:String(st.stockBalance||0)};
   state.showStoreForm=true;
   render();
 }
