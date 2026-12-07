@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#0d0e16">
+<meta name="theme-color" content="#07090F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="パチ太郎">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -11,12 +11,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>サラリーマンパチ太郎</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:#0a0b12; --panel:#13141f; --panel-alt:#1a1c2a; --border:rgba(255,255,255,0.07); --border-strong:rgba(255,255,255,0.12);
-    --gold:#e8bd5a; --gold-soft:rgba(232,189,90,0.14); --red:#ff5a6a; --green:#38e08c; --text:#f3f1ea; --muted:#8a8da3;
-    --red-soft:rgba(255,90,106,0.13); --green-soft:rgba(56,224,140,0.12);
+    --bg:#07090F; --panel:#10141F; --panel-alt:#0C1019; --border:#1F2636; --border-strong:#2A3142;
+    --accent:#5CC8FF; --accent-soft:rgba(92,200,255,0.14);
+    --gold:#FFC94D; --gold-soft:rgba(255,201,77,0.14); --red:#FF6B82; --green:#3DE39A; --text:#FFFFFF; --muted:#A9B0C2;
+    --red-soft:rgba(255,107,130,0.13); --green-soft:rgba(61,227,154,0.12);
     --radius:18px;
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
@@ -26,36 +27,32 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{
     margin:0; min-height:100%; color:var(--text);
-    background:
-      radial-gradient(900px 420px at 85% -120px, rgba(232,189,90,0.10), transparent 60%),
-      radial-gradient(700px 380px at -10% 10%, rgba(90,110,255,0.07), transparent 60%),
-      var(--bg);
-    background-attachment:fixed;
+    background:#07090F;
     font-family:'Noto Sans JP',sans-serif; -webkit-font-smoothing:antialiased;
     font-variant-numeric:tabular-nums;
   }
-  .orb{font-family:'Orbitron',monospace; letter-spacing:0.02em;}
-  .zkgn{font-family:'Zen Kaku Gothic New',sans-serif;}
+  .orb{font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; letter-spacing:0.02em;}
+  .zkgn{font-family:'Noto Sans JP',sans-serif;}
   #app{padding-bottom:96px; max-width:520px; margin:0 auto;}
   /* Netlify無料プランの「Powered by Netlify」バッジ(約60px)を避ける。.netlify.app で開いたときだけ有効 */
   html.on-netlify #app{padding-bottom:calc(96px + 60px + env(safe-area-inset-bottom,0px));}
   html.on-netlify nav{bottom:calc(70px + env(safe-area-inset-bottom,0px));}
   header{padding:22px 18px 8px; display:flex; align-items:center; gap:10px;}
-  header h1{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:1.25rem; margin:0; letter-spacing:0.02em;}
-  header h1 .gold{background:linear-gradient(135deg,#f6d98c,#d9a33c); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  header h1{font-family:'Noto Sans JP',sans-serif; font-weight:900; font-size:1.25rem; margin:0; letter-spacing:0.02em;}
+  header h1{color:#FFFFFF;}
+  header h1 .gold{color:var(--accent);}
   header .sub{font-size:0.7rem; color:var(--muted); margin-left:8px;}
   main{padding:0 14px;}
   .section{
-    background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012)), var(--panel);
-    border:1px solid var(--border); border-radius:var(--radius); padding:18px 16px;
-    margin-bottom:14px; box-shadow:0 10px 30px -18px rgba(0,0,0,0.8);
+    background:#10141F;
+    border:1px solid #1F2636; border-radius:20px; padding:18px 16px;
+    margin-bottom:14px;
   }
   .section-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px;}
   .section-title{
-    font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:0.92rem; color:var(--text);
+    font-family:'Noto Sans JP',sans-serif; font-weight:700; font-size:0.92rem; color:var(--text);
     margin:0; letter-spacing:0.04em; display:flex; align-items:center; gap:8px;
   }
-  .section-title::before{content:""; width:4px; height:15px; border-radius:2px; background:linear-gradient(180deg,#f6d98c,#d9a33c); flex:none;}
   .field{display:block; margin-bottom:12px;}
   .field-label{display:block; font-size:0.7rem; color:var(--muted); margin-bottom:6px; letter-spacing:0.03em;}
   .inp, select{
@@ -63,40 +60,40 @@
     padding:11px 12px; color:var(--text); font-size:0.95rem; font-family:'Noto Sans JP',sans-serif; outline:none;
     transition:border-color .15s, box-shadow .15s;
   }
-  .inp:focus, select:focus{border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft);}
-  input[type=checkbox]{accent-color:var(--gold); width:16px; height:16px;}
+  .inp:focus, select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  input[type=checkbox]{accent-color:var(--accent); width:16px; height:16px;}
   .btn{
-    background:linear-gradient(135deg,#f3d27e,#d9a33c); color:#14110a; border:none; border-radius:12px; padding:11px 16px;
-    font-weight:700; font-size:0.86rem; font-family:'Zen Kaku Gothic New',sans-serif; cursor:pointer;
+    background:#5CC8FF; color:#07090F; border:none; border-radius:12px; padding:11px 16px;
+    font-weight:700; font-size:0.86rem; font-family:'Noto Sans JP',sans-serif; cursor:pointer;
     display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    box-shadow:0 6px 18px -8px rgba(232,189,90,0.6); transition:transform .1s, filter .15s;
+    box-shadow:none; transition:transform .1s, filter .15s;
   }
   .btn:active{transform:scale(0.97);}
   .btn.full{width:100%;}
-  .btn.ghost{background:rgba(255,255,255,0.03); border:1px solid var(--border-strong); color:var(--text); box-shadow:none;}
+  .btn.ghost{background:transparent; border:1px solid #2A3142; color:var(--text); box-shadow:none;}
   .btn.icon{background:rgba(255,255,255,0.04); border:1px solid var(--border-strong); color:var(--text); padding:8px 11px; box-shadow:none;}
   .row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 2px; border-top:1px solid var(--border);}
   .row:first-child{border-top:none;}
   .muted{color:var(--muted);}
   .empty{text-align:center; padding:26px 8px; color:var(--muted); font-size:0.82rem; border:1px dashed var(--border-strong); border-radius:14px; margin-top:12px;}
-  .led{font-family:'Orbitron',monospace; font-weight:900; text-shadow:0 0 18px color-mix(in srgb, currentColor 35%, transparent);}
+  .led{font-family:'Barlow Semi Condensed',sans-serif; font-weight:700;}
   .iconbtn{background:none; border:none; color:var(--muted); cursor:pointer; padding:6px; border-radius:8px;}
   .iconbtn:active{background:rgba(255,255,255,0.06);}
   nav{
-    position:fixed; bottom:10px; left:10px; right:10px; background:rgba(19,20,31,0.82); border:1px solid var(--border-strong);
-    border-radius:22px; display:flex; justify-content:space-around;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom)); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    max-width:500px; margin:0 auto; box-shadow:0 12px 30px -10px rgba(0,0,0,0.7);
+    position:fixed; bottom:0; left:0; right:0; background:#0C1019; border:none; border-top:1px solid #1F2636;
+    border-radius:0; display:flex; justify-content:space-around;
+    padding:8px max(4px, calc((100% - 520px) / 2)) calc(8px + env(safe-area-inset-bottom));
+    max-width:none; margin:0; box-shadow:none;
   }
-  nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); cursor:pointer; padding:6px 10px; border-radius:14px; transition:background .15s, color .15s;}
-  nav button.active{color:var(--gold); background:var(--gold-soft);}
-  nav .ic{font-size:1.1rem;}
-  nav .lbl{font-size:0.6rem; font-weight:700; font-family:'Zen Kaku Gothic New',sans-serif;}
+  nav button{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); cursor:pointer; padding:4px 10px; border-radius:0; transition:color .15s; flex:1;}
+  nav button.active{color:var(--accent); background:none;}
+  nav .ic{display:flex; line-height:0;}
+  nav .ic svg{width:22px; height:22px; display:block;}
+  nav .lbl{font-size:0.6rem; font-weight:700; font-family:'Noto Sans JP',sans-serif;}
   .hero{
     position:relative; overflow:hidden;
-    background:radial-gradient(120% 90% at 50% 0%, rgba(232,189,90,0.12), transparent 60%), linear-gradient(180deg,#171926,#11121b);
-    border:1px solid rgba(232,189,90,0.22); border-radius:22px; padding:24px 16px 18px; margin-top:10px; margin-bottom:14px; text-align:center;
-    box-shadow:0 18px 40px -20px rgba(0,0,0,0.9);
+    background:#10141F;
+    border:1px solid #1F2636; border-radius:20px; padding:24px 16px 18px; margin-top:10px; margin-bottom:14px; text-align:center;
   }
   .hero .cap{font-size:0.68rem; color:var(--muted); margin-bottom:6px; letter-spacing:0.12em;}
   .statgrid{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:14px;}
@@ -111,7 +108,7 @@
   .statcells .cell{background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:14px; padding:10px 10px; text-align:left;}
   .statcells .cap{font-size:0.62rem; color:var(--muted); margin-bottom:4px; letter-spacing:0.04em;}
   .statcells .v{font-weight:700; font-size:1rem;}
-  .hamari{margin-top:12px; padding:12px; border-radius:14px; background:var(--gold-soft); border:1px solid rgba(232,189,90,0.25);}
+  .hamari{margin-top:12px; padding:12px; border-radius:14px; background:var(--gold-soft); border:1px solid rgba(255,201,77,0.25);}
   .hamari .cap{font-size:0.65rem; color:var(--gold);}
   .mrow{padding:12px 2px; border-top:1px solid var(--border);}
   .mrow:first-of-type{border-top:none;}
@@ -120,24 +117,24 @@
   .msub{font-size:0.68rem; color:var(--muted); margin-top:3px;}
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
   .chip{font-size:0.66rem; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,0.04); border:1px solid var(--border-strong); color:var(--text);}
-  .chip.gold{color:var(--gold); background:var(--gold-soft); border-color:rgba(232,189,90,0.25);}
-  .chip.hot{color:#14110a; background:linear-gradient(135deg,#f3d27e,#d9a33c); border-color:transparent; font-weight:700;}
+  .chip.gold{color:#FFC94D; background:#2A2412; border-color:rgba(255,201,77,0.25);}
+  .chip.hot{color:#FF8FA2; background:#2A1520; border-color:rgba(255,143,162,0.3); font-weight:700;}
   .calnav{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
   .calnav button{background:rgba(255,255,255,0.04); border:1px solid var(--border-strong); color:var(--text); cursor:pointer; font-size:1.1rem; width:34px; height:34px; border-radius:10px; line-height:1;}
-  .calmonth{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:0.98rem; letter-spacing:0.04em;}
+  .calmonth{font-family:'Noto Sans JP',sans-serif; font-weight:900; font-size:0.98rem; letter-spacing:0.04em;}
   .caltotals{display:flex; justify-content:center; gap:0; margin-bottom:8px; padding:10px 0; background:rgba(0,0,0,0.2); border-radius:14px; border:1px solid var(--border);}
   .caltotals > div{flex:1;}
   .caltotals > div + div{border-left:1px solid var(--border);}
   .calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
   .calgrid .wd{text-align:center; font-size:0.6rem; color:var(--muted); margin:6px 0 2px; letter-spacing:0.05em;}
-  .calgrid .wd:first-child{color:#ff8a95;} .calgrid .wd:last-child{color:#8fb1ff;}
+  .calgrid .wd:first-child{color:#FF8FA2;} .calgrid .wd:last-child{color:#8fb1ff;}
   .calcell{background:rgba(255,255,255,0.025); border:1px solid transparent; border-radius:10px; padding:6px 2px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:44px; color:var(--text); font-family:inherit; transition:transform .1s;}
   .calcell:active{transform:scale(0.95);}
   .calcell .d{font-size:0.7rem; font-weight:500;}
-  .calcell .p{font-size:0.54rem; font-weight:700; font-family:'Orbitron',monospace;}
-  .calcell.pos{background:var(--green-soft); border-color:rgba(56,224,140,0.22);}
-  .calcell.neg{background:var(--red-soft); border-color:rgba(255,90,106,0.22);}
-  .calcell.selected{background:linear-gradient(135deg,#f3d27e,#d9a33c); border-color:transparent; color:#14110a; box-shadow:0 6px 16px -6px rgba(232,189,90,0.7);}
+  .calcell .p{font-size:0.6rem; font-weight:700; font-family:'Barlow Semi Condensed',sans-serif;}
+  .calcell.pos{background:var(--green-soft); border-color:rgba(61,227,154,0.22);}
+  .calcell.neg{background:var(--red-soft); border-color:rgba(255,107,130,0.22);}
+  .calcell.selected{background:var(--accent); border-color:transparent; color:#07090F; box-shadow:none;}
   .daytotal{margin-top:14px; text-align:center; padding-top:12px; border-top:1px solid var(--border);}
   .chartwrap{position:relative;}
   .chartbox{height:210px;}
@@ -146,15 +143,15 @@
   .legend{display:flex; gap:14px; justify-content:center; font-size:0.68rem; margin-bottom:6px; color:var(--muted);}
   .legend span{display:inline-flex; align-items:center; gap:5px;}
   .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
-  .calcdisp{background:rgba(0,0,0,0.3); border:1px solid var(--border-strong); border-radius:14px; padding:16px 14px; text-align:right; margin-bottom:10px; font-family:'Orbitron',monospace; font-size:1.7rem; font-weight:700; overflow-x:auto;}
+  .calcdisp{background:rgba(0,0,0,0.3); border:1px solid var(--border-strong); border-radius:14px; padding:16px 14px; text-align:right; margin-bottom:10px; font-family:'Barlow Semi Condensed',sans-serif; font-size:1.7rem; font-weight:700; overflow-x:auto;}
   .calckeys{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
   .calckey{background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:14px; padding:15px 0; color:var(--text); font-size:1.1rem; font-weight:700; cursor:pointer; transition:transform .08s;}
   .calckey:active{transform:scale(0.94);}
-  .calckey.accent{background:var(--gold-soft); color:var(--gold); border-color:rgba(232,189,90,0.2);}
-  .calckey.gold{background:linear-gradient(135deg,#f3d27e,#d9a33c); color:#14110a; border-color:transparent;}
+  .calckey.accent{background:var(--accent-soft); color:var(--accent); border-color:rgba(92,200,255,0.25);}
+  .calckey.gold{background:#5CC8FF; color:#07090F; border-color:transparent;}
   .calckey.wide{grid-column:span 2;}
   .hide{display:none !important;}
-  ::placeholder{color:#55586c;}
+  ::placeholder{color:#6B7388;}
   .row .orb{white-space:nowrap;}
   .monthsum{background:rgba(0,0,0,0.22); border:1px solid var(--border); border-radius:16px; margin-bottom:8px; overflow:hidden;}
   .ms-top{display:flex; padding:12px 0 10px;}
@@ -179,17 +176,33 @@
   .ic-v.gold{color:var(--gold);}
   .ic-note{font-size:0.64rem; color:var(--muted); margin-bottom:-2px;}
   .badge{font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:999px;}
-  .badge.eq{color:var(--green); background:var(--green-soft); border:1px solid rgba(56,224,140,0.25);}
-  .badge.neq{color:var(--gold); background:var(--gold-soft); border:1px solid rgba(232,189,90,0.25);}
+  .badge.eq{color:var(--green); background:var(--green-soft); border:1px solid rgba(61,227,154,0.25);}
+  .badge.neq{color:var(--gold); background:var(--gold-soft); border:1px solid rgba(255,201,77,0.25);}
   .seg{display:flex; gap:3px; background:rgba(0,0,0,0.25); border:1px solid var(--border-strong); border-radius:14px; padding:3px; margin:10px 0 0;}
-  .seg button{flex:1; background:none; border:none; color:var(--muted); font-weight:700; font-size:0.82rem; font-family:'Zen Kaku Gothic New',sans-serif; padding:9px 4px; border-radius:11px; cursor:pointer;}
-  .seg button.on{background:linear-gradient(135deg,#f3d27e,#d9a33c); color:#14110a;}
-  .kbadge{display:inline-block; font-size:0.56rem; font-weight:700; padding:1px 6px; border-radius:6px; margin-right:6px; vertical-align:1px; color:var(--green); background:var(--green-soft); border:1px solid rgba(56,224,140,0.25);}
+  .seg button{flex:1; background:none; border:none; color:var(--muted); font-weight:700; font-size:0.82rem; font-family:'Noto Sans JP',sans-serif; padding:9px 4px; border-radius:11px; cursor:pointer;}
+  .seg button.on{background:#FFFFFF; color:#07090F;}
+  .pills{display:flex; gap:6px; margin:10px 0 0;}
+  .pills button{padding:6px 14px; border-radius:999px; border:1px solid #2A3142; background:transparent; color:var(--muted); font-size:0.76rem; font-weight:700; font-family:'Noto Sans JP',sans-serif; cursor:pointer;}
+  .pills button.on{background:#FFFFFF; color:#07090F; border-color:#FFFFFF;}
+  .statcells.three{grid-template-columns:repeat(3,1fr); gap:6px;}
+  .statcells.three .cell{padding:10px 8px;}
+  .statcells.three .v{font-size:0.98rem;}
+  .statcells.lamp{margin:0 0 14px;}
+  .statcells.lamp .cell{background:#10141F; border:1px solid #1F2636; border-radius:14px;}
+  .hamaricard{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 16px; margin-bottom:14px; border-radius:16px; background:#2A2412; border:1px solid rgba(255,201,77,0.25);}
+  .hamaricard .cap{font-size:0.78rem; font-weight:700; color:#FFC94D;}
+  .hamaricard .v{font-size:1.3rem; font-weight:700; color:#FFC94D;}
+  .foldrow{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:15px 2px; cursor:pointer; font-size:0.9rem; font-weight:700; border-top:1px solid var(--border);}
+  .foldrow.first{border-top:none;}
+  .foldrow .chev{color:var(--muted); font-size:1.2rem; line-height:1; transition:transform .15s;}
+  .foldrow.open .chev{transform:rotate(90deg);}
+  .foldbody{padding:0 2px 14px;}
+  .kbadge{display:inline-block; font-size:0.56rem; font-weight:700; padding:1px 6px; border-radius:6px; margin-right:6px; vertical-align:1px; color:var(--green); background:var(--green-soft); border:1px solid rgba(61,227,154,0.25);}
   .kbadge.slot{color:#8fb1ff; background:rgba(143,177,255,0.12); border-color:rgba(143,177,255,0.3);}
   .kbadge.src{color:var(--muted); background:rgba(255,255,255,0.05); border-color:var(--border-strong);}
   .optrow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
   .opt{flex:1; min-width:0; padding:9px 4px; border-radius:10px; border:1px solid var(--border-strong); background:rgba(255,255,255,0.03); color:var(--text); font-size:0.8rem; cursor:pointer; font-family:inherit;}
-  .opt.on{background:linear-gradient(135deg,#f3d27e,#d9a33c); color:#14110a; border-color:transparent; font-weight:700;}
+  .opt.on{background:#FFFFFF; color:#07090F; border-color:transparent; font-weight:700;}
 </style>
 </head>
 <body>
@@ -200,16 +213,21 @@
   </header>
   <main id="main"></main>
   <nav id="nav">
-    <button data-tab="home"><span class="ic">🏠</span><span class="lbl">ホーム</span></button>
-    <button data-tab="sessions"><span class="ic">💰</span><span class="lbl">収支記録</span></button>
-    <button data-tab="models"><span class="ic">🎰</span><span class="lbl">機種登録</span></button>
-    <button data-tab="stores"><span class="ic">🏪</span><span class="lbl">店舗登録</span></button>
-    <button data-tab="calc"><span class="ic">🧮</span><span class="lbl">期待値</span></button>
+    <button data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="lbl">ホーム</span></button>
+    <button data-tab="sessions"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.7.8-2.7 2 0 3 5.6 1.3 5.6 4.2 0 1.2-1.2 2-2.9 2-1.3 0-2.4-.6-3-1.6"/><path d="M12 6.5v1.3M12 16.2v1.3"/></svg></span><span class="lbl">収支記録</span></button>
+    <button data-tab="models"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><rect x="7" y="7" width="10" height="5.5" rx="1"/><path d="M8.5 16.5h1M14.5 16.5h1"/></svg></span><span class="lbl">機種登録</span></button>
+    <button data-tab="stores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5c0 1.4 1.1 2.5 2.5 2.5S9 10.9 9 9.5c0 1.4 1.1 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.1 2.5 2.5 2.5S20 10.9 20 9.5"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/></svg></span><span class="lbl">店舗登録</span></button>
+    <button data-tab="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span><span class="lbl">期待値</span></button>
   </nav>
 </div>
 
 <script>
 const RATE = 4;
+// true にすると、取り込み欄が「機種コード」専用になる(実戦記録の連携コード・CSVは受け付けない)。配布用の別版でだけ true にする
+const IMPORT_MODEL_ONLY = false;
+// noteの機種コード置き場(記事)のURL。入れるとリンクが表示される
+const NOTE_CODES_URL = "";
+const noteLinkHtml=(st)=>NOTE_CODES_URL?`<div style="${st||""}"><a href="${NOTE_CODES_URL}" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.78rem">最新の機種コードはこちら(note)</a></div>`:"";
 const DEFAULT_MODELS = [];
 const DEFAULT_STORES = [];
 function normalizeStores(list){
@@ -269,9 +287,9 @@ let state = {
   calcCash:"",calcStock:"",calcWin:"",calcRotations:"",calcCashAsStock:false,
   simpleCalcShow:false, simpleDisplay:"0", simplePrev:null, simpleOp:null, simpleResetNext:false,
   // home
-  chartExpanded:false, homeKind:"all", modelSort:"recent", modelQuery:"", model3:false, modelOpen:{}, modelMore:{pachi:false,slot:false}, monthOpen:{}, monthMore:false, csvPending:null,
+  chartExpanded:false, homeKind:"all", modelSort:"recent", modelQuery:"", model3:false, modelOpen:{}, modelMore:{pachi:false,slot:false}, modelShareShow:false, homeFold:{}, homePeriod:"all", modelOldShow:false, monthOpen:{}, monthMore:false, csvPending:null,
   calcSlotModelId:"", calcSlotSetting:"", calcSlotGames:"", calcSlotStore:"", calcSlotCash:"",
-  backupShow:false, carry:null, carryForm:{investment:"",payout:"",days:"",winRate:""}, carryMsg:"", restoreText:"", restoreStage:0, restoreMsg:"", importText:"", importMsg:"",
+  backupShow:false, carry:null, carryForm:{investment:"",payout:"",days:"",winRate:""}, carryMsg:"", restoreText:"", restoreStage:0, restoreMsg:"", importText:"", importMsg:"", mcOpen:false, mcText:"", mcMsg:"", mcRun:false,
 };
 
 let db=null, userNS=null, myId=null;
@@ -437,6 +455,25 @@ function behaviorAdd(m,s){
     g.rot+=(s.rotations||0); g.inv+=(s.rotInvest||0);
   }
 }
+function dayFlagLabel(s){
+  if(!s || s.specialDay!==true) return "";
+  const fl=Array.isArray(s.dayFlags)?s.dayFlags.filter(x=>x):[];
+  return "★"+(fl.length?fl.join("・"):"特定日");
+}
+function dayCmpAdd(m,s){
+  const k=(s.specialDay===true)?"sp":"nm";
+  const g=m[k]||(m[k]={n:0,profit:0,exp:0,rot:0,inv:0});
+  g.n+=1; g.profit+=s.profit||0; g.exp+=s.expectedProfit||0;
+  if((s.rotations||0)>0){ g.rot+=s.rotations; g.inv+=s.rotInvest||0; }
+}
+function dayCmpHtml(m){
+  if(!m.sp || m.sp.n===0) return "";
+  const nm=m.nm||{n:0,profit:0,exp:0,rot:0,inv:0};
+  const sg=v=>(v>=0?"+":"")+jpy(v);
+  const col=v=>v>=0?"var(--green)":"var(--red)";
+  const row=(label,g,gold)=>`<div class="msub" style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline"><span style="font-weight:700;${gold?"color:var(--gold)":""}">${label}</span><span>${g.n}件</span><span>収支 <b style="color:${col(g.profit)}">${sg(g.profit)}</b></span><span>期待収支 <b style="color:${col(g.exp)}">${sg(g.exp)}</b></span><span>平均回転率 <b>${g.inv>0?(g.rot/(g.inv/1000)).toFixed(1)+"回":"-"}</b></span></div>`;
+  return `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)"><div class="ic-cap" style="margin-bottom:4px">特定日・イベントと通常日の比較</div>${row("★特定日・イベント",m.sp,true)}${row("通常日",nm,false)}</div>`;
+}
 function behaviorHtml(m){
   const row1=[];
   if((m.bRot||0)>0){
@@ -537,7 +574,16 @@ function render(){
 function renderHome(){
   const enrichedAll = getEnriched();
   const hk = (state.homeKind==="pachi"||state.homeKind==="slot") ? state.homeKind : "all";
-  const enriched = hk==="all" ? enrichedAll : enrichedAll.filter(s=>kindOf(s)===hk);
+  const enrichedHk = hk==="all" ? enrichedAll : enrichedAll.filter(s=>kindOf(s)===hk);
+  const hp = (state.homePeriod==="this"||state.homePeriod==="last") ? state.homePeriod : "all";
+  const nowD = new Date();
+  const ymKey = (y,m)=>y+"-"+String(m).padStart(2,"0");
+  const thisKey = ymKey(nowD.getFullYear(), nowD.getMonth()+1);
+  const lastD = new Date(nowD.getFullYear(), nowD.getMonth()-1, 1);
+  const lastKey = ymKey(lastD.getFullYear(), lastD.getMonth()+1);
+  const periodKey = hp==="this" ? thisKey : (hp==="last" ? lastKey : null);
+  const enriched = periodKey ? enrichedHk.filter(s=>String(s.date||"").slice(0,7)===periodKey) : enrichedHk;
+  const periodEmpty = hp!=="all" && enriched.length===0;
   const pachiL = enriched.filter(s=>kindOf(s)==="pachi");
   const slotL = enriched.filter(s=>kindOf(s)==="slot");
   const sum = (L,f)=>L.reduce((a,s)=>a+(f(s)||0),0);
@@ -555,7 +601,7 @@ function renderHome(){
 
   const sorted = [...enriched].sort((a,b)=>new Date(a.date)-new Date(b.date));
   // ---- 他アプリからの引き継ぎ(合計値)と勝率(「全体」表示のときだけ合算) ----
-  const carry = hk==="all" ? (state.carry || null) : null;
+  const carry = (hk==="all" && hp==="all") ? (state.carry || null) : null;
   const cInv = carry ? (Number(carry.investment)||0) : 0;
   const cPay = carry ? (Number(carry.payout)||0) : 0;
   const cDays = carry ? (Number(carry.days)||0) : 0;
@@ -576,7 +622,8 @@ function renderHome(){
     return {date:s.date, actual:cumA, expected:Math.round(cumE)};
   });
   let overallHamari = 0;
-  for(const s of sorted){
+  const sortedHk = [...enrichedHk].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  for(const s of sortedHk){
     if(kindOf(s)!=="pachi") continue;
     if((s.hitCount||0) > 0) overallHamari = 0;
     else overallHamari += (s.rotations||0);
@@ -608,7 +655,7 @@ function renderHome(){
     if(!modelMap[key]) modelMap[key]={name:nm,kind:kd,investment:0,payout:0,profit:0,count:0,rotations:0,hits:0,kakuhen:0,renchan:0,jitan:0,charge:0,expected:0,games:0,big:0,reg:0,rotInv:0,last:""};
     const mo=modelMap[key];
     if((s.date||"")>mo.last) mo.last=s.date;
-    if(kd==="pachi") behaviorAdd(mo,s);
+    if(kd==="pachi"){ behaviorAdd(mo,s); dayCmpAdd(mo,s); }
     mo.investment+=s.investment; mo.payout+=s.payout; mo.profit+=s.profit; mo.count+=1; mo.expected+=s.expectedProfit||0;
     if(kd==="pachi"){
       mo.rotations+=s.rotations||0; if((s.rotations||0)>0) mo.rotInv+=s.rotInvest;
@@ -677,42 +724,59 @@ function renderHome(){
         <div class="cell"><div class="cap">発生率</div><div class="orb v">${tSen>0?"1/"+Math.round(tBRot/tSen):"-"}<span style="font-size:0.6rem"> 回転</span></div></div>
       </div>
     </div>` : "";
-  const heroTitle = "実際の総収支" + (hk==="pachi"?"(パチンコ)":hk==="slot"?"(スロット)":"");
+  const hamariCard = (hk!=="slot" && overallHamari > 0) ? `
+    <div class="hamaricard">
+      <div class="cap">全機種合算ハマり</div>
+      <div class="orb v">${overallHamari.toLocaleString("ja-JP")}回転</div>
+    </div>` : "";
+  const lampCells = (hk==="slot") ? `
+        <div class="cell"><div class="cap">総ゲーム数</div><div class="orb v">${totalGames.toLocaleString("ja-JP")}<span style="font-size:0.6rem"> G</span></div></div>
+        <div class="cell"><div class="cap">BIG / REG</div><div class="orb v">${totalBig} / ${totalReg}</div></div>
+        <div class="cell"><div class="cap">ボーナス合算確率</div><div class="orb v">${fmtProb(totalGames,totalBig+totalReg)}</div></div>` : `
+        <div class="cell"><div class="cap">大当り</div><div class="orb v">${totalHits.toLocaleString("ja-JP")}<span style="font-size:0.6rem"> 回</span></div></div>
+        <div class="cell"><div class="cap">総回転</div><div class="orb v">${totalRotations.toLocaleString("ja-JP")}</div></div>
+        <div class="cell"><div class="cap">平均回転率</div><div class="orb v">${pachiInv>0?(totalRotations/(pachiInv/1000)).toFixed(1):"-"}</div></div>`;
+  const heroTitle = (hp==="this"?"今月の実際収支":hp==="last"?"先月の実際収支":"実際の総収支") + (hk==="pachi"?"(パチンコ)":hk==="slot"?"(スロット)":"");
 
   return `
-    <div class="seg">
+    <div class="seg" style="margin-top:6px">
+      ${[["all","累計"],["this","今月"],["last","先月"]].map(([k,l])=>`<button class="${hp===k?"on":""}" data-hp="${k}">${l}</button>`).join("")}
+    </div>
+    <div class="pills">
       ${[["all","全体"],["pachi","パチンコ"],["slot","スロット"]].map(([k,l])=>`<button class="${hk===k?"on":""}" data-hk="${k}">${l}</button>`).join("")}
     </div>
     ${enrichedAll.length===0 ? `
     <div class="section" style="margin-top:12px">
       <h2 class="section-title" style="margin-bottom:8px">はじめに</h2>
       <div style="font-size:0.82rem;line-height:1.8">
-        1. 「機種登録」で打つ機種を登録(パチンコは期待出玉・ボーダー、スロットは機械割)<br>
+        1. 「機種登録」で打つ機種を登録(noteの機種コードを貼るとすぐ入ります)<br>
         2. 「店舗登録」でホールを登録(換金率・スロ交換率・等価/非等価)<br>
         3. 「収支記録」から日々の記録を入力(パチンコもスロットも記録できます)<br>
         <span class="muted">記録するほど、ここに収支・期待値・ハマりなどが表示されます。<br>他アプリの合計値を引き継ぐ場合は、画面一番下の「他アプリからの引き継ぎ」から入力できます。</span>
       </div>
     </div>` : ""}
+    ${periodEmpty ? `<div class="section"><div class="empty" style="margin-top:0">この期間の記録はありません</div></div>
+    ${hamariCard}` : `
     <div class="hero">
       <div class="cap">${heroTitle}</div>
-      ${led(shownProfit,"2.6rem")}
+      ${led(shownProfit,"54px")}
+      ${hk==="all" ? `<div class="muted" style="font-size:0.66rem;margin-top:6px">記録 ${enriched.length}件(パチ${pachiL.length}・スロ${slotL.length})</div>` : ""}
       <div class="pair">
-        <div><div class="cap">期待収支</div>${led(totalExpected,"1.05rem")}</div>
+        <div><div class="cap">期待収支</div><span class="led" style="font-size:1.05rem;color:var(--gold)">${totalExpected>0?"+":""}${jpy(totalExpected)}</span></div>
         <div><div class="cap">差分</div>${led(diff,"1.05rem")}</div>
       </div>
-      <div class="statcells">${heroCells}
+      <div class="statcells three">${baseCells}
       </div>
       ${carry ? `<div class="muted" style="font-size:0.64rem;margin-top:8px;line-height:1.5">※ 他アプリから引き継いだ合計値を含みます。期待収支・差分は本アプリの記録分のみです。</div>` : ""}
-      ${(hk==="pachi" && overallHamari > 0) ? `
-        <div class="hamari">
-          <div class="cap">🔥 全機種合算ハマり(前回の当たりから)</div>
-          <div class="orb" style="font-weight:900;font-size:1.3rem;color:var(--gold)">${overallHamari.toLocaleString("ja-JP")}回転</div>
-        </div>
-      ` : ""}
     </div>
 
+    <div class="statcells three lamp">${lampCells}
+    </div>
+
+    ${hamariCard}
+
     <div class="section">
-      <div class="section-head"><h2 class="section-title">実際 vs 期待の推移</h2></div>
+      <div class="section-head"><h2 class="section-title">スランプグラフ(実際 vs 期待)</h2></div>
       ${chartData.length===0 ? `<div class="empty">まだ記録がありません。</div>` : `
         <div class="chartwrap">
           <button class="expandbtn" id="expandChartBtn">${state.chartExpanded?"✕":"⤢"}</button>
@@ -725,12 +789,13 @@ function renderHome(){
       `}
     </div>
 
+    ${hp==="all" ? `
     <div class="section">
       <h2 class="section-title" style="margin-bottom:12px">月別収支</h2>
       ${monthlyStats.length===0 ? `<div class="empty">まだ記録がありません。</div>` :
         (state.monthMore?monthlyStats:monthlyStats.slice(0,5)).map(m=>{ const open=!!state.monthOpen[m.month]; return `
           <div class="mrow">
-            <div class="mtop" data-motoggle="${m.month}" style="cursor:pointer"><span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${m.month}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span></span><span class="orb" style="font-weight:900;font-size:0.9rem;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span></div>
+            <div class="mtop" data-motoggle="${m.month}" style="cursor:pointer"><span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${m.month}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span></span><span class="orb" style="font-weight:900;font-size:20px;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span></div>
             ${open ? `<div>
             <div class="msub">投資${jpy(m.investment)} → 回収${jpy(m.payout)} ・ ${m.count}件</div>
             <div class="chips">
@@ -749,6 +814,7 @@ function renderHome(){
         `; }).join("")}
       ${monthlyStats.length>5 ? `<button class="btn ghost full" id="monthMoreBtn" style="margin-top:6px">${state.monthMore?"直近5か月だけにする":"もっと見る(残り"+(monthlyStats.length-5)+"か月)"}</button>` : ""}
     </div>
+    ` : ""}
 
     ${hk==="slot" ? `
     <div class="section">
@@ -804,12 +870,17 @@ function renderHome(){
               ${(m.hamari||0) > 0 ? `<span class="chip hot">🔥 ${m.hamari.toLocaleString("ja-JP")}回転ハマり中</span>` : ""}`}
             </div>
             ${m.kind==="slot" ? "" : behaviorHtml(m)}
+            ${m.kind==="slot" ? "" : dayCmpHtml(m)}
             </div>` : ""}
           </div>
         `; }).join("")}
     </div>
-    <div class="section">
-      <h2 class="section-title" style="margin-bottom:8px">他アプリからの引き継ぎ(合計値)</h2>
+    `}
+
+    <div class="section" style="padding-top:6px; padding-bottom:6px">
+      ${(()=>{ const open=!!state.homeFold["carry"] || !!state.carryMsg; return `
+      <div class="foldrow first ${open?"open":""}" data-ftoggle="carry"><span>他アプリからの引き継ぎ(合計値)</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">
       <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">
         他の収支アプリ(P-WORLDなど)の合計値を入力すると、ホームの総収支・総投資額・総回収額・勝率に合算されます。記録の中身は取り込まず、合計値だけを引き継ぎます。
       </div>
@@ -827,15 +898,17 @@ function renderHome(){
         <button class="btn ghost full" id="carryClear">解除</button>
       </div>
       ${state.carry ? `<div style="margin-top:10px;font-size:0.78rem;line-height:1.7">引き継ぎ中:投資${jpy(Number(state.carry.investment)||0)} / 回収${jpy(Number(state.carry.payout)||0)} / 実収支 <b style="color:${(Number(state.carry.payout)||0)-(Number(state.carry.investment)||0)>=0?'var(--green)':'var(--red)'}">${jpy((Number(state.carry.payout)||0)-(Number(state.carry.investment)||0))}</b>${Number(state.carry.days)>0?` / ${Number(state.carry.days)}日・勝率${Number(state.carry.winRate)||0}%`:""}</div>` : ""}
-      ${state.carryMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--gold)">${state.carryMsg}</div>` : ""}
-    </div>
-
-    <div class="section">
-      <h2 class="section-title" style="margin-bottom:8px">他アプリから記録を取り込む</h2>
-      <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">「パチ太郎 釘ナビ」などで出力した連携コードを貼り付けると、実戦記録として追加されます(今のデータはそのまま残ります)。同じ記録(同じID)を送り直すと、二重にならず上書き更新されます。</div>
-      <textarea class="inp" id="importText" style="height:90px;font-size:0.7rem" placeholder="連携コードを貼り付け">${state.importText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
-      <button class="btn full" id="importBtn" style="margin-top:8px">記録を取り込む</button>
-      ${state.importMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--gold)">${state.importMsg}</div>` : ""}
+      ${state.carryMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.carryMsg}</div>` : ""}
+      </div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["import"] || !!state.importMsg; return `
+      <div class="foldrow ${open?"open":""}" data-ftoggle="import"><span>${IMPORT_MODEL_ONLY?"機種コードを取り込む":"他アプリから記録を取り込む"}</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">
+      ${IMPORT_MODEL_ONLY ? `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">配られた機種コードを貼り付けると、機種登録に追加されます(同じ名前の機種は上書き、今の記録はそのまま残ります)。</div>` : `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">「パチ太郎 釘ナビ」などで出力した連携コードを貼り付けると、実戦記録として追加されます(今のデータはそのまま残ります)。同じ記録(同じID)を送り直すと、二重にならず上書き更新されます。釘ナビの機種コードも貼り付けられます(機種登録に追加されます)。</div>`}
+      ${noteLinkHtml("margin:-4px 0 10px")}
+      <textarea class="inp" id="importText" style="height:90px;font-size:0.7rem" placeholder="${IMPORT_MODEL_ONLY?"機種コード(KN2:… / KNAV-M1:…)を貼り付け":"連携コードを貼り付け"}">${state.importText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+      <button class="btn full" id="importBtn" style="margin-top:8px">${IMPORT_MODEL_ONLY?"機種を取り込む":"記録を取り込む"}</button>
+      ${state.importMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.importMsg}</div>` : ""}
+      ${IMPORT_MODEL_ONLY ? "" : `
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
         <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:8px">pRecordのCSVファイルも取り込めます。取り込む前に、件数・期間・合計収支を確認できます。回収額は円のまま記録します。</div>
         <label class="btn ghost full" style="cursor:pointer">CSVファイルを選ぶ(pRecord)<input type="file" id="csvFile" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></label>
@@ -850,10 +923,11 @@ function renderHome(){
             </div>
           </div>` : ""}
       </div>
-    </div>
-
-    <div class="section">
-      <h2 class="section-title" style="margin-bottom:8px">データのバックアップ・引き継ぎ</h2>
+      `}
+      </div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["backup"] || !!state.restoreMsg; return `
+      <div class="foldrow ${open?"open":""}" data-ftoggle="backup"><span>データのバックアップ・引き継ぎ</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">
       <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">
         機種変更などの前に、バックアップコードをコピーして保管しておくと、新しい端末でそのまま復元できます。
       </div>
@@ -866,7 +940,8 @@ function renderHome(){
       <div class="muted" style="font-size:0.72rem;margin-bottom:6px">復元:バックアップコードを貼り付けてください(今のデータは上書きされます)</div>
       <textarea class="inp" id="restoreText" style="height:90px;font-size:0.7rem" placeholder="ここに貼り付け">${state.restoreText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
       <button class="btn full" id="restoreBtn" style="margin-top:8px">${state.restoreStage===1?"本当に上書きして復元する":"復元する"}</button>
-      ${state.restoreMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--gold)">${state.restoreMsg}</div>` : ""}
+      ${state.restoreMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.restoreMsg}</div>` : ""}
+      </div>` : ""}`; })()}
     </div>
   `;
 }
@@ -1013,6 +1088,7 @@ function handleCsvText(text, fileName){
   if(recs.length===0) return fail("取り込める記録がありません(重複"+dup+"件・不正"+invalid+"件)。");
   const newStores=[]; recs.forEach(x=>{ if(x.store && !state.stores.some(st=>st.name===x.store) && newStores.indexOf(x.store)<0) newStores.push(x.store); });
   state.csvPending={recs:recs, invalid:invalid, dup:dup, newStores:newStores, fileName:fileName||""};
+  state.homeFold=Object.assign({},state.homeFold,{import:true});
   state.importMsg="";
   render();
 }
@@ -1044,7 +1120,89 @@ function commitCsv(){
   if(stores.length!==state.stores.length) saveStores(stores);
   if(add.length>0) saveSessions([...state.sessions, ...add]); else render();
 }
+const KN2_RATES=["4.3","4","3.5","3.3","3","2.5"];
+function parseKN2(text){
+  const out=[];
+  const n=v=>{if(v===undefined||v===null||v==="")return null;const x=Number(v);return isFinite(x)?x:null};
+  for(const p of String(text).split(/(?=KN2S?:)/)){
+    const m=p.match(/^KN2(S?):([^\n]*)/);if(!m)continue;
+    const line=m[2],bar=line.indexOf("|");if(bar<0)continue;
+    const name=line.slice(0,bar).trim();if(!name)continue;
+    const f=(line.slice(bar+1).trim().split(/\s/)[0]||"").split("|");
+    if(m[1]==="S"){const r=(f[0]||"").split("/");out.push({kind:"slot",name,rates:[0,1,2,3,4,5].map(i=>{const x=n(r[i]);return x>0?x:null})})}
+    else{
+      const borders={};
+      for(const seg of f.slice(1)){const q=seg.match(/^([\d.]+)=([^/]*)(?:\/(.*))?$/);if(!q||!KN2_RATES.includes(q[1]))continue;const mo=n(q[2]),ca=n(q[3]);if(mo!=null||ca!=null)borders[q[1]]={mochi:mo,cash:ca}}
+      out.push({kind:"pachi",name,avgPayout:n(f[0])||0,borders});
+    }
+  }
+  return out;
+}
+const kfmt=v=>v==null||v===""||!isFinite(Number(v))?"":String(Math.round(Number(v)*100)/100);
+const kname=s=>String(s||"").replace(/[|\r\n]/g,"｜").replace(/\s+/g," ").trim();
+function makeKN2(list){return list.map(it=>kindOf(it)==="slot"
+  ?"KN2S:"+kname(it.name)+"|"+[0,1,2,3,4,5].map(i=>kfmt(it.rates&&Number(it.rates[i])>0?it.rates[i]:null)).join("/")
+  :"KN2:"+kname(it.name)+"|"+(Number(it.avgPayout)>0?kfmt(it.avgPayout):"")+KN2_RATES.filter(r=>(it.borders||{})[r]).map(r=>"|"+r+"="+kfmt(it.borders[r].mochi)+"/"+kfmt(it.borders[r].cash)).join("")
+).join("\n")}
+const MODEL_CODE_RE=/KNAV-M1:|KN2S?:/;
+function doImportModels(text){
+  const fail=()=>{ if(state.mcRun) state.mcMsg="機種コードの形式が違うようです"; else state.importMsg="機種コードの形式が違うようです"; render(); };
+  const list=[];
+  try{
+    for(const code of (String(text).match(/KNAV-M1:[A-Za-z0-9_-]+/g)||[])){
+      let b=code.slice("KNAV-M1:".length).replace(/-/g,"+").replace(/_/g,"/");
+      while(b.length%4) b+="=";
+      const bin=atob(b); const bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      const obj=JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      if(!obj || obj.v!==1 || !Array.isArray(obj.m)) return fail();
+      list.push(...obj.m);
+    }
+  }catch(e){ return fail(); }
+  list.push(...parseKN2(text));
+  return registerModels(list);
+}
+function registerModels(list){
+  const work=[...state.models];
+  let added=0, updated=0, skipped=0; const base=Date.now(); let seq=0;
+  for(const x of list){
+    if(!x || typeof x!=="object"){ skipped++; continue; }
+    const kind = x.kind==="slot" ? "slot" : "pachi";
+    const name = String(x.name==null?"":x.name).trim();
+    if(!name){ skipped++; continue; }
+    let data;
+    if(kind==="slot"){
+      const src=Array.isArray(x.rates)?x.rates:[];
+      const rates=[0,1,2,3,4,5].map(i=>{ const v=src[i]; const n=(v===null||v===undefined||v===""||typeof v==="boolean")?NaN:Number(v); return (isFinite(n)&&n>0)?n:null; });
+      data={kind:"slot", name:name, rates:rates};
+    } else {
+      const b4 = x.borders && x.borders["4"];
+      const mochi = b4 ? Number(b4.mochi) : NaN;
+      if(!(b4 && b4.mochi!==null && b4.mochi!==undefined && b4.mochi!=="" && isFinite(mochi) && mochi>0)){ skipped++; continue; }
+      const cash = Number(b4.cash);
+      data={kind:"pachi", name:name, avgPayout:Number(x.avgPayout)||0, borderStock:mochi, borderCash:(isFinite(cash)&&cash>0)?cash:(mochi+1)};
+    }
+    const i=work.findIndex(m=>m.name===name && kindOf(m)===kind);
+    if(i>=0){
+      work[i]=Object.assign({}, work[i], data); updated++;
+    } else {
+      work.push(Object.assign({id:String(base+(seq++))}, data)); added++;
+    }
+  }
+  const resMsg="機種コードから 追加"+added+"件・更新"+updated+"件・スキップ"+skipped+"件";
+  if(state.mcRun){ state.mcMsg=resMsg; state.mcText=""; if(added+updated>0) state.mcOpen=false; }
+  else { state.importMsg=resMsg; state.importText=""; }
+  if(added+updated>0) saveModels(work); else render();
+}
+function doModelCodeAdd(){
+  const txt=String(state.mcText||"");
+  if(!MODEL_CODE_RE.test(txt)){ state.mcMsg="機種コードが見つかりません(KN2: で始まる部分をコピーしてください)"; render(); return; }
+  state.mcRun=true;
+  try{ doImportModels(txt); } finally { state.mcRun=false; }
+}
 function doImport(){
+  if(MODEL_CODE_RE.test(String(state.importText||""))) return doImportModels(String(state.importText));
+  if(IMPORT_MODEL_ONLY){ state.importMsg="機種コードだけを受け取れます。「KN2:」または「KNAV-M1:」で始まるコードを貼り付けてください。"; render(); return; }
   let obj;
   const fail=()=>{ state.importMsg="連携コードの形式が違うようです(バックアップコードは下の「復元」へ)"; render(); };
   try{ obj = JSON.parse(state.importText.trim()); }catch(e){ return fail(); }
@@ -1091,7 +1249,8 @@ function doImport(){
         hitCount:num(r.hitCount), kakuhenCount:num(r.kakuhenCount), renchanCount:num(r.renchanCount), jitanCount:num(r.jitanCount), chargeCount:num(r.chargeCount),
         senbare:num(r.senbare), senbareHit:num(r.senbareHit), holdAvg:nul(r.holdAvg!=null?r.holdAvg:r.holdMaxAvg), holdMaxAvg:null, holdN:num(r.holdN),
         overCount:num(r.overCount), sectionN:num(r.sectionN),
-        stroke:(r.stroke===null||r.stroke===undefined||String(r.stroke).trim()==="")?null:String(r.stroke).trim()
+        stroke:(r.stroke===null||r.stroke===undefined||String(r.stroke).trim()==="")?null:String(r.stroke).trim(),
+        specialDay:(r.specialDay===true||r.specialDay==="true"), dayFlags:(Array.isArray(r.dayFlags)?r.dayFlags.map(x=>String(x==null?"":x).trim()).filter(x=>x):[])
       });
     }
     const rush = (kind==="pachi") ? rushFromRaw(r) : null;
@@ -1158,22 +1317,22 @@ function renderChart(data, expanded){
   for(let i=0;i<=yTicks;i++){
     const v = min + (range*i/yTicks);
     const yy = y(v);
-    gridLines += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${w-padR}" y2="${yy.toFixed(1)}" stroke="#2a2d42" stroke-width="1" stroke-dasharray="2,3"/>`;
-    gridLines += `<text x="${padL-6}" y="${(yy+3).toFixed(1)}" font-size="9" fill="#8d90a6" text-anchor="end">${Math.round(v/1000)}k</text>`;
+    gridLines += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${w-padR}" y2="${yy.toFixed(1)}" stroke="#1A2030" stroke-width="1" stroke-dasharray="2,3"/>`;
+    gridLines += `<text x="${padL-6}" y="${(yy+3).toFixed(1)}" font-size="9" fill="#A9B0C2" text-anchor="end">${Math.round(v/1000)}k</text>`;
   }
   const lastIdx = data.length-1;
   const labelStep = Math.max(1, Math.ceil(data.length/6));
   let xLabels="";
   data.forEach((d,i)=>{
     if(i%labelStep===0 || i===lastIdx){
-      xLabels += `<text x="${x(i).toFixed(1)}" y="${h-6}" font-size="9" fill="#8d90a6" text-anchor="middle">${d.date.slice(5)}</text>`;
+      xLabels += `<text x="${x(i).toFixed(1)}" y="${h-6}" font-size="9" fill="#A9B0C2" text-anchor="middle">${d.date.slice(5)}</text>`;
     }
   });
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     ${gridLines}
-    <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w-padR}" y2="${zeroY.toFixed(1)}" stroke="#8d90a6" stroke-width="1"/>
-    <path d="${pathFor('expected')}" fill="none" stroke="#e3b64f" stroke-width="2" stroke-dasharray="4,3"/>
-    <path d="${pathFor('actual')}" fill="none" stroke="#3ddc84" stroke-width="2"/>
+    <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w-padR}" y2="${zeroY.toFixed(1)}" stroke="#2A3142" stroke-width="1"/>
+    <path d="${pathFor('expected')}" fill="none" stroke="#FFC94D" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="${pathFor('actual')}" fill="none" stroke="#3DE39A" stroke-width="2"/>
     ${xLabels}
   </svg>`;
 }
@@ -1368,7 +1527,7 @@ function renderSessions(){
     : displayList.map(s=>`
       <div class="row">
         <div>
-          <div style="font-size:0.85rem;font-weight:700"><span class="kbadge ${kindOf(s)==="slot"?"slot":""}">${kindOf(s)==="slot"?"スロ":"パチ"}</span>${s.source==="pRecord"?`<span class="kbadge src">pRecord</span>`:""}${s.date} ${s.modelName?`・${s.modelName}`:""}</div>
+          <div style="font-size:0.85rem;font-weight:700"><span class="kbadge ${kindOf(s)==="slot"?"slot":""}">${kindOf(s)==="slot"?"スロ":"パチ"}</span>${s.source==="pRecord"?`<span class="kbadge src">pRecord</span>`:""}${s.date}${dayFlagLabel(s)?` <span style="font-size:0.68rem;color:var(--gold);font-weight:600">${escHtml(dayFlagLabel(s))}</span>`:""} ${s.modelName?`・${s.modelName}`:""}</div>
           ${(s.payoutYen!=null && !(s.rotations>0) && !(s.games>0)) ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}投資${jpy(s.investment)} → 回収${jpy(s.payout)}</div>` : (kindOf(s)==="slot" ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${(s.games||0).toLocaleString("ja-JP")}G・BIG${s.bigCount||0}/REG${s.regCount||0}${s.estSetting?`・推測設定${s.estSetting}`:""}${AIM_LABEL[s.aim]?`・${AIM_LABEL[s.aim]}`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>` : `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${s.rotations}回転${(s.rotStart!=null&&s.rotEnd!=null)?`[${s.rotStart}→${s.rotEnd}]`:""}${s.rotRate!=null?` <span style="color:${s.border?(s.rotRate>=s.border?'var(--green)':'var(--red)'):'var(--text)'}">回転率${s.rotRate.toFixed(1)}${s.border?`(ボーダー${s.border.toFixed(1)})`:""}</span>`:""}${s.hitCount?`(大当たり${s.hitCount}回${s.kakuhenCount?`・確変突入${s.kakuhenCount}回`:""}${s.renchanCount?`・連チャン${s.renchanCount}回`:""}${s.jitanCount?`・時短${s.jitanCount}回`:""}${s.chargeCount?`(チャージ${s.chargeCount}回)`:""})`:""}${s.senbare>0?` <span style="font-size:0.64rem">先バレ${s.senbare}回(当たり${s.senbareHit||0}回)</span>`:""}${(s.stroke && s.stroke!=="普通")?` <span style="font-size:0.64rem">ストローク:${s.stroke}</span>`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>`)}
           ${rushHtml(s)}
           ${s.memo?`<div style="font-size:0.66rem;margin-top:2px" class="muted">${escHtml(s.memo)}</div>`:""}
@@ -1402,6 +1561,20 @@ function renderSessions(){
 }
 
 // ---------- MODELS ----------
+function modelShareCode(){
+  const m=state.models.map(x=>{
+    if(kindOf(x)==="slot") return {kind:"slot", name:x.name, maker:"", memo:"", rates:(x.rates||[]).map(v=>(Number(v)>0?Number(v):null))};
+    return {kind:"pachi", name:x.name, maker:"", type:"", prob:"", avgPayout:Number(x.avgPayout)||0, memo:"", borders:{"4":{cash:Number(x.borderCash)||0, mochi:Number(x.borderStock)||0}}};
+  });
+  const d=new Date(); const pad=n=>String(n).padStart(2,"0");
+  const json=JSON.stringify({v:1, issued:d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()), m:m});
+  const bytes=new TextEncoder().encode(json); let bin=""; bytes.forEach(c=>{ bin+=String.fromCharCode(c); });
+  return "KNAV-M1:"+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function modelOnlyBackupCode(){
+  // 旧版でも「復元」で読める形(機種だけ。記録は空・店舗は初期値になる)
+  return JSON.stringify({v:1, models:state.models, sessions:[], carry:null});
+}
 function renderModels(){
   const pachiModels = state.models.filter(m=>kindOf(m)==="pachi").sort((a,b)=>a.borderStock-b.borderStock);
   const slotModels = state.models.filter(m=>kindOf(m)==="slot").sort((a,b)=>String(a.name).localeCompare(String(b.name),"ja"));
@@ -1477,11 +1650,36 @@ function renderModels(){
       <div class="section">
         <div class="section-head">
           <h2 class="section-title">機種登録</h2>
-          ${!state.showModelForm ? `<button class="btn" id="newModel">＋ 追加</button>` : ""}
+          ${!state.showModelForm ? `<span style="display:flex;gap:6px"><button class="btn ghost" id="mcToggle">機種コードで追加</button><button class="btn" id="newModel">＋ 追加</button></span>` : ""}
         </div>
+        ${(!state.showModelForm && state.mcOpen) ? `
+        <div style="margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--panel2,var(--panel))">
+          ${noteLinkHtml("margin-bottom:8px")}
+          <textarea id="mcText" rows="4" placeholder="機種コード(KN2:… / KNAV-M1:…)を貼り付け。noteの文章ごとでもOK" style="width:100%">${escHtml(state.mcText)}</textarea>
+          <button class="btn full" id="mcGo" style="margin-top:8px">取り込む</button>
+        </div>` : ""}
+        ${(!state.showModelForm && state.mcMsg) ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${escHtml(state.mcMsg)}</div>` : ""}
         ${formHtml}
-        ${state.models.length===0 && !state.showModelForm ? `<div class="empty">まだ機種がありません。「＋ 追加」から登録しましょう。</div>` : (state.showModelForm ? "" : listHtml)}
+        ${state.models.length===0 && !state.showModelForm ? `<div class="empty" style="padding:22px 14px"><div style="font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:8px">まずは機種を登録しましょう</div><div style="line-height:1.7;margin-bottom:14px">noteで配布している機種コードを貼れば、ボーダーと期待出玉がまとめて入ります。自分で入力することもできます。</div><button class="btn full" id="mcEmptyPaste">機種コードを貼る</button><button class="btn ghost full" id="mcEmptyManual" style="margin-top:8px">自分で入力する</button>${noteLinkHtml("margin-top:12px")}</div>` : (state.showModelForm ? "" : listHtml)}
       </div>
+      ${(!state.showModelForm && state.models.length>0) ? `
+      <div class="section">
+        <h2 class="section-title" style="margin-bottom:8px">機種を共有する</h2>
+        <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">登録している機種だけを、コードにして他の人に渡せます(実戦記録や店舗は含まれません)。受け取った人は、ホームの「他アプリから記録を取り込む」の欄に貼り付けると、機種登録に追加されます。同じ名前の機種は上書きされます。</div>
+        <button class="btn ghost full" id="modelShareToggle">${state.modelShareShow?"機種コードを閉じる":"機種コードを表示("+state.models.length+"機種)"}</button>
+        ${state.modelShareShow ? `
+          <textarea class="inp" id="modelCodeText" readonly style="margin-top:10px;height:110px;font-size:0.7rem">${escHtml(makeKN2(state.models.map(x=>kindOf(x)==="slot"?x:Object.assign({},x,{borders:{"4":{mochi:x.borderStock,cash:x.borderCash}}}))))}</textarea>
+          <div class="muted" style="font-size:0.68rem;margin-top:4px">欄をタップして全選択 → コピーして渡してください。受け取る側は、機種コード対応の版(最新版)が必要です。</div>
+        ` : ""}
+        <div style="height:14px"></div>
+        <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px"><b>旧版の人に渡す場合:</b>機種コードに対応していない古い版でも、「復元」で読める形のコードです。<b>復元すると、相手の今の記録・店舗・機種がすべて上書きされます。</b>まだ何も入れていない人にだけ使ってください(実戦記録は空、店舗は初期値になります)。</div>
+        <button class="btn ghost full" id="modelOldToggle">${state.modelOldShow?"旧版用コードを閉じる":"旧版用コードを表示(復元で読める形)"}</button>
+        ${state.modelOldShow ? `
+          <textarea class="inp" id="modelOldText" readonly style="margin-top:10px;height:110px;font-size:0.7rem">${modelOnlyBackupCode().replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+          <div class="muted" style="font-size:0.68rem;margin-top:4px">欄をタップして全選択 → コピー。相手は、ホームの「復元」欄に貼り付けて「復元する」を押します(確認のため、もう一度押します)。</div>
+        ` : ""}
+      </div>
+      ` : ""}
     </div>
   `;
 }
@@ -1724,7 +1922,15 @@ function wireEvents(){
   });
 
   if(state.tab==="home"){
+    document.querySelectorAll("[data-hp]").forEach(el=>{ el.onclick=()=>{ state.homePeriod=el.dataset.hp; render(); }; });
     document.querySelectorAll("[data-hk]").forEach(el=>{ el.onclick=()=>{ state.homeKind=el.dataset.hk; render(); }; });
+    document.querySelectorAll("[data-ftoggle]").forEach(el=>{ el.onclick=()=>{
+      const k=el.dataset.ftoggle; const msgKey={carry:"carryMsg",import:"importMsg",backup:"restoreMsg"}[k];
+      const open=!!state.homeFold[k] || !!state[msgKey];
+      state.homeFold=Object.assign({},state.homeFold,{[k]:!open});
+      if(open) state[msgKey]="";
+      render();
+    }; });
     const exp = document.getElementById("expandChartBtn");
     if(exp) exp.onclick=()=>{ state.chartExpanded=!state.chartExpanded; render(); };
     const bt=document.getElementById("backupToggle"); if(bt) bt.onclick=()=>{ state.backupShow=!state.backupShow; render(); };
@@ -1834,8 +2040,17 @@ function wireEvents(){
   }
 
   if(state.tab==="models"){
+    const mst=document.getElementById("modelShareToggle"); if(mst) mst.onclick=()=>{ state.modelShareShow=!state.modelShareShow; render(); };
+    const mot=document.getElementById("modelOldToggle"); if(mot) mot.onclick=()=>{ state.modelOldShow=!state.modelOldShow; render(); };
+    const mox=document.getElementById("modelOldText"); if(mox) mox.onclick=()=>{ mox.select(); };
+    const mcx=document.getElementById("modelCodeText"); if(mcx) mcx.onclick=()=>{ mcx.select(); };
     const nb=document.getElementById("newModel");
     if(nb) nb.onclick=()=>{ resetModelForm(); state.showModelForm=true; render(); };
+    const mcT=document.getElementById("mcToggle"); if(mcT) mcT.onclick=()=>{ state.mcOpen=!state.mcOpen; state.mcMsg=""; render(); };
+    const mcP=document.getElementById("mcEmptyPaste"); if(mcP) mcP.onclick=()=>{ state.mcOpen=true; state.mcMsg=""; render(); };
+    const mcM=document.getElementById("mcEmptyManual"); if(mcM) mcM.onclick=()=>{ resetModelForm(); state.showModelForm=true; render(); };
+    const mcX=document.getElementById("mcText"); if(mcX) mcX.oninput=e=>{ state.mcText=e.target.value; };
+    const mcG=document.getElementById("mcGo"); if(mcG) mcG.onclick=()=>{ doModelCodeAdd(); };
     document.querySelectorAll("[data-mfkind]").forEach(el=>{ el.onclick=()=>{ state.mf.kind=el.dataset.mfkind; render(); }; });
     for(let i=0;i<6;i++){ const rr=document.getElementById("mf_rate"+i); if(rr) rr.oninput=e=>{ state.mf.rates[i]=e.target.value; }; }
     const name=document.getElementById("mf_name"); if(name) name.oninput=e=>state.mf.name=e.target.value;
