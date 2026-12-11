@@ -200,9 +200,109 @@
   .kbadge{display:inline-block; font-size:0.56rem; font-weight:700; padding:1px 6px; border-radius:6px; margin-right:6px; vertical-align:1px; color:var(--green); background:var(--green-soft); border:1px solid rgba(61,227,154,0.25);}
   .kbadge.slot{color:#8fb1ff; background:rgba(143,177,255,0.12); border-color:rgba(143,177,255,0.3);}
   .kbadge.src{color:var(--muted); background:rgba(255,255,255,0.05); border-color:var(--border-strong);}
+  .swrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--border);cursor:pointer;}
+  .swrow b{display:block;font-size:0.84rem;font-weight:600;} .swrow small{display:block;font-size:0.66rem;color:var(--muted);line-height:1.5;margin-top:2px;}
+  .swrow input{width:20px;height:20px;accent-color:var(--accent);flex:none;}
+  .effchip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--border-strong);font-size:0.74rem;margin:0 6px 6px 0;background:rgba(255,255,255,0.04);}
+  .effchip.hit{border-color:rgba(61,227,154,0.6);color:var(--green);} .effchip.miss{color:var(--muted);}
+  .effchip button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.8rem;padding:0 2px;}
+  .modecard{display:block;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--border-strong);background:rgba(255,255,255,0.04);color:var(--text);margin-bottom:10px;cursor:pointer;font-family:inherit;}
+  .modecard.on{border-color:var(--accent);background:rgba(92,200,255,0.08);}
+  .modecard b{display:block;font-size:0.95rem;margin-bottom:4px;} .modecard span{font-size:0.72rem;color:var(--muted);line-height:1.6;display:block;}
   .optrow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
   .opt{flex:1; min-width:0; padding:9px 4px; border-radius:10px; border:1px solid var(--border-strong); background:rgba(255,255,255,0.03); color:var(--text); font-size:0.8rem; cursor:pointer; font-family:inherit;}
   .opt.on{background:#FFFFFF; color:#07090F; border-color:transparent; font-weight:700;}
+  .lifebox{margin:0 0 10px; padding:10px 12px; border-radius:14px; background:rgba(0,0,0,0.22); border:1px solid var(--border);}
+  .lifebox .lt{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:0.72rem;}
+  .lifebox .lt b{font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; font-size:0.95rem;}
+  .lifebar{position:relative; height:12px; margin-top:6px; border-radius:7px; background:#161C2B; overflow:hidden; border:1px solid rgba(255,255,255,0.06);}
+  .lifefill{height:100%; border-radius:7px; transition:width .3s;}
+  .lifebar .tick{position:absolute; top:0; bottom:0; width:1px; background:rgba(255,255,255,0.14);}
+  .lifebar .zero{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:800; letter-spacing:.12em; color:var(--red);}
+  .lifelink{display:block; margin:0 0 10px; font-size:0.72rem; color:var(--accent); text-align:right; cursor:pointer; background:none; border:none; padding:0; width:100%;}
+  .rptcard{padding:14px 14px 12px;}
+  .rpthead{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;}
+  .rpthead .t{font-size:0.95rem; font-weight:700;}
+  .rpthead button{background:rgba(255,255,255,0.06); border:1px solid var(--border); color:var(--text); border-radius:10px; width:34px; height:30px; font-size:1rem; cursor:pointer;}
+  .rpttitle{text-align:center; padding:12px 8px; margin-bottom:10px; border-radius:14px; background:#2A2412; border:1px solid rgba(255,201,77,0.28);}
+  .rpttitle .cap{font-size:0.62rem; color:var(--muted);}
+  .rpttitle .v{font-size:1.35rem; font-weight:800; color:#FFC94D; margin-top:2px;}
+  .rptgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;}
+  .rtile{padding:10px 10px; border-radius:12px; background:rgba(0,0,0,0.22); border:1px solid var(--border); min-width:0;}
+  .rtile .cap{font-size:0.62rem; color:var(--muted);}
+  .rtile .big{font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; font-size:1.25rem; line-height:1.25; margin-top:2px; word-break:break-all;}
+  .rtile .sub{font-size:0.66rem; color:var(--muted); margin-top:1px; word-break:break-all;}
+  .rtile.hi{background:#2A2412; border-color:rgba(255,201,77,0.45);}
+  .rtile.hi .cap{color:#C9B27A; font-size:0.66rem;}
+  .rtile.hi .big{font-size:1.5rem; color:#FFC94D;}
+  .rtile.hi .sub{color:#EAF2FF; font-size:0.72rem;}
+  .rptlist{border-top:1px solid var(--border); margin-top:4px;}
+  .rptrow{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--border); font-size:0.76rem;}
+  .rptrow span:first-child{color:var(--muted);}
+  .rptrow span:last-child{text-align:right; font-weight:600; word-break:break-all;}
+  .rptsmall{font-size:0.7rem;}
+  .badgegrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .badge2{padding:10px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,0.22); min-width:0;}
+  .badge2 .bn{font-size:0.8rem; font-weight:700;}
+  .badge2 .bc{font-size:0.64rem; color:var(--muted); margin-top:3px; line-height:1.5;}
+  .badge2.on{background:#2A2412; border-color:rgba(255,201,77,0.5);}
+  .badge2.on .bn{color:#FFC94D;}
+  .badge2.off{opacity:.55; filter:grayscale(1);}
+  /* ---- スクショモード(表示だけを整えるモード) ---- */
+  .shot{position:fixed; inset:0; z-index:9999; background:#07090F; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer;
+    padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px));}
+  .shotbody{width:100%; max-width:480px; display:flex; flex-direction:column; gap:8px;}
+  .shotbar{position:absolute; top:max(4px,env(safe-area-inset-top,0px)); left:8px; right:8px; display:flex; justify-content:space-between; z-index:3; opacity:0; pointer-events:none; transition:opacity .15s;}
+  .shotbar.on{opacity:1; pointer-events:auto;}
+  .shotbar button{background:rgba(20,26,42,0.92); border:1px solid var(--border-strong); color:var(--text); font-family:inherit; font-size:0.74rem; padding:3px 9px; border-radius:8px; cursor:pointer;}
+  .shotpanel{position:absolute; top:calc(max(4px,env(safe-area-inset-top,0px)) + 28px); left:12px; right:12px; max-width:456px; margin:0 auto; z-index:3; cursor:default; background:#12182A; border:1px solid var(--border-strong); border-radius:12px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .shotpanel button{font-family:inherit; font-size:0.72rem; padding:6px 4px; border-radius:8px; border:1px solid var(--border-strong); background:rgba(255,255,255,0.03); color:var(--muted); cursor:pointer; line-height:1.25;}
+  .shotpanel button.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700;}
+  .shotpanel .shotnote{grid-column:1/-1; font-size:0.64rem; color:var(--muted); line-height:1.4;}
+  .shotpanel .shotclose{grid-column:1/-1;}
+  .shotym{font-weight:900; font-size:1.05rem; letter-spacing:0.04em; line-height:22px; display:flex; align-items:center; gap:6px;}
+  .shotym .tag{font-size:0.64rem; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:0 5px; line-height:14px; letter-spacing:0;}
+  .shotbig{font-size:42px; line-height:46px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700;}
+  .shotsub{font-size:0.78rem; color:#C3CCE0; line-height:18px;}
+  .shotcal{display:grid; grid-template-columns:repeat(7,1fr); gap:3px;}
+  .shotcal .wd{text-align:center; font-size:0.68rem; color:#B4BFD6; line-height:16px;}
+  .shotcal .wd:first-child{color:#FF8FA2;} .shotcal .wd:last-child{color:#8fb1ff;}
+  .shot .calcell{min-height:36px; height:36px; padding:2px 1px; gap:0; justify-content:center; border-radius:8px; cursor:default;}
+  .shot .calcell .d{font-size:0.76rem; font-weight:700; line-height:13px;}
+  .shot .calcell .p{font-size:0.66rem; line-height:12px;}
+  .shotx{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .shotx > div:last-child:nth-child(odd){grid-column:1/-1;}
+  .shotbox{background:rgba(0,0,0,0.22); border:1px solid var(--border); border-radius:10px; padding:4px 8px; min-width:0;}
+  .shotcap{font-size:0.64rem; color:#B4BFD6; line-height:14px;}
+  .shotval{font-size:0.88rem; font-weight:700; line-height:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .shotmd{display:flex; justify-content:space-between; gap:6px; font-size:0.78rem; font-weight:700; line-height:18px;}
+  .shotmd span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+  .shotmd span:last-child{flex-shrink:0; white-space:nowrap;}
+  .shotlogo{align-self:flex-end; font-family:'Noto Sans JP',sans-serif; font-weight:900; font-size:0.92rem; line-height:20px; height:20px; color:#FFFFFF; letter-spacing:0.02em;}
+  .shotlogo .gold{color:var(--accent);}
+  .shotseg{display:flex;}
+  .shotseg button{border-radius:0 !important; min-width:34px;}
+  .shotseg button:first-child{border-radius:8px 0 0 8px !important;}
+  .shotseg button:last-child{border-radius:0 8px 8px 0 !important; border-left:none !important;}
+  .shotbar .shotseg button.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700;}
+  .shotrow{display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(0,0,0,0.22); border:1px solid var(--border); border-radius:10px; padding:5px 10px;}
+  .shotrow.pos{background:var(--green-soft); border-color:rgba(61,227,154,0.22);}
+  .shotrow.neg{background:var(--red-soft); border-color:rgba(255,107,130,0.22);}
+  .shotrow .l{min-width:0; flex:1;}
+  .shotrow .nm{font-size:0.88rem; font-weight:700; line-height:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .shotrow .sb{font-size:0.68rem; color:#B4BFD6; line-height:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .shotrow .kb{font-size:0.6rem; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:5px; padding:0 4px; margin-right:5px; line-height:13px; display:inline-block; vertical-align:1px;}
+  .shotrow .kb.slot{color:#FFC94D; border-color:#FFC94D;}
+  .shotrow .amt{font-size:1.05rem; flex-shrink:0; white-space:nowrap;}
+  .shotst{display:flex; gap:6px;}
+  .shotst > div{flex:1; min-width:0;}
+  .shotlist{display:flex; flex-direction:column; gap:6px;}
+  .shotrow .no{font-size:0.7rem; color:#C3CCE0; font-weight:700; margin-right:5px;}
+  .shotlist.dense .shotrow{padding:3px 10px;}
+  .shotlist.dense .nm{line-height:18px;}
+  .shotlist.dense .sb{line-height:14px;}
+  .shotbar .shotnav{display:flex; gap:4px; align-items:center;}
+  .shotbar button:disabled{opacity:0.3;}
 </style>
 </head>
 <body>
@@ -218,6 +318,7 @@
     <button data-tab="models"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><rect x="7" y="7" width="10" height="5.5" rx="1"/><path d="M8.5 16.5h1M14.5 16.5h1"/></svg></span><span class="lbl">機種登録</span></button>
     <button data-tab="stores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5c0 1.4 1.1 2.5 2.5 2.5S9 10.9 9 9.5c0 1.4 1.1 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.1 2.5 2.5 2.5S20 10.9 20 9.5"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/></svg></span><span class="lbl">店舗登録</span></button>
     <button data-tab="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span><span class="lbl">期待値</span></button>
+    <button data-tab="effects" id="navEffects" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="lbl">演出</span></button>
   </nav>
 </div>
 
@@ -272,7 +373,8 @@ let state = {
   selectedDay:null,
   showSessionForm:false,
   editingSessionId:null,
-  sf:{date:new Date().toISOString().slice(0,10),store:"",modelId:"",modelName:"",cash:"",stock:"",win:"",rotStart:"",rotEnd:"",rotations:"",payoutBalls:"",hitCount:"",kakuhenCount:"",renchanCount:"",jitanCount:"",chargeCount:"",cashAsStock:false,kind:"pachi",medalIn:"",medalOut:"",games:"",bigCount:"",regCount:"",aim:"",estSetting:"",expectedManual:"",memo:"",payoutYen:""},
+  effPick:null, effEdit:false, effNew:"", effNewP:false, effOpen:{},
+  sf:{effects:[],date:new Date().toISOString().slice(0,10),store:"",modelId:"",modelName:"",cash:"",stock:"",win:"",rotStart:"",rotEnd:"",rotations:"",payoutBalls:"",hitCount:"",kakuhenCount:"",renchanCount:"",jitanCount:"",chargeCount:"",cashAsStock:false,kind:"pachi",medalIn:"",medalOut:"",games:"",bigCount:"",regCount:"",aim:"",estSetting:"",expectedManual:"",memo:"",payoutYen:"",workH:"",workM:"",maxRenchan:"",cut:true},
   newStoreMode:false,
   // models tab
   showModelForm:false,
@@ -289,7 +391,7 @@ let state = {
   // home
   chartExpanded:false, homeKind:"all", modelSort:"recent", modelQuery:"", model3:false, modelOpen:{}, modelMore:{pachi:false,slot:false}, modelShareShow:false, homeFold:{}, homePeriod:"all", modelOldShow:false, monthOpen:{}, monthMore:false, csvPending:null,
   calcSlotModelId:"", calcSlotSetting:"", calcSlotGames:"", calcSlotStore:"", calcSlotCash:"",
-  backupShow:false, carry:null, carryForm:{investment:"",payout:"",days:"",winRate:""}, carryMsg:"", restoreText:"", restoreStage:0, restoreMsg:"", importText:"", importMsg:"", mcOpen:false, mcText:"", mcMsg:"", mcRun:false,
+  backupSrc:"", backupOut:"", backupFmt:"JSON", backupMsg:"", reportMonth:ymKeyOf(new Date()), reportYear:false, reportImgProfit:false, reportImgMsg:"", settings:{}, lifeForm:"", lifeMsg:"", backupShow:false, carry:null, carryForm:{investment:"",payout:"",days:"",winRate:""}, carryMsg:"", restoreText:"", restoreStage:0, restoreMsg:"", importText:"", importMsg:"", mcOpen:false, mcText:"", mcMsg:"", mcRun:false,
 };
 
 let db=null, userNS=null, myId=null;
@@ -337,6 +439,8 @@ async function initStorage(){
     if(lsStores) state.stores = normalizeStores(lsStores);
   }
 
+  const lsSettings = lsGet("settings");
+  if((!state.settings || Object.keys(state.settings).length===0) && Array.isArray(lsSettings) && lsSettings[0] && typeof lsSettings[0]==="object") state.settings = lsSettings[0];
   const lsCarry = lsGet("carry");
   if(Array.isArray(lsCarry) && lsCarry[0]){
     state.carry = lsCarry[0];
@@ -435,10 +539,37 @@ function rushHtml(s){
   if(s.rushSpins!=null && s.rushSpins>0) t+=" / 右打ち1回転あたり:"+fmtLoss((s.rushLoss||0)/s.rushSpins,1)+"発";
   return `<div style="font-size:0.64rem;margin-top:2px" class="muted">${t}</div>`;
 }
+function stageLabelOf(s){ return (s && typeof s.stageLabel==="string" && s.stageLabel.trim()) ? s.stageLabel.trim() : "ステージ"; }
+function stageHtml(s){
+  if(!showF("kn")) return "";
+  if(!s || kindOf(s)!=="pachi" || !((s.stageRot||0)>0)) return "";
+  const n=s.stageIn||0, r=s.stageRot;
+  return `<div style="font-size:0.66rem;margin-top:2px" class="muted">${escHtml(stageLabelOf(s))}経由 ${(n/r*100).toFixed(1)}%(${n}回/${r}回転)</div>`;
+}
+// 先バレの当たり数。釘ナビの senbareHit を優先し、0なのに大当たりが記録されている場合は
+// 「先バレのあとに当たりが付いた」とみなして補う(先バレ回数・大当たり回数を上限にする)。保存データは書き換えない。
+function senHitOf(s){
+  const sen=(s&&s.senbare)||0; if(sen<=0) return 0;
+  const ex=Math.max(0,(s.senbareHit)||0);
+  if(ex>0) return Math.min(ex,sen);
+  const hc=(s.hitCount)||0;
+  return hc>0 ? Math.min(sen,hc) : 0;
+}
+// 表示用の初当たり数 = 大当たり回数 − 連チャン数(0未満にはしない)。保存データ・先バレ等の計算は大当たり回数のまま。
+function firstHitOf(s){ return Math.max(0,((s&&s.hitCount)||0)-((s&&s.renchanCount)||0)); }
+// ---- スランプグラフの表示切替(収支グラフ / 期待値対比)。表示だけで、集計や保存データは変わらない
+function chartModeOf(){ return (state.settings && state.settings.chartMode)==="profit" ? "profit" : "ev"; }
+function evStartAuto(){
+  let m=""; getEnriched().forEach(s=>{ if(s.expectedProfit!=null && s.date){ const d=String(s.date); if(!m || d<m) m=d; } });
+  return m;
+}
+function evStartIsManual(){ return /^\d{4}-\d{2}-\d{2}$/.test((state.settings && state.settings.evStart)||""); }
+function evStartOf(){ return evStartIsManual() ? state.settings.evStart : evStartAuto(); }
+function jpDate(d){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||"")); return m ? Number(m[1])+"年"+Number(m[2])+"月"+Number(m[3])+"日" : String(d||""); }
 function hasBehav(s){ return (s.sectionN||0)>0 || (s.senbare||0)>0 || (s.holdN||0)>0; }
 const STROKE_ORDER=["弱","やや弱","普通","やや強","強"];
 function behaviorAdd(m,s){
-  m.sen=(m.sen||0)+(s.senbare||0); m.senHit=(m.senHit||0)+(s.senbareHit||0);
+  m.sen=(m.sen||0)+(s.senbare||0); m.senHit=(m.senHit||0)+senHitOf(s);
   if(hasBehav(s)) m.bRot=(m.bRot||0)+(s.rotations||0);
   const hv=(s.holdAvg!=null)?s.holdAvg:s.holdMaxAvg;
   if(hv!=null && (s.holdN||0)>0){ m.holdSum=(m.holdSum||0)+hv*s.holdN; m.holdN=(m.holdN||0)+s.holdN; }
@@ -448,6 +579,10 @@ function behaviorAdd(m,s){
     m.rTheory=(m.rTheory||0)+(s.rushTheory||0); m.rYen=(m.rYen||0)+(s.rushLoss||0)*ex; m.rCnt=(m.rCnt||0)+1;
     if(s.rushSpins!=null && s.rushSpins>0){ m.rsLoss=(m.rsLoss||0)+(s.rushLoss||0); m.rsSpins=(m.rsSpins||0)+s.rushSpins; }
   }
+  if((s.stageRot||0)>0){
+    m.stIn=(m.stIn||0)+(s.stageIn||0); m.stRot=(m.stRot||0)+s.stageRot;
+  }
+  if(typeof s.stageLabel==="string" && s.stageLabel.trim() && (s.date||"")>=(m.stLabelDate||"")){ m.stLabel=s.stageLabel.trim(); m.stLabelDate=s.date||""; }
   m.overSum=(m.overSum||0)+(s.overCount||0); m.sectionN=(m.sectionN||0)+(s.sectionN||0);
   if(s.stroke){
     m.strokes=m.strokes||{};
@@ -483,6 +618,7 @@ function behaviorHtml(m){
       row1.push(`<span class="chip">発生率 1/${Math.round(m.bRot/m.sen)}回転</span>`);
     }
   }
+  if((m.stRot||0)>0) row1.push(`<span class="chip">${escHtml(m.stLabel||"ステージ")}経由 ${((m.stIn||0)/m.stRot*100).toFixed(1)}%(${m.stIn||0}回/${m.stRot}回転)</span>`);
   if((m.holdN||0)>0) row1.push(`<span class="chip">常にある保留(平均) ${(m.holdSum/m.holdN).toFixed(1)}個</span>`);
   if((m.sectionN||0)>0) row1.push(`<span class="chip">オーバー入賞 1区間あたり${((m.overSum||0)/m.sectionN).toFixed(2)}個</span>`);
   let html = row1.length ? `<div class="chips">${row1.join("")}</div>` : "";
@@ -562,12 +698,22 @@ function render(){
     main.innerHTML = `<div style="text-align:center;padding:60px 0;color:var(--muted)">読み込み中...</div>`;
     return;
   }
-  if(state.tab==="home") main.innerHTML = renderHome();
+  fixTabByShow();
+  { let st=document.getElementById("dispStyle");
+    if(!st){ st=document.createElement("style"); st.id="dispStyle"; st.textContent=DISPLAY_ITEMS.map(i=>`.hide-${i.k} .f-${i.k}{display:none !important}`).join("\n"); document.head.appendChild(st); }
+    const sh=showAll(); DISPLAY_ITEMS.forEach(i=>main.classList.toggle("hide-"+i.k, !sh[i.k])); }
+  const calcBtn=document.querySelector('nav button[data-tab="calc"]'); if(calcBtn) calcBtn.style.display = showF("ev") ? "" : "none";
+  const effBtn=document.getElementById("navEffects"); if(effBtn) effBtn.style.display = showF("effect") ? "" : "none";
+  document.querySelectorAll("nav button").forEach(b=>{ b.classList.toggle("active", b.dataset.tab===state.tab); });
+  if(needModePick()) main.innerHTML = renderModePick();
+  else if(state.tab==="home") main.innerHTML = renderHome();
+  else if(state.tab==="effects") main.innerHTML = renderEffects();
   else if(state.tab==="sessions") main.innerHTML = renderSessions();
   else if(state.tab==="models") main.innerHTML = renderModels();
   else if(state.tab==="stores") main.innerHTML = renderStores();
   else if(state.tab==="calc") main.innerHTML = renderCalc();
   wireEvents();
+  syncShot();
 }
 
 // ---------- HOME ----------
@@ -592,7 +738,7 @@ function renderHome(){
   const totalInvestment = sum(enriched,s=>s.investment);
   const pachiInv = sum(pachiL,s=>((s.rotations||0)>0?s.rotInvest:0));
   const totalRotations = sum(pachiL,s=>s.rotations);
-  const totalHits = sum(pachiL,s=>s.hitCount);
+  const totalHits = sum(pachiL,s=>firstHitOf(s));
   const totalGames = sum(slotL,s=>s.games);
   const totalBig = sum(slotL,s=>s.bigCount);
   const totalReg = sum(slotL,s=>s.regCount);
@@ -616,18 +762,49 @@ function renderHome(){
   const shownInvestment = totalInvestment + cInv;
   const shownPayout = totalPayoutS + cPay;
   const shownProfit = totalProfit + (cPay - cInv);
+  const cmode = showF("ev") ? chartModeOf() : "profit";
+  const evStart = evStartOf();
+  const chartSrc = cmode==="ev" ? sorted.filter(s=>evStart && String(s.date||"")>=evStart) : sorted;
   let cumA=0, cumE=0;
-  const chartData = sorted.map(s=>{
-    cumA+=s.profit; cumE+=s.expectedProfit||0;
-    return {date:s.date, actual:cumA, expected:Math.round(cumE)};
+  const chartData = chartSrc.map(s=>{
+    cumA+=s.profit;
+    if(cmode==="ev"){ cumE+=s.expectedProfit||0; return {date:s.date, actual:cumA, expected:Math.round(cumE)}; }
+    return {date:s.date, actual:cumA};
   });
-  let overallHamari = 0;
+  const cmpActual = sum(chartSrc,s=>s.profit), cmpExpected = sum(chartSrc,s=>s.expectedProfit);
+  const maxKey = hp=="last" ? lastKey : thisKey; let hamariMax={v:0,name:"",date:""}, monthRun=0, allMax={v:0,date:""};
+  let overallHamari = 0; const hamariBy={}; let hamariHasPachi=false;
   const sortedHk = [...enrichedHk].sort((a,b)=>new Date(a.date)-new Date(b.date));
   for(const s of sortedHk){
     if(kindOf(s)!=="pachi") continue;
-    if((s.hitCount||0) > 0) overallHamari = 0;
-    else overallHamari += (s.rotations||0);
+    hamariHasPachi=true;
+    const hn=s.modelName||"(未設定)";
+    const inMonth = String(s.date||"").slice(0,7)===maxKey;
+    if(s.cut){
+      const rt=(s.rotations||0);
+      overallHamari += rt; hamariBy[hn]=(hamariBy[hn]||0)+rt;
+      if(overallHamari>allMax.v) allMax={v:overallHamari, date:String(s.date||"")};
+      if(inMonth){ monthRun += rt; if(monthRun>hamariMax.v) hamariMax={v:monthRun, name:"", date:s.date}; }
+      if((s.hitCount||0) > 0){ overallHamari = 0; hamariBy[hn]=0; if(inMonth) monthRun=0; }
+    }
+    else if((s.hitCount||0) > 0){ overallHamari = 0; hamariBy[hn]=0; if(inMonth) monthRun=0; }
+    else {
+      overallHamari += (s.rotations||0); hamariBy[hn]=(hamariBy[hn]||0)+(s.rotations||0);
+      if(overallHamari>allMax.v) allMax={v:overallHamari, date:String(s.date||"")};
+      if(inMonth){ monthRun += (s.rotations||0); if(monthRun>hamariMax.v) hamariMax={v:monthRun, name:"", date:s.date}; }
+    }
   }
+  let slotRun=0, slotMonth=0, slotMonthMax=0, slotAllMax=0, slotAllDate="", hamariHasSlot=false;
+  for(const s of sortedHk){
+    if(kindOf(s)!=="slot") continue;
+    const g=(s.games||0), hit=((s.bigCount||0)+(s.regCount||0))>0, inMonth=String(s.date||"").slice(0,7)===maxKey;
+    if(g>0) hamariHasSlot=true;
+    const addG=()=>{ slotRun+=g; if(slotRun>slotAllMax){ slotAllMax=slotRun; slotAllDate=String(s.date||""); } if(inMonth){ slotMonth+=g; if(slotMonth>slotMonthMax) slotMonthMax=slotMonth; } };
+    const resetG=()=>{ slotRun=0; if(inMonth) slotMonth=0; };
+    if(s.cut){ addG(); if(hit) resetG(); }
+    else if(hit) resetG(); else addG();
+  }
+  const hamariList = Object.entries(hamariBy).filter(([n,v])=>v>0).sort((a,b)=>b[1]-a[1]);
 
   const monthlyMap={};
   const monthDay={};
@@ -636,7 +813,7 @@ function renderHome(){
     if(!monthlyMap[key]) monthlyMap[key]={month:key,investment:0,payout:0,profit:0,count:0,rotations:0,hits:0,expected:0,pInv:0,games:0,big:0,reg:0};
     const mm=monthlyMap[key];
     mm.investment+=s.investment; mm.payout+=s.payout; mm.profit+=s.profit; mm.count+=1; mm.expected+=s.expectedProfit||0;
-    if(kindOf(s)==="pachi"){ mm.rotations+=s.rotations||0; mm.hits+=s.hitCount||0; if((s.rotations||0)>0) mm.pInv+=s.rotInvest; }
+    if(kindOf(s)==="pachi"){ mm.rotations+=s.rotations||0; mm.hits+=firstHitOf(s); if((s.rotations||0)>0) mm.pInv+=s.rotInvest; }
     else { mm.games+=s.games||0; mm.big+=s.bigCount||0; mm.reg+=s.regCount||0; }
     monthDay[key]=monthDay[key]||{};
     monthDay[key][s.date]=(monthDay[key][s.date]||0)+s.profit;
@@ -659,7 +836,7 @@ function renderHome(){
     mo.investment+=s.investment; mo.payout+=s.payout; mo.profit+=s.profit; mo.count+=1; mo.expected+=s.expectedProfit||0;
     if(kd==="pachi"){
       mo.rotations+=s.rotations||0; if((s.rotations||0)>0) mo.rotInv+=s.rotInvest;
-      mo.hits+=s.hitCount||0; mo.kakuhen+=s.kakuhenCount||0; mo.renchan+=s.renchanCount||0; mo.jitan+=s.jitanCount||0; mo.charge+=s.chargeCount||0;
+      mo.hits+=firstHitOf(s); if(maxRenOf(s)>(mo.maxRen||0)) mo.maxRen=maxRenOf(s); mo.kakuhen+=s.kakuhenCount||0; mo.renchan+=s.renchanCount||0; mo.jitan+=s.jitanCount||0; mo.charge+=s.chargeCount||0;
     } else {
       mo.games+=s.games||0; mo.big+=s.bigCount||0; mo.reg+=s.regCount||0;
     }
@@ -702,7 +879,7 @@ function renderHome(){
   if(hk==="pachi"){
     heroCells = baseCells + `
         <div class="cell"><div class="cap">総回転数</div><div class="orb v">${totalRotations.toLocaleString("ja-JP")}</div></div>
-        <div class="cell"><div class="cap">総大当たり</div><div class="orb v">${totalHits.toLocaleString("ja-JP")}回</div></div>
+        <div class="cell"><div class="cap">総初当たり</div><div class="orb v">${totalHits.toLocaleString("ja-JP")}回</div></div>
         <div class="cell"><div class="cap">平均回転率</div><div class="orb v">${pachiInv>0?(totalRotations/(pachiInv/1000)).toFixed(1):"-"}<span style="font-size:0.6rem"> 回/千円</span></div></div>`;
   } else if(hk==="slot"){
     heroCells = baseCells + `
@@ -714,7 +891,7 @@ function renderHome(){
         <div class="cell"><div class="cap">記録件数</div><div class="orb v">${enriched.length}<span style="font-size:0.6rem"> 件</span></div><div class="cap" style="margin-top:2px">パチ ${pachiL.length} ・ スロ ${slotL.length}</div></div>`;
   }
   const bSess = pachiL.filter(hasBehav);
-  const tSen = sum(pachiL,s=>s.senbare), tSenHit = sum(pachiL,s=>s.senbareHit), tBRot = sum(bSess,s=>s.rotations);
+  const tSen = sum(pachiL,s=>s.senbare), tSenHit = sum(pachiL,s=>senHitOf(s)), tBRot = sum(bSess,s=>s.rotations);
   const senbareSection = bSess.length>0 ? `
     <div class="section">
       <h2 class="section-title" style="margin-bottom:4px">先バレ(全機種合計)</h2>
@@ -724,16 +901,63 @@ function renderHome(){
         <div class="cell"><div class="cap">発生率</div><div class="orb v">${tSen>0?"1/"+Math.round(tBRot/tSen):"-"}<span style="font-size:0.6rem"> 回転</span></div></div>
       </div>
     </div>` : "";
-  const hamariCard = (hk!=="slot" && overallHamari > 0) ? `
-    <div class="hamaricard">
-      <div class="cap">全機種合算ハマり</div>
-      <div class="orb v">${overallHamari.toLocaleString("ja-JP")}回転</div>
+  let rnMonth={v:0,name:""}, rnAllMax={v:0,name:"",date:""};
+  getEnriched().forEach(s=>{ if(kindOf(s)!=="pachi") return; const v=maxRenOf(s); if(v<=0) return;
+    if(v>rnAllMax.v) rnAllMax={v,name:s.modelName||"",date:String(s.date||"")};
+    if(String(s.date||"").slice(0,7)===maxKey && v>rnMonth.v) rnMonth={v,name:s.modelName||""}; });
+  const hamariOpen = !!state.homeFold["hamari"];
+  const hamariCard = (hk!=="slot" && hamariHasPachi) ? `
+    <div class="hamaricard f-hamari" style="display:block">
+      <div data-ftoggle="hamari" style="display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer">
+        <div class="cap">🔥 ハマり回転数(最後の大当たり以降)</div>
+        <span class="chev" style="color:var(--muted);transition:transform .15s;display:inline-block;${hamariOpen?"transform:rotate(90deg)":""}">›</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">全機種合算</div>
+        <div class="orb v" style="font-size:1.7rem">${overallHamari.toLocaleString("ja-JP")}<span style="font-size:0.8rem"> 回転</span></div>
+      </div>
+      ${!hamariOpen ? "" : `${hamariList.length>0 ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,201,77,0.2)">
+        ${hamariList.slice(0,3).map(([n,v])=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0"><span style="font-size:0.8rem;color:var(--text)">${escHtml(n)}</span><span class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${v.toLocaleString("ja-JP")}<span style="font-size:0.65rem"> 回転</span></span></div>`).join("")}
+        ${hamariList.length>3?`<div class="muted" style="font-size:0.66rem;margin-top:2px">ほか${hamariList.length-3}機種(機種別の一覧で確認)</div>`:""}
+      </div>` : `<div class="muted" style="font-size:0.7rem;margin-top:6px">いま、ハマり中の機種はありません</div>`}
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,201,77,0.2)">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">${hp==="last"?"先月":"今月"}の最大ハマり<span class="muted" style="margin-left:6px">全機種合算</span></div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${hamariMax.v>0?hamariMax.v.toLocaleString("ja-JP")+'<span style="font-size:0.65rem"> 回転</span>':"-"}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">過去の最大ハマり<span class="muted" style="margin-left:6px">全機種合算${allMax.v>0?"・"+escHtml(allMax.date):""}</span></div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${allMax.v>0?allMax.v.toLocaleString("ja-JP")+'<span style="font-size:0.65rem"> 回転</span>':"-"}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,201,77,0.2)">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">${hp==="last"?"先月":"今月"}の最大連チャン${rnMonth.v>0&&rnMonth.name?`<span class="muted" style="margin-left:6px">${escHtml(rnMonth.name)}</span>`:""}</div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${rnMonth.v>0?rnMonth.v+'<span style="font-size:0.65rem"> 連</span>':"-"}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">過去の最大連チャン${rnAllMax.v>0?`<span class="muted" style="margin-left:6px">${rnAllMax.name?escHtml(rnAllMax.name)+"・":""}${escHtml(rnAllMax.date)}</span>`:""}</div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${rnAllMax.v>0?rnAllMax.v+'<span style="font-size:0.65rem"> 連</span>':"-"}</div>
+      </div>`}
+    </div>` : "";
+  const hamariSlotCard = (hk!=="pachi" && hamariHasSlot) ? `
+    <div class="hamaricard f-hamari" style="display:block">
+      <div class="cap">🔥 スロのハマりゲーム数(最後の当たり以降)</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">いま</div>
+        <div class="orb v" style="font-size:1.7rem">${slotRun.toLocaleString("ja-JP")}<span style="font-size:0.8rem"> G</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,201,77,0.2)">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">${hp==="last"?"先月":"今月"}の最大ハマり</div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${slotMonthMax>0?slotMonthMax.toLocaleString("ja-JP")+'<span style="font-size:0.65rem"> G</span>':"-"}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px">
+        <div class="cap" style="font-weight:500;font-size:0.72rem">過去の最大ハマり<span class="muted" style="margin-left:6px">${slotAllMax>0?escHtml(slotAllDate):""}</span></div>
+        <div class="orb" style="font-weight:700;font-size:1.05rem;color:#FFC94D">${slotAllMax>0?slotAllMax.toLocaleString("ja-JP")+'<span style="font-size:0.65rem"> G</span>':"-"}</div>
+      </div>
     </div>` : "";
   const lampCells = (hk==="slot") ? `
         <div class="cell"><div class="cap">総ゲーム数</div><div class="orb v">${totalGames.toLocaleString("ja-JP")}<span style="font-size:0.6rem"> G</span></div></div>
         <div class="cell"><div class="cap">BIG / REG</div><div class="orb v">${totalBig} / ${totalReg}</div></div>
         <div class="cell"><div class="cap">ボーナス合算確率</div><div class="orb v">${fmtProb(totalGames,totalBig+totalReg)}</div></div>` : `
-        <div class="cell"><div class="cap">大当り</div><div class="orb v">${totalHits.toLocaleString("ja-JP")}<span style="font-size:0.6rem"> 回</span></div></div>
+        <div class="cell"><div class="cap">初当たり</div><div class="orb v">${totalHits.toLocaleString("ja-JP")}<span style="font-size:0.6rem"> 回</span></div></div>
         <div class="cell"><div class="cap">総回転</div><div class="orb v">${totalRotations.toLocaleString("ja-JP")}</div></div>
         <div class="cell"><div class="cap">平均回転率</div><div class="orb v">${pachiInv>0?(totalRotations/(pachiInv/1000)).toFixed(1):"-"}</div></div>`;
   const heroTitle = (hp==="this"?"今月の実際収支":hp==="last"?"先月の実際収支":"実際の総収支") + (hk==="pachi"?"(パチンコ)":hk==="slot"?"(スロット)":"");
@@ -745,6 +969,7 @@ function renderHome(){
     <div class="pills">
       ${[["all","全体"],["pachi","パチンコ"],["slot","スロット"]].map(([k,l])=>`<button class="${hk===k?"on":""}" data-hk="${k}">${l}</button>`).join("")}
     </div>
+    ${lifeBudget() && showF("life") ? `<div style="margin-top:8px">${lifeGaugeHtml(thisKey)}</div>` : ""}
     ${enrichedAll.length===0 ? `
     <div class="section" style="margin-top:12px">
       <h2 class="section-title" style="margin-bottom:8px">はじめに</h2>
@@ -756,12 +981,12 @@ function renderHome(){
       </div>
     </div>` : ""}
     ${periodEmpty ? `<div class="section"><div class="empty" style="margin-top:0">この期間の記録はありません</div></div>
-    ${hamariCard}` : `
+    ${hamariCard}${hamariSlotCard}` : `
     <div class="hero">
       <div class="cap">${heroTitle}</div>
       ${led(shownProfit,"54px")}
       ${hk==="all" ? `<div class="muted" style="font-size:0.66rem;margin-top:6px">記録 ${enriched.length}件(パチ${pachiL.length}・スロ${slotL.length})</div>` : ""}
-      <div class="pair">
+      <div class="pair f-ev">
         <div><div class="cap">期待収支</div><span class="led" style="font-size:1.05rem;color:var(--gold)">${totalExpected>0?"+":""}${jpy(totalExpected)}</span></div>
         <div><div class="cap">差分</div>${led(diff,"1.05rem")}</div>
       </div>
@@ -770,24 +995,37 @@ function renderHome(){
       ${carry ? `<div class="muted" style="font-size:0.64rem;margin-top:8px;line-height:1.5">※ 他アプリから引き継いだ合計値を含みます。期待収支・差分は本アプリの記録分のみです。</div>` : ""}
     </div>
 
-    <div class="statcells three lamp">${lampCells}
+    <div class="statcells three lamp f-rot">${lampCells}
     </div>
 
-    ${hamariCard}
-
     <div class="section">
-      <div class="section-head"><h2 class="section-title">スランプグラフ(実際 vs 期待)</h2></div>
-      ${chartData.length===0 ? `<div class="empty">まだ記録がありません。</div>` : `
+      <div class="section-head"><h2 class="section-title">スランプグラフ</h2></div>
+      ${showF("ev") ? `<div class="seg" style="margin:0 0 10px">
+        <button class="${cmode==="profit"?"on":""}" data-cmode="profit">収支グラフ</button>
+        <button class="${cmode==="ev"?"on":""}" data-cmode="ev">期待値対比</button>
+      </div>` : ""}
+      ${chartData.length===0 ? `<div class="empty">${cmode==="ev" ? "この期間に対比できる記録はありません" : "まだ記録がありません。"}</div>` : `
         <div class="chartwrap">
           <button class="expandbtn" id="expandChartBtn">${state.chartExpanded?"✕":"⤢"}</button>
           <div class="legend">
-            <span><span class="dot" style="background:var(--green)"></span>実際</span>
-            <span><span class="dot" style="background:var(--gold)"></span>期待</span>
+            <span><span class="dot" style="background:var(--green)"></span>${cmode==="ev"?"実際":"実際の収支(累計)"}</span>
+            ${cmode==="ev" ? `<span><span class="dot" style="background:var(--gold)"></span>期待</span>` : ""}
           </div>
           <div class="chartbox ${state.chartExpanded?'expanded':''}" id="chartBox">${renderChart(chartData, state.chartExpanded)}</div>
         </div>
+        ${cmode==="ev" ? `
+        <div style="display:flex;justify-content:space-around;gap:8px;margin-top:10px">
+          <div><div class="cap">実際</div>${led(cmpActual,"1.05rem")}</div>
+          <div><div class="cap">期待</div><span class="led" style="font-size:1.05rem;color:var(--gold)">${cmpExpected>0?"+":""}${jpy(cmpExpected)}</span></div>
+          <div><div class="cap">差分</div>${led(cmpActual-cmpExpected,"1.05rem")}</div>
+        </div>
+        <div class="muted" style="font-size:0.66rem;margin-top:6px;text-align:center">開始日:${escHtml(jpDate(evStart))}から(${chartSrc.length}件)${evStartIsManual()?"":"・自動"}</div>` : ""}
       `}
     </div>
+
+    ${hamariCard}${hamariSlotCard}
+
+    <div class="f-report">${reportHtml()}</div>
 
     ${hp==="all" ? `
     <div class="section">
@@ -801,13 +1039,13 @@ function renderHome(){
             <div class="chips">
               <span class="chip gold">勝率 ${m.days>0?(m.winDays/m.days*100).toFixed(1):"-"}%(${m.winDays}勝/${m.days}日)</span>
               ${hk==="pachi" ? `
-              <span class="chip">総回転 ${m.rotations.toLocaleString("ja-JP")}</span>
-              <span class="chip">回転率 ${m.pInv>0?(m.rotations/(m.pInv/1000)).toFixed(1):"-"}/千円</span>
-              <span class="chip">大当たり ${m.hits}回</span>` : ""}
+              <span class="chip f-rot">総回転 ${m.rotations.toLocaleString("ja-JP")}</span>
+              <span class="chip f-rot">回転率 ${m.pInv>0?(m.rotations/(m.pInv/1000)).toFixed(1):"-"}/千円</span>
+              <span class="chip f-hamari">初当たり ${m.hits}回</span>` : ""}
               ${hk==="slot" ? `
-              <span class="chip">総${m.games.toLocaleString("ja-JP")}G</span>
-              <span class="chip">BIG ${m.big}/REG ${m.reg}</span>
-              <span class="chip">合算 ${fmtProb(m.games,m.big+m.reg)}</span>` : ""}
+              <span class="chip f-rot">総${m.games.toLocaleString("ja-JP")}G</span>
+              <span class="chip f-rot">BIG ${m.big}/REG ${m.reg}</span>
+              <span class="chip f-rot">合算 ${fmtProb(m.games,m.big+m.reg)}</span>` : ""}
             </div>
             </div>` : ""}
           </div>
@@ -845,32 +1083,33 @@ function renderHome(){
           const mk=m.kind+":"+m.name; const open=!!state.modelOpen[mk]; return `
           <div class="mrow">
             <div class="mtop" data-mtoggle="${escHtml(mk)}" style="cursor:pointer">
-              <span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${hk==="all"?`<span class="kbadge ${m.kind==="slot"?"slot":""}">${m.kind==="slot"?"スロ":"パチ"}</span>`:""}${m.name}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span></span>
+              <span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${hk==="all"?`<span class="kbadge ${m.kind==="slot"?"slot":""}">${m.kind==="slot"?"スロ":"パチ"}</span>`:""}${m.name}<span class="muted" style="font-size:0.68rem;margin-left:6px">${m.count}件</span>${(m.kind!=="slot" && (hamariBy[m.name]||0)>0)?`<span style="font-size:0.68rem;margin-left:6px;color:#FFC94D;font-weight:700">🔥${hamariBy[m.name].toLocaleString("ja-JP")}</span>`:""}</span>
               <span class="orb" style="font-weight:900;font-size:0.9rem;color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</span>
             </div>
             ${open ? `<div>
             ${m.kind==="slot" ? `
             <div class="msub">投資${jpy(m.investment)} ・ ${m.games.toLocaleString("ja-JP")}G ・ ${m.count}件</div>` : `
             <div class="msub">投資${jpy(m.investment)} ・ ${m.rotations.toLocaleString("ja-JP")}回転 ・ 回転率${m.rotInv>0?(m.rotations/(m.rotInv/1000)).toFixed(1):"-"} ・ ${m.count}件</div>`}
-            <div class="msub" style="display:flex;gap:12px;flex-wrap:wrap">
+            <div class="msub f-ev" style="display:flex;gap:12px;flex-wrap:wrap">
               <span>実際 <b style="color:${m.profit>=0?'var(--green)':'var(--red)'}">${m.profit>=0?"+":""}${jpy(m.profit)}</b></span>
               <span>期待 <b style="color:${m.expected>=0?'var(--green)':'var(--red)'}">${m.expected>=0?"+":""}${jpy(m.expected)}</b></span>
               <span>差 <b style="color:${(m.profit-m.expected)>=0?'var(--green)':'var(--red)'}">${(m.profit-m.expected)>=0?"+":""}${jpy(m.profit-m.expected)}</b></span>
             </div>
-            <div class="chips">
+            ${m.kind!=="slot" && (m.maxRen||0)>0 ? `<div class="msub f-hamari">最大連チャン <b>${m.maxRen}連</b></div>` : ""}
+            <div class="chips f-rot">
               ${m.kind==="slot" ? `
               <span class="chip">BIG ${m.big}回</span>
               <span class="chip">REG ${m.reg}回</span>
               <span class="chip gold">合算 ${fmtProb(m.games,m.big+m.reg)}</span>` : `
-              <span class="chip">大当たり ${m.hits}回</span>
+              <span class="chip f-hamari">初当たり ${m.hits}回</span>
               <span class="chip gold">確変突入 ${m.kakuhen||0}回</span>
               <span class="chip gold">連チャン ${m.renchan||0}回</span>
               ${(m.jitan||0)>0?`<span class="chip gold">時短突入 ${m.jitan}回</span>`:""}
               ${(m.charge||0)>0?`<span class="chip gold">チャージ ${m.charge}回</span>`:""}
-              ${(m.hamari||0) > 0 ? `<span class="chip hot">🔥 ${m.hamari.toLocaleString("ja-JP")}回転ハマり中</span>` : ""}`}
+              ${(hamariBy[m.name]||0) > 0 ? `<span class="chip hot">🔥 ${hamariBy[m.name].toLocaleString("ja-JP")}回転ハマり中</span>` : ""}`}
             </div>
-            ${m.kind==="slot" ? "" : behaviorHtml(m)}
-            ${m.kind==="slot" ? "" : dayCmpHtml(m)}
+            <div class="f-kn">${m.kind==="slot" ? "" : behaviorHtml(m)}
+            ${m.kind==="slot" ? "" : dayCmpHtml(m)}</div>
             </div>` : ""}
           </div>
         `; }).join("")}
@@ -899,6 +1138,23 @@ function renderHome(){
       </div>
       ${state.carry ? `<div style="margin-top:10px;font-size:0.78rem;line-height:1.7">引き継ぎ中:投資${jpy(Number(state.carry.investment)||0)} / 回収${jpy(Number(state.carry.payout)||0)} / 実収支 <b style="color:${(Number(state.carry.payout)||0)-(Number(state.carry.investment)||0)>=0?'var(--green)':'var(--red)'}">${jpy((Number(state.carry.payout)||0)-(Number(state.carry.investment)||0))}</b>${Number(state.carry.days)>0?` / ${Number(state.carry.days)}日・勝率${Number(state.carry.winRate)||0}%`:""}</div>` : ""}
       ${state.carryMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.carryMsg}</div>` : ""}
+      </div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["badge"]; const bd=badgeHtml(); return `
+      <div class="foldrow f-badge ${open?"open":""}" data-ftoggle="badge"><span>実績(${bd.got}/${bd.total})</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody f-badge">${bd.html}</div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["mode"]; const pm=playMode(); const cur=PLAY_MODES.find(x=>x[0]===pm); return `
+      <div class="foldrow ${open?"open":""}" data-ftoggle="mode"><span>表示設定(いま:${isCustom()?"カスタム":(cur?cur[1]:"")})</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">${renderDisplaySettings()}</div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["life"] || !!state.lifeMsg; return `
+      <div class="foldrow f-life ${open?"open":""}" data-ftoggle="life"><span>ライフゲージ(月の遊び代予算)</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody f-life">
+      <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">1か月に負けてよい額(予算)を入れると、その月の収支でゲージが増減します。負けるとダメージ、勝つと回復します(満タンが上限)。ゲージが0以下なら、予算以上に負けています。</div>
+      <div class="field"><span class="field-label">月の遊び代予算(円)</span><input class="inp" type="number" id="life_budget" value="${escHtml(state.lifeForm!==""?state.lifeForm:(lifeBudget()||""))}" placeholder="例: 50000"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn full" id="lifeSave">保存</button>
+        <button class="btn ghost full" id="lifeClear">解除</button>
+      </div>
+      ${state.lifeMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.lifeMsg}</div>` : ""}
       </div>` : ""}`; })()}
       ${(()=>{ const open=!!state.homeFold["import"] || !!state.importMsg; return `
       <div class="foldrow ${open?"open":""}" data-ftoggle="import"><span>${IMPORT_MODEL_ONLY?"機種コードを取り込む":"他アプリから記録を取り込む"}</span><span class="chev">›</span></div>
@@ -932,13 +1188,16 @@ function renderHome(){
         機種変更などの前に、バックアップコードをコピーして保管しておくと、新しい端末でそのまま復元できます。
       </div>
       <button class="btn ghost full" id="backupToggle">${state.backupShow?"バックアップコードを閉じる":"バックアップコードを表示"}</button>
-      ${state.backupShow ? `
-        <textarea class="inp" id="backupText" readonly style="margin-top:10px;height:110px;font-size:0.7rem">${backupCode().replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
-        <div class="muted" style="font-size:0.68rem;margin-top:4px">欄をタップして全選択 → コピーしてメモ等に保存してください。</div>
-      ` : ""}
+      ${state.backupShow ? (()=>{ const bk=backupShown(); return `
+        <textarea class="inp" id="backupText" readonly style="margin-top:10px;height:110px;font-size:0.7rem">${bk.code.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+        <div class="muted" style="font-size:0.68rem;margin-top:4px">約${bk.code.length.toLocaleString("ja-JP")}文字(${bk.fmt==="PTB1"?"圧縮形式 PTB1":"JSON形式"})。欄をタップして全選択 → コピーしてメモ等に保存してください。${bk.fmt==="PTB1"?"圧縮形式は、この版以降で復元できます。":""}</div>
+      `; })() : ""}
+      <button class="btn ghost full" id="backupFileBtn" style="margin-top:8px">バックアップファイルを保存</button>
+      ${state.backupMsg ? `<div style="margin-top:6px;font-size:0.72rem;color:var(--accent)">${state.backupMsg}</div>` : ""}
       <div style="height:14px"></div>
       <div class="muted" style="font-size:0.72rem;margin-bottom:6px">復元:バックアップコードを貼り付けてください(今のデータは上書きされます)</div>
       <textarea class="inp" id="restoreText" style="height:90px;font-size:0.7rem" placeholder="ここに貼り付け">${state.restoreText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+      <label class="btn ghost full" style="cursor:pointer;margin-top:8px">ファイルから復元<input type="file" id="restoreFile" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></label>
       <button class="btn full" id="restoreBtn" style="margin-top:8px">${state.restoreStage===1?"本当に上書きして復元する":"復元する"}</button>
       ${state.restoreMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.restoreMsg}</div>` : ""}
       </div>` : ""}`; })()}
@@ -963,7 +1222,7 @@ function rotHintText(){
   let t="";
   if(a!==""&&b!==""&&Number(b)>=Number(a)) t="→ 打った回転数 "+(Number(b)-Number(a))+"回";
   else if(a!==""&&b!==""&&Number(b)<Number(a)) t="※ 終了が開始より小さいです(大当たりでカウンターが戻った場合は、回転数を直接入力してください)";
-  if(rot>0&&inv>0) t+=(t?" / ":"")+"回転率 "+(rot/(inv/1000)).toFixed(1)+"回/千円";
+  if(rot>0&&inv>0&&(showF("rot")||formMode()==="detail")) t+=(t?" / ":"")+"回転率 "+(rot/(inv/1000)).toFixed(1)+"回/千円";
   return t;
 }
 function refreshRotHint(){ const el=document.getElementById("rotHint"); if(el) el.textContent=rotHintText(); }
@@ -1078,6 +1337,7 @@ function handleCsvText(text, fileName){
       cash:inv, payoutYen:pay, memo:parts.join(" / "),
       source:"pRecord", pkey:pkey, storeCode:storeCode, modelCode:modelCode
     };
+    const wm=pWorkMin(g(r,"hours")); if(wm>0) rec.workMinutes=wm;
     if(kind==="slot"){
       Object.assign(rec,{medalIn:0,medalOut:0,games:0,bigCount:0,regCount:0,aim:"",estSetting:0,expectedManual:null});
     } else {
@@ -1253,6 +1513,13 @@ function doImport(){
         specialDay:(r.specialDay===true||r.specialDay==="true"), dayFlags:(Array.isArray(r.dayFlags)?r.dayFlags.map(x=>String(x==null?"":x).trim()).filter(x=>x):[])
       });
     }
+    if(kind==="pachi"){
+      if(r.stageIn!=null && r.stageIn!=="" && isFinite(Number(r.stageIn))) rec.stageIn=Math.max(0,Number(r.stageIn));
+      if(r.stageRot!=null && r.stageRot!=="" && isFinite(Number(r.stageRot))) rec.stageRot=Math.max(0,Number(r.stageRot));
+      if(r.stageLabel!=null && String(r.stageLabel).trim()!=="") rec.stageLabel=String(r.stageLabel).trim();
+    }
+    if(kind==="pachi" && r.maxRenchan!=null && r.maxRenchan!=="" && isFinite(Number(r.maxRenchan))) rec.maxRenchan=Number(r.maxRenchan);
+    if(Number(r.workMinutes)>0) rec.workMinutes=Math.round(Number(r.workMinutes));
     const rush = (kind==="pachi") ? rushFromRaw(r) : null;
     if(xid && idxByXid.has(xid)){
       // 同じxidは上書き更新(idはそのまま)
@@ -1282,12 +1549,531 @@ function doImport(){
     saveSessions(work);
   } else { render(); }
 }
-function backupCode(){
-  return JSON.stringify({v:1, models:state.models, sessions:state.sessions, stores:state.stores, carry:state.carry});
+function lifeBudget(){ const b=Number(state.settings && state.settings.lifeBudget); return b>0 ? b : 0; }
+function ymKeyOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+function lifeGaugeHtml(monthKey){
+  if(!showF("life")) return "";
+  const b=lifeBudget(); if(!b) return "";
+  const net=getEnriched().filter(s=>String(s.date||"").slice(0,7)===monthKey).reduce((a,s)=>a+(s.profit||0),0);
+  const rem=Math.min(b, b+net), pct=Math.max(0,Math.min(1,rem/b));
+  const past = monthKey < ymKeyOf(new Date());
+  const col = (rem<=0||pct<=0.2) ? "var(--red)" : (pct<=0.5 ? "var(--gold)" : "var(--green)");
+  const txt = rem<=0 ? `<b style="color:var(--red)">LIFE 0</b>` : `<span>${past?"最終 ":""}残りLIFE <b style="color:${col}">${jpy(rem)}</b> / ${jpy(b)}</span>`;
+  const badge = past ? (rem>=0 ? `<span style="color:var(--green);font-weight:700">予算内クリア</span>` : `<span style="color:var(--red);font-weight:700">オーバー(${jpy(-rem)}超過)</span>`)
+                     : (rem<0 ? `<span style="color:var(--red);font-weight:700">${jpy(-rem)}超過</span>` : "");
+  return `<div class="lifebox"><div class="lt"><span style="font-size:0.66rem;color:var(--muted)">LIFE(今月の遊び代)</span>${badge}</div><div class="lt" style="margin-top:2px">${txt}</div>
+    <div class="lifebar"><div class="lifefill" style="width:${(pct*100).toFixed(1)}%;background:${col}"></div><span class="tick" style="left:20%"></span><span class="tick" style="left:50%"></span></div>
+    <div style="font-size:0.64rem;color:var(--muted);margin-top:4px">${past?"この月":"今月"}の収支 <b style="color:${net>=0?"var(--green)":"var(--red)"}">${(net>=0?"+":"")+jpy(net)}</b>(負けるとダメージ・勝つと回復。満タンが上限)</div></div>`.replace("LIFE(今月の遊び代)", past?"LIFE(この月・勝てば回復)":"LIFE(今月・勝てば回復)");
 }
-function doRestore(){
+// 最大連チャン: 専用欄の値を優先し、空なら「連チャン数」の値を代わりに使う
+function maxRenOf(s){ if(!s || kindOf(s)==='slot') return 0; const a=Number(s.maxRenchan); if(a>0) return a; const b=Number(s.renchanCount); return b>0 ? b : 0; }
+function badgeList(){
+  const all=getEnriched();
+  const n=all.length;
+  let hits=0, maxRen=0; const models=new Set(); const mInv={};
+  all.forEach(s=>{
+    if(kindOf(s)==="slot") hits+=(s.bigCount||0)+(s.regCount||0); else hits+=(s.hitCount||0);
+    if(maxRenOf(s)>maxRen) maxRen=maxRenOf(s);
+    if(s.modelName) models.add(s.modelName);
+    const mk=String(s.date||"").slice(0,7); if(mk) mInv[mk]=(mInv[mk]||0)+(s.profit||0);
+  });
+  let run=0, survived=false;
+  all.filter(s=>kindOf(s)==="pachi").sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+    if(s.cut){ run+=(s.rotations||0); if((s.hitCount||0)>0){ if(run>=1000) survived=true; run=0; } }
+    else if((s.hitCount||0)>0){ if(run>=1000) survived=true; run=0; } else run+=(s.rotations||0);
+  });
+  const months=Object.keys(mInv).sort(); const b=lifeBudget();
+  let best=0, cur=0, prev=null;
+  months.forEach(mk=>{
+    const y=Number(mk.slice(0,4)), m=Number(mk.slice(5,7));
+    const consec = prev && ((prev.y*12+prev.m)+1===(y*12+m));
+    if(b>0 && b+mInv[mk]>=0){ cur = consec ? cur+1 : 1; } else cur=0;
+    if(cur>best) best=cur; prev={y:y,m:m};
+  });
+  const cnt=(v,t)=>Math.min(v,t)+"/"+t;
+  return [
+    {i:"🌱",n:"初記録",c:"最初の記録を入力する",d:n>=1},
+    {i:"📝",n:"記録10件",c:"記録を10件入力する",d:n>=10,p:cnt(n,10)},
+    {i:"📚",n:"記録50件",c:"記録を50件入力する",d:n>=50,p:cnt(n,50)},
+    {i:"🏆",n:"記録100件",c:"記録を100件入力する",d:n>=100,p:cnt(n,100)},
+    {i:"🎯",n:"大当たり累計100回",c:"大当たり(スロはBIG+REG)を合計100回",d:hits>=100,p:cnt(hits,100)},
+    {i:"🔥",n:"10連チャン",c:"最大連チャン数を10以上で記録",d:maxRen>=10,p:cnt(maxRen,10)},
+    {i:"⚡",n:"20連チャン",c:"最大連チャン数を20以上で記録",d:maxRen>=20,p:cnt(maxRen,20)},
+    {i:"🛟",n:"ハマりから生還",c:"1000回転以上ハマったあとに大当たり",d:survived},
+    {i:"🎰",n:"10機種制覇",c:"10種類の機種を打つ",d:models.size>=10,p:cnt(models.size,10)},
+    {i:"🧘",n:"節制3か月",c:"3か月連続でライフゲージ(予算)内"+(b>0?"":"(ライフゲージの設定が必要)"),d:best>=3,p:b>0?cnt(best,3):""},
+    {i:"📅",n:"12か月の記録",c:"12か月分の記録をためる(月間レポート1年分)",d:months.length>=12,p:cnt(months.length,12)}
+  ];
+}
+function badgeHtml(){
+  const list=badgeList(); const got=list.filter(x=>x.d).length;
+  return {got:got,total:list.length,html:`<div class="badgegrid">${list.map(x=>`<div class="badge2 ${x.d?"on":"off"}"><div class="bn">${x.i} ${x.n}</div><div class="bc">${x.d?"獲得済み":escHtml(x.c)+(x.p?"(現在 "+x.p+")":"")}</div></div>`).join("")}</div>`};
+}
+function reportCtx(){
+  const all=getEnriched();
+  const key=state.reportMonth||ymKeyOf(new Date());
+  const y=Number(key.slice(0,4)), m=Number(key.slice(5,7));
+  const isYear = !!state.reportYear && m===12;
+  const per = isYear ? String(y) : key;
+  const prevKey = isYear ? String(y-1) : (m===1 ? (y-1)+"-12" : y+"-"+String(m-1).padStart(2,"0"));
+  const R=all.filter(s=>String(s.date||"").startsWith(per));
+  const P=all.filter(s=>String(s.date||"").startsWith(prevKey));
+  const prior=all.filter(s=>String(s.date||"")<per);
+  const o=reportCalc(R,prior), p=reportCalc(P,[]);
+  const thisM = isYear ? "今年" : (key===ymKeyOf(new Date()) ? "今月" : "この月");
+  return {key:key,y:y,m:m,isYear:isYear,per:per,R:R,P:P,o:o,p:p,thisM:thisM,title:reportTitle(o,isYear,per),
+    heading: isYear ? y+"年 年間まとめ" : y+"年"+m+"月 月間レポート"};
+}
+function drawReportCanvas(showProfit){
+  const c=reportCtx(); const o=c.o, p=c.p;
+  const W=1080,H=1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const g=cv.getContext("2d");
+  const FF='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+  const sg=v=>(v>=0?"+":"-")+"¥"+Math.abs(Math.round(v)).toLocaleString("ja-JP");
+  const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,"#0B1020"); bg.addColorStop(1,"#07090F"); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const rr=(x,y,w,h,r,fill,stroke)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke();} };
+  const fit=(t,x,y,maxW,size,weight,color,align)=>{ let s=size; g.font=weight+" "+s+"px "+FF; while(g.measureText(t).width>maxW && s>14){ s-=2; g.font=weight+" "+s+"px "+FF; } g.fillStyle=color; g.textAlign=align||"left"; g.fillText(t,x,y); };
+  const PAD=64, IW=W-PAD*2;
+  fit(c.heading,PAD,100,IW,50,"700","#EAF2FF","left");
+  rr(PAD,130,IW,120,24,"#2A2412","rgba(255,201,77,0.45)");
+  fit(c.thisM+"の称号",W/2,168,IW-40,24,"400","#9AA6BD","center");
+  fit("🏅 "+c.title,W/2,232,IW-40,54,"800","#FFC94D","center");
+  // best day
+  rr(PAD,270,IW,120,20,"rgba(255,255,255,0.05)","rgba(255,255,255,0.10)");
+  fit(c.thisM+"のベスト日",PAD+24,308,300,22,"400","#9AA6BD","left");
+  if(o.bestDay){
+    const line=o.bestDay.date+" ・ "+o.bestDay.model+(o.bestDay.store?" ・ "+o.bestDay.store:"");
+    if(showProfit){ fit(sg(o.bestDay.profit),PAD+24,366,300,52,"700",o.bestDay.profit>=0?"#3DE39A":"#FF6B82","left"); fit(line,PAD+330,360,IW-330-24,26,"500","#EAF2FF","left"); }
+    else fit(line,PAD+24,364,IW-48,32,"700","#EAF2FF","left");
+  }
+  const tile=(x,y,w,h,cap,big,sub)=>{ rr(x,y,w,h,18,"rgba(255,255,255,0.05)","rgba(255,255,255,0.10)"); fit(cap,x+22,y+26,w-44,19,"400","#9AA6BD","left"); fit(big,x+22,y+56,w-44,28,"700","#EAF2FF","left"); if(sub) fit(sub,x+22,y+80,w-44,17,"400","#9AA6BD","left"); };
+  const tileHi=(x,y,w,h,cap,big,sub)=>{ rr(x,y,w,h,22,"#2A2412","rgba(255,201,77,0.5)"); fit(cap,x+24,y+34,w-48,22,"500","#C9B27A","left"); fit(big,x+24,y+84,w-48,50,"800","#FFC94D","left"); if(sub) fit(sub,x+24,y+116,w-48,24,"500","#EAF2FF","left"); };
+  const tw=(IW-20)/2;
+  tileHi(PAD,395,tw,134,c.thisM+"のMVP",o.mvp?o.mvp.name:"-",o.mvp?((showProfit?sg(o.mvp.profit):"")+(o.mvp.rot!=null&&showF("rot")?((showProfit?" ・ ":"")+"回転率 "+o.mvp.rot.toFixed(1)):"")):"勝てた機種なし");
+  tileHi(PAD+tw+20,395,tw,134,"MIP(一撃の最高回収)",o.mip?o.mip.name:"-",o.mip?((showProfit?jpy(o.mip.payout)+" ・ ":"")+String(o.mip.date).slice(5)):"");
+  if(showF("hamari")){
+    tile(PAD,545,tw,96,"最大連チャン",o.maxRen?o.maxRen.v+" 連":"-",o.maxRen?o.maxRen.model:"");
+    tile(PAD+tw+20,545,tw,96,c.thisM+"の相棒",o.buddy?o.buddy.name:"-",o.buddy?o.buddy.n+"件":"");
+  } else tile(PAD,545,IW,96,c.thisM+"の相棒",o.buddy?o.buddy.name:"-",o.buddy?o.buddy.n+"件":"");
+  const rows=[];
+  rows.push(["遊んだ日数 / 記録件数",o.days+"日 / "+o.n+"件"]);
+  const hitTxt=[]; if(o.nPachi>0) hitTxt.push((o.nSlot>0?"初当たり ":"")+o.hits+"回"); if(o.nSlot>0) hitTxt.push("BIG "+o.big+" / REG "+o.reg);
+  if(showF("hamari")){ rows.push(["初当たり合計",hitTxt.join(" ・ ")||"-"]);
+  if(o.nPachi>0 || o.nSlot===0) rows.push([(c.isYear?"年間":c.thisM)+"の最大ハマり",o.maxHamari>0?o.maxHamari.toLocaleString("ja-JP")+"回転":"-"]);
+  if(o.nSlot>0) rows.push([(c.isYear?"年間":c.thisM)+"の最大ハマり"+(o.nPachi>0?"(スロ)":""),o.maxHamariSlot>0?o.maxHamariSlot.toLocaleString("ja-JP")+"G":"-"]);
+  rows.push(["過去の最大連チャン",o.allMaxRen&&o.allMaxRen.v>0?o.allMaxRen.v+"連 "+(o.allMaxRen.name||""):"-"]); }
+  if(showF("effect") && o.effN>0){
+    rows.push([(c.isYear?"年間":c.thisM)+"の演出成績",o.effTop?o.effTop.name+" "+o.effTop.hit+"/"+o.effTop.n+"回":"当たりなし"]);
+    rows.push(["見たプレミア",o.premN+"回"]);
+  }
+  rows.push(["打った機種数",o.modelCount+"機種"]);
+  rows.push(["よく行った店舗",o.topStore?o.topStore.name+"("+o.topStore.n+"件)":"-"]);
+  rows.push(["初めて打った機種",o.newModels.length?o.newModels.slice(0,2).join("、")+(o.newModels.length>2?" ほか"+(o.newModels.length-2)+"機種":""):"なし"]);
+  if(o.sen>0 && showF("kn")) rows.push(["先バレ当選率",(o.senHit/o.sen*100).toFixed(1)+"%("+o.senHit+"/"+o.sen+"回)"]);
+  if(o.n>=3){
+    rows.push(["勝率(日別)",o.days>0?(o.winDays/o.days*100).toFixed(1)+"%("+o.winDays+"勝"+(o.days-o.winDays)+"敗)":"-"]);
+    if(showF("rot")) rows.push(["平均回転率",o.avgRot!=null?o.avgRot.toFixed(1):"-"]);
+    if(showProfit){
+      rows.push([(c.isYear?"年間":"月間")+"収支",sg(o.profit)]);
+      if(o.evN>0 && showF("ev")) rows.push(["ヒキ強度(実際−期待)",sg(o.evDiff)]);
+    }
+  }
+  let y=698; const RH=48;
+  rows.forEach((r,i)=>{
+    if(i>0){ g.fillStyle="rgba(255,255,255,0.08)"; g.fillRect(PAD,y-34,IW,1); }
+    fit(r[0],PAD+4,y,360,26,"400","#9AA6BD","left");
+    let col="#EAF2FF"; if(showProfit && /収支|ヒキ/.test(r[0])){ col=(r[1].charAt(0)==="-")?"#FF6B82":"#3DE39A"; }
+    fit(r[1],W-PAD-4,y,IW-380,28,"700",col,"right");
+    y+=RH;
+  });
+  // logo
+  g.textAlign="right"; g.font="800 44px "+FF; const t2="パチ太郎", t1="サラリーマン";
+  const w2=g.measureText(t2).width, w1=g.measureText(t1).width;
+  g.fillStyle="#5CC8FF"; g.fillText(t2,W-PAD,H-56); g.fillStyle="#EAF2FF"; g.fillText(t1,W-PAD-w2,H-56);
+  return cv;
+}
+async function saveReportImage(){
+  try{
+    try{ if(document.fonts && document.fonts.load){ await document.fonts.load('700 28px "Noto Sans JP"'); } }catch(e){}
+    const cv=drawReportCanvas(!!state.reportImgProfit);
+    const c=reportCtx();
+    const name="pachitaro-report-"+(c.isYear?c.y:c.key)+".png";
+    const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
+    if(!blob) throw new Error("no blob");
+    const file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+      try{ await navigator.share({files:[file]}); state.reportImgMsg="画像を作成しました。"; render(); return; }catch(e){ if(e && e.name==="AbortError"){ return; } }
+    }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
+    state.reportImgMsg="画像を作成しました(ダウンロードに保存されます)。"; render();
+  }catch(e){ state.reportImgMsg="画像を作成できませんでした。"; render(); }
+}
+function reportShift(delta){
+  const k=state.reportMonth||ymKeyOf(new Date()); let y=Number(k.slice(0,4)), m=Number(k.slice(5,7))+delta;
+  while(m<1){ m+=12; y-=1; } while(m>12){ m-=12; y+=1; }
+  state.reportMonth=y+"-"+String(m).padStart(2,"0");
+  if(state.reportYear && state.reportMonth.slice(5)!=="12") state.reportYear=false;
+  render();
+}
+function reportCalc(R, prior){
+  const o={n:R.length};
+  const dayMap={};
+  R.forEach(s=>{ const d=s.date; const g=dayMap[d]||(dayMap[d]={profit:0,best:null}); g.profit+=s.profit||0; if(!g.best || (s.profit||0)>(g.best.profit||0)) g.best=s; });
+  const days=Object.keys(dayMap); o.days=days.length;
+  let bd=null; days.forEach(d=>{ if(!bd || dayMap[d].profit>dayMap[bd].profit) bd=d; });
+  o.bestDay = bd ? {date:bd, profit:dayMap[bd].profit, model:dayMap[bd].best.modelName||"(機種未設定)", store:dayMap[bd].best.store||""} : null;
+  o.winDays=days.filter(d=>dayMap[d].profit>0).length;
+  let mr=null; R.forEach(s=>{ const v=maxRenOf(s); if(v>0 && (!mr || v>mr.v)) mr={v:v, model:s.modelName||"(機種未設定)"}; });
+  o.maxRen=mr;
+  const mc={}; R.forEach(s=>{ const n=s.modelName||"(未設定)"; const g=mc[n]||(mc[n]={n:0,profit:0}); g.n++; g.profit+=s.profit||0; });
+  const mk=Object.keys(mc); o.modelCount=mk.length;
+  mk.sort((a,b)=>mc[b].n-mc[a].n || mc[b].profit-mc[a].profit);
+  const pr={}; R.forEach(s=>{ const n=s.modelName||"(未設定)"; const g=pr[n]||(pr[n]={profit:0,rot:0,inv:0}); g.profit+=s.profit||0; if(kindOf(s)==="pachi" && (s.rotations||0)>0){ g.rot+=s.rotations; g.inv+=s.rotInvest||0; } });
+  let mvpN=null; Object.keys(pr).forEach(n=>{ if(pr[n].profit>0 && (mvpN===null || pr[n].profit>pr[mvpN].profit)) mvpN=n; });
+  o.mvp = mvpN ? {name:mvpN, profit:pr[mvpN].profit, rot:(pr[mvpN].inv>0 ? pr[mvpN].rot/(pr[mvpN].inv/1000) : null)} : null;
+  let mip=null; R.forEach(s=>{ const pv=s.payout||0; if(pv>0 && (!mip || pv>mip.payout)) mip={payout:pv, profit:s.profit||0, name:s.modelName||"(機種未設定)", date:s.date}; });
+  o.mip=mip;
+  o.buddy = mk.length ? {name:mk[0], n:mc[mk[0]].n} : null;
+  const sc={}; R.forEach(s=>{ if(s.store){ sc[s.store]=(sc[s.store]||0)+1; } });
+  const sk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]); o.topStore = sk.length ? {name:sk[0], n:sc[sk[0]]} : null;
+  const seenBefore=new Set(prior.map(s=>s.modelName||"(未設定)"));
+  o.newModels=mk.filter(n=>n!=="(未設定)" && !seenBefore.has(n));
+  const pach=R.filter(s=>kindOf(s)==="pachi"), slot=R.filter(s=>kindOf(s)==="slot");
+  o.hits=pach.reduce((a,s)=>a+firstHitOf(s),0); o.nPachi=pach.length; o.nSlot=slot.length;
+  o.big=slot.reduce((a,s)=>a+(s.bigCount||0),0); o.reg=slot.reduce((a,s)=>a+(s.regCount||0),0);
+  const sen=pach.reduce((a,s)=>a+(s.senbare||0),0), senHit=pach.reduce((a,s)=>a+senHitOf(s),0);
+  o.sen=sen; o.senHit=senHit;
+  const sorted=[...pach].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let run=0, mx=0, mxIdx=-1;
+  sorted.forEach((s,i)=>{
+    if(s.cut){ run+=(s.rotations||0); if(run>mx){ mx=run; mxIdx=i; } if((s.hitCount||0)>0) run=0; }
+    else if((s.hitCount||0)>0) run=0; else { run+=(s.rotations||0); if(run>mx){ mx=run; mxIdx=i; } }
+  });
+  { let rs=0, ms=0; [...slot].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{ const g=(s.games||0), hit=((s.bigCount||0)+(s.regCount||0))>0; if(s.cut){ rs+=g; if(rs>ms) ms=rs; if(hit) rs=0; } else if(hit) rs=0; else { rs+=g; if(rs>ms) ms=rs; } }); o.maxHamariSlot=ms; }
+  o.maxHamari=mx; o.survived = mx>0 && sorted.slice((mxIdx>=0 && sorted[mxIdx].cut && (sorted[mxIdx].hitCount||0)>0)?mxIdx:mxIdx+1).some(s=>(s.hitCount||0)>0);
+  o.profit=R.reduce((a,s)=>a+(s.profit||0),0); o.invest=R.reduce((a,s)=>a+(s.investment||0),0);
+  const ev=R.filter(s=>s.expectedProfit!=null); o.evN=ev.length; o.evDiff=ev.reduce((a,s)=>a+(s.profit||0)-(s.expectedProfit||0),0);
+  const rr=pach.filter(s=>(s.rotations||0)>0); const rin=rr.reduce((a,s)=>a+(s.rotInvest||0),0);
+  o.avgRot = rin>0 ? rr.reduce((a,s)=>a+s.rotations,0)/(rin/1000) : null;
+  const wk=R.filter(s=>Number(s.workMinutes)>0); const wmin=wk.reduce((a,s)=>a+Number(s.workMinutes),0);
+  { const ef=[]; R.forEach(s=>effectsOf(s).forEach(e=>ef.push(e)));
+    o.effN=ef.length; o.premN=ef.filter(e=>e.p).length;
+    const em={}; ef.forEach(e=>{ const g=em[e.n]||(em[e.n]={n:0,hit:0}); g.n++; if(e.r==="hit") g.hit++; });
+    let top=null; Object.keys(em).forEach(k=>{ const g=em[k]; if(g.hit>0 && (!top || g.hit>top.hit || (g.hit===top.hit && g.hit/g.n>top.hit/top.n))) top={name:k,hit:g.hit,n:g.n}; });
+    o.effTop=top; }
+  { let am={v:0,name:"",date:""}; getEnriched().forEach(s=>{ const v=maxRenOf(s); if(v>am.v) am={v,name:s.modelName||"",date:String(s.date||"")}; }); o.allMaxRen=am; }
+  o.wageN=wk.length; o.wage = wmin>0 ? wk.reduce((a,s)=>a+(s.profit||0),0)/(wmin/60) : null;
+  return o;
+}
+function reportTitle(o, isYear, perKey){
+  if(o.maxRen && o.maxRen.v>=10) return "連チャン番長";
+  if(o.maxHamari>=1000 && o.survived) return "ハマりサバイバー";
+  const b=lifeBudget();
+  if(b>0){
+    const all=getEnriched().filter(s=>String(s.date||"").startsWith(perKey));
+    const byM={}; all.forEach(s=>{ const m=String(s.date).slice(0,7); byM[m]=(byM[m]||0)+(s.profit||0); });
+    const ms=Object.keys(byM); if(ms.length>0 && ms.every(m=>b+byM[m]>=0)) return "節制上手";
+  }
+  if(o.newModels.length>=3) return "新台ハンター";
+  if(o.days>=(isYear?120:10)) return "皆勤賞";
+  return "マイペース遊技人";
+}
+function reportHtml(){
+  if(getEnriched().length===0) return "";
+  const open=!!state.homeFold["report"];
+  const c=reportCtx();
+  const head=`<div class="foldrow first ${open?"open":""}" data-ftoggle="report" style="padding:14px 14px"><span>📊 ${c.heading}${c.o.n>0?`<span class="muted" style="font-weight:500;font-size:0.72rem;margin-left:8px">🏅${c.title}</span>`:""}</span><span class="chev">›</span></div>`;
+  const inner = open ? reportInnerHtml().replace('<div class="section rptcard">','<div class="rptinner" style="padding:0 14px 12px">') : "";
+  return `<div class="section" style="padding:0">${head}${inner}</div>`;
+}
+function reportInnerHtml(){
+  const all=getEnriched(); if(all.length===0) return "";
+  const key=state.reportMonth||ymKeyOf(new Date());
+  const y=Number(key.slice(0,4)), m=Number(key.slice(5,7));
+  const isYear = !!state.reportYear && m===12;
+  const per = isYear ? String(y) : key;
+  const prevKey = isYear ? String(y-1) : (m===1 ? (y-1)+"-12" : y+"-"+String(m-1).padStart(2,"0"));
+  const R=all.filter(s=>String(s.date||"").startsWith(per));
+  const P=all.filter(s=>String(s.date||"").startsWith(prevKey));
+  const prior=all.filter(s=>String(s.date||"")<per);
+  const sg=v=>(v>=0?"+":"")+jpy(v);
+  const col=v=>v>=0?"var(--green)":"var(--red)";
+  const thisM = isYear ? "今年" : (key===ymKeyOf(new Date()) ? "今月" : "この月");
+  const heading = isYear ? y+"年 年間まとめ" : y+"年"+m+"月 月間レポート";
+  const nav = `<div class="rpthead"><button data-rpt="-1">‹</button><span class="t">${heading}</span><button data-rpt="1">›</button></div>`;
+  const yearBtn = (m===12 && !isYear) ? `<button class="btn ghost full" data-rptyear="1" style="margin-top:10px">年間まとめを見る</button>` : "";
+  const backBtn = isYear ? `<button class="btn ghost full" data-rptyear="0" style="margin-top:10px">${y}年12月の月間レポートに戻る</button>` : "";
+  if(R.length===0) return `<div class="section rptcard">${nav}<div class="empty" style="margin-top:0">${isYear?"この年":"この月"}の記録はありません</div>${yearBtn}${backBtn}</div>`;
+  const o=reportCalc(R, prior), p=reportCalc(P, []);
+  const title=reportTitle(o,isYear,per);
+  const imgBtn = `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)"><label style="display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--muted);margin-bottom:8px"><input type="checkbox" id="rptImgProfit" ${state.reportImgProfit?"checked":""}> 収支(金額)も画像に載せる</label><button class="btn full" id="rptImgBtn">画像で保存</button>${state.reportImgMsg?`<div style="margin-top:6px;font-size:0.72rem;color:var(--accent)">${state.reportImgMsg}</div>`:""}</div>`;
+  const hero = `
+    <div class="rpttitle"><div class="cap">${thisM}の称号</div><div class="v">🏅 ${title}</div></div>
+    <div class="rptgrid">
+      <div class="rtile" style="grid-column:1/3"><div class="cap">${thisM}のベスト日</div>${o.bestDay?`<div class="big" style="color:${col(o.bestDay.profit)}">${sg(o.bestDay.profit)}</div><div class="sub">${escHtml(o.bestDay.date)} ・ ${escHtml(o.bestDay.model)}${o.bestDay.store?" ・ "+escHtml(o.bestDay.store):""}</div>`:`<div class="big">-</div>`}</div>
+      <div class="rtile hi"><div class="cap">${thisM}のMVP(一番勝てた機種)</div>${o.mvp?`<div class="big">${escHtml(o.mvp.name)}</div><div class="sub"><b style="color:var(--green)">${sg(o.mvp.profit)}</b>${o.mvp.rot!=null&&showF("rot")?" ・ 回転率 "+o.mvp.rot.toFixed(1):""}</div>`:`<div class="big">-</div><div class="sub">勝てた機種なし</div>`}</div>
+      <div class="rtile hi"><div class="cap">MIP(一撃の最高回収)</div>${o.mip?`<div class="big">${escHtml(o.mip.name)}</div><div class="sub"><b>${jpy(o.mip.payout)}</b> ・ ${escHtml(String(o.mip.date).slice(5))}</div>`:`<div class="big">-</div>`}</div>
+      <div class="rtile f-hamari"><div class="cap">最大連チャン</div>${o.maxRen?`<div class="big">${o.maxRen.v}<span style="font-size:0.7rem"> 連</span></div><div class="sub">${escHtml(o.maxRen.model)}</div>`:`<div class="big">-</div>`}</div>
+      <div class="rtile"><div class="cap">${thisM}の相棒</div>${o.buddy?`<div class="big" style="font-size:1rem">${escHtml(o.buddy.name)}</div><div class="sub">${o.buddy.n}件</div>`:`<div class="big">-</div>`}</div>
+      <div class="rtile"><div class="cap">遊んだ日数</div><div class="big">${o.days}<span style="font-size:0.7rem"> 日</span></div></div>
+      <div class="rtile"><div class="cap">記録件数</div><div class="big">${o.n}<span style="font-size:0.7rem"> 件</span></div></div>
+    </div>`;
+  const rows=[];
+  const hitTxt=[]; if(o.nPachi>0) hitTxt.push((o.nSlot>0?"初当たり ":"")+o.hits+"回"); if(o.nSlot>0) hitTxt.push("BIG "+o.big+" / REG "+o.reg);
+  if(showF("hamari")){ rows.push(["初当たり合計", hitTxt.join(" ・ ")||"-"]);
+  if(o.nPachi>0 || o.nSlot===0) rows.push([(isYear?"年間":thisM)+"の最大ハマり", o.maxHamari>0 ? o.maxHamari.toLocaleString("ja-JP")+"回転(全機種合算)" : "-"]);
+  if(o.nSlot>0) rows.push([(isYear?"年間":thisM)+"の最大ハマり"+(o.nPachi>0?"(スロ)":""), o.maxHamariSlot>0 ? o.maxHamariSlot.toLocaleString("ja-JP")+"G" : "-"]);
+  rows.push(["過去の最大連チャン", o.allMaxRen && o.allMaxRen.v>0 ? o.allMaxRen.v+"連("+(o.allMaxRen.name?escHtml(o.allMaxRen.name)+"・":"")+escHtml(o.allMaxRen.date)+")" : "-"]); }
+  if(showF("effect") && o.effN>0){
+    rows.push([(isYear?"年間":"今月")+"の演出成績", o.effTop ? escHtml(o.effTop.name)+" が一番当たった("+o.effTop.hit+"/"+o.effTop.n+"回)" : "当たりなし("+o.effN+"件)"]);
+    rows.push(["見たプレミア", o.premN+"回"]);
+  }
+  rows.push(["打った機種数", o.modelCount+"機種"]);
+  rows.push(["よく行った店舗", o.topStore ? escHtml(o.topStore.name)+"("+o.topStore.n+"件)" : "-"]);
+  rows.push(["初めて打った機種", o.newModels.length ? escHtml(o.newModels.slice(0,3).join("、"))+(o.newModels.length>3?" ほか"+(o.newModels.length-3)+"機種":"") : "なし"]);
+  if(o.sen>0 && showF("kn")) rows.push(["先バレ当選率", (o.senHit/o.sen*100).toFixed(1)+"%("+o.senHit+"/"+o.sen+"回)"]);
+  const sub = `<div class="rptlist">${rows.map(r=>`<div class="rptrow"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`;
+  if(o.n<3) return `<div class="section rptcard">${nav}${hero}${sub}<div class="muted rptsmall" style="margin-top:8px">記録が3件に満たないため、簡易表示です。</div>${imgBtn}${yearBtn}${backBtn}</div>`;
+  const nrows=[];
+  nrows.push([(isYear?"年間":"月間")+"収支", `<b style="color:${col(o.profit)}">${sg(o.profit)}</b>`]);
+  nrows.push(["勝率(日別)", o.days>0 ? (o.winDays/o.days*100).toFixed(1)+"%("+o.winDays+"勝"+(o.days-o.winDays)+"敗)" : "-"]);
+  nrows.push(["遊び代(投資合計)", jpy(o.invest)]);
+  if(showF("ev")) nrows.push(["ヒキ強度(実際−期待)", o.evN>0 ? `<b style="color:${col(o.evDiff)}">${sg(o.evDiff)}</b>(期待値のある${o.evN}件)` : "-"]);
+  if(showF("rot")) nrows.push(["平均回転率", o.avgRot!=null ? o.avgRot.toFixed(1) : "-"]);
+  if(P.length>0){
+    const dh=o.hits-p.hits;
+    nrows.push([(isYear?"前年比":"先月比"), `収支 <b style="color:${col(o.profit-p.profit)}">${sg(o.profit-p.profit)}</b> ・ 日数 ${(o.days-p.days>=0?"+":"")+(o.days-p.days)}日 ・ 初当たり ${(dh>=0?"+":"")+dh}回`]);
+  } else nrows.push([(isYear?"前年比":"先月比"), "比較できる記録なし"]);
+  if(showF("work")) nrows.push(["時給換算", o.wage!=null ? `<b style="color:${col(o.wage)}">${sg(Math.round(o.wage))}/時</b>(稼働時間のある${o.wageN}件)` : "稼働時間の記録なし"]);
+  const lifeBlock = (!isYear && lifeBudget() && showF("life")) ? lifeGaugeHtml(key) : "";
+  return `<div class="section rptcard">${nav}${hero}${sub}
+    <div style="margin-top:12px;font-size:0.66rem;color:var(--muted)">数字</div>
+    <div class="rptlist rptsmall">${nrows.map(r=>`<div class="rptrow"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>
+    ${lifeBlock ? `<div style="margin-top:10px">${lifeBlock}</div>` : ""}
+    ${imgBtn}${yearBtn}${backBtn}</div>`;
+}
+// ---- 表示項目のカスタム + 遊び方モード(おすすめ設定)
+// 項目を足すときは、DISPLAY_ITEMS に1行足し、画面側で「class="f-キー"」を付けるか JS で showF("キー") を使います。
+// p:[シンプル, 期待値, 演出記録] の順に、おすすめ設定でオンにするかどうかを指定します。
+// 表示のオン・オフだけで、保存データや計算は変わりません。
+const DISPLAY_ITEMS=[
+  {k:"ev",label:"期待値",desc:"期待収支・差分・ヒキ強度・「期待値」タブ",p:[0,1,0]},
+  {k:"rot",label:"回転率・ボーダー",desc:"総回転・回転率などの表示",p:[0,1,0]},
+  {k:"detail",label:"詳細入力",desc:"玉数・貸玉・換金率など(オフだとシンプル入力)",p:[0,1,0]},
+  {k:"life",label:"ライフゲージ",desc:"月の遊び代予算のゲージ",p:[1,1,1]},
+  {k:"report",label:"月間レポート・年間まとめ",desc:"ホームのレポートと画像保存",p:[1,1,1]},
+  {k:"badge",label:"実績バッジ",desc:"達成バッジの一覧",p:[1,1,1]},
+  {k:"hamari",label:"ハマり・連チャン",desc:"ハマり回転数・大当たり・最大連チャン",p:[1,1,1]},
+  {k:"work",label:"稼働時間",desc:"稼働時間の入力と時給換算",p:[0,1,0]},
+  {k:"effect",label:"演出メモ",desc:"演出の当たり/ハズレの記録・演出成績",p:[0,0,1]},
+  {k:"kn",label:"釘ナビ連携の詳細",desc:"ステージ・ストローク・先バレ・特定日比較など",p:[0,1,0]}
+];
+const MODE_KEYS=["simple","ev","effect"];
+function playMode(){
+  const m=state.settings && state.settings.playMode;
+  if(MODE_KEYS.indexOf(m)>=0) return m;
+  return (state.settings && state.settings.formMode)==="simple" ? "simple" : "ev";
+}
+function presetShow(m){ const i=Math.max(0,MODE_KEYS.indexOf(m)); const o={}; DISPLAY_ITEMS.forEach(d=>{ o[d.k]=!!d.p[i]; }); return o; }
+function showAll(){ return Object.assign({}, presetShow(playMode()), (state.settings && state.settings.show) || {}); }
+function showF(k){ const v=showAll()[k]; return v!==false; }
+function isCustom(){ const a=showAll(), b=presetShow(playMode()); return DISPLAY_ITEMS.some(d=>!!a[d.k]!==!!b[d.k]); }
+function formMode(){ return showF("detail") ? "detail" : "simple"; }
+function needModePick(){
+  if(state.settings && state.settings.playMode) return false;
+  if(state.settings && state.settings.formMode) return false;
+  return state.sessions.length===0 && state.models.length===0 && !state.carry && !lifeBudget();
+}
+function fixTabByShow(){
+  if(state.tab==="calc" && !showF("ev")) state.tab="home";
+  if(state.tab==="effects" && !showF("effect")) state.tab="home";
+}
+function setPlayMode(m){
+  if(MODE_KEYS.indexOf(m)<0) return;
+  const ns=Object.assign({},state.settings,{playMode:m}); delete ns.show; state.settings=ns; saveSettings();
+  fixTabByShow(); render();
+}
+function toggleShow(k,v){
+  const show=Object.assign({},showAll(),{[k]:!!v});
+  state.settings=Object.assign({},state.settings,{playMode:playMode(),show}); saveSettings();
+  fixTabByShow(); render();
+}
+const PLAY_MODES=[
+  ["simple","シンプル","収支の基本・ライフゲージ・レポート・実績バッジ・ハマり/連チャンだけ。投資と回収でサッと記録。"],
+  ["ev","期待値","演出メモ以外のすべて。回転率・期待値・詳細入力まで使う、今までどおりの見え方。"],
+  ["effect","演出記録","シンプルの項目に、演出メモ(保留や演出の当たり/ハズレの記録)を足した遊び方。"]
+];
+function renderDisplaySettings(){
+  const pm=playMode(), sh=showAll(), custom=isCustom();
+  return `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">オフにした項目は、入力・ホーム・記録一覧・レポートで隠れるだけです。記録は消えず、オンに戻せば元どおり見えます。保存データと計算は変わりません。</div>
+    ${PLAY_MODES.map(([k,t,d])=>`<button type="button" class="modecard ${pm===k&&!custom?"on":""}" data-pmode="${k}"><b>${t}${pm===k?(custom?"(ベース・いまはカスタム)":"(使用中)"):""}</b><span>${d}</span></button>`).join("")}
+    <div class="muted" style="font-size:0.72rem;margin:10px 0 2px">表示する項目(スイッチでオン・オフ)</div>
+    <div class="swrow" style="cursor:default"><span><b>収支の基本</b><small>日付・機種・店舗・投資・回収・収支(常に表示)</small></span><input type="checkbox" checked disabled></div>
+    ${DISPLAY_ITEMS.map(i=>`<label class="swrow"><span><b>${i.label}</b><small>${i.desc}</small></span><input type="checkbox" data-tog="${i.k}" ${sh[i.k]?"checked":""}></label>`).join("")}
+    <div class="muted" style="font-size:0.72rem;margin:14px 0 4px">期待値稼働の開始日(スランプグラフの「期待値対比」に使います)</div>
+    <div style="display:flex;gap:6px;align-items:center"><input class="inp" type="date" id="evStartInp" value="${escHtml(evStartOf())}" style="flex:1;margin:0"><button type="button" class="btn ghost" id="evStartAuto" style="white-space:nowrap">自動に戻す</button></div>
+    <div class="muted" style="font-size:0.66rem;margin-top:4px">いま:${evStartIsManual()?"手動で指定":"自動(期待収支がある最初の記録の日付)"}</div>
+    <button type="button" class="btn ghost" id="dispReset" style="margin-top:14px;width:100%">おすすめ設定に戻す(${(PLAY_MODES.find(x=>x[0]===pm)||PLAY_MODES[1])[1]})</button>`;
+}
+function renderModePick(){
+  return `<div class="section" style="margin-top:14px">
+    <h2 class="section-title" style="margin-bottom:6px">あなたの遊び方は?</h2>
+    <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:12px">あとから、ホームの「表示設定」で項目ごとに切り替えられます。記録は消えません。</div>
+    ${PLAY_MODES.map(([k,t,d])=>`<button type="button" class="modecard" data-pmpick="${k}"><b>${t}</b><span>${d}</span></button>`).join("")}
+  </div>`;
+}
+// ---- 演出メモ
+const DEFAULT_EFFECTS=[{n:"青保留"},{n:"緑保留"},{n:"赤保留"},{n:"金保留"},{n:"虹保留"},{n:"激アツ演出"},{n:"プレミア演出",p:true}];
+function effectList(){ const l=state.settings && state.settings.effectList; return Array.isArray(l) ? l.filter(e=>e&&e.n) : DEFAULT_EFFECTS.map(x=>Object.assign({},x)); }
+function setEffectList(l){ state.settings=Object.assign({},state.settings,{effectList:l}); saveSettings(); }
+function effectsOf(s){ return (s && Array.isArray(s.effects)) ? s.effects.filter(e=>e&&e.n) : []; }
+function effEditorHtml(){
+  const L=effectList();
+  return `<div style="margin-top:6px">
+    <div class="muted" style="font-size:0.68rem;margin-bottom:6px">演出リスト(機種に関係なく共通)。削除しても、過去の記録の演出メモは消えません。</div>
+    <div>${L.map((e,i)=>`<span class="effchip">${escHtml(e.n)}${e.p?" ★":""}<button type="button" data-effrm="${i}">✕</button></span>`).join("")||'<span class="muted" style="font-size:0.72rem">演出がありません</span>'}</div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px">
+      <input class="inp" id="effnew" value="${escHtml(state.effNew)}" placeholder="演出名を追加" style="flex:1;margin:0">
+      <button type="button" class="btn" id="effadd" style="white-space:nowrap">追加</button>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;margin-top:6px"><input type="checkbox" id="effnewp" ${state.effNewP?"checked":""}>プレミア扱い(プレミア図鑑に載せる)</label>
+    <button type="button" class="btn ghost" id="effreset" style="margin-top:8px;font-size:0.72rem">初期の演出に戻す</button>
+  </div>`;
+}
+function effFormHtml(){
+  const L=effectList(), sf=state.sf, pk=state.effPick;
+  const cur=Array.isArray(sf.effects)?sf.effects:[];
+  return `<div class="field"><span class="field-label">演出メモ(演出をタップ → 当たり/ハズレ)</span>
+    <div style="margin-top:4px">${L.map((e,i)=>`<button type="button" class="opt ${pk===i?"on":""}" data-effpick="${i}" style="flex:none;padding:7px 10px;margin:0 6px 6px 0">${escHtml(e.n)}${e.p?" ★":""}</button>`).join("")}</div>
+    ${pk!=null && L[pk] ? `<div style="display:flex;gap:8px;align-items:center;margin:4px 0 8px"><span style="font-size:0.78rem">「${escHtml(L[pk].n)}」の結果は?</span>
+      <button type="button" class="btn" data-effres="hit">当たり</button><button type="button" class="btn ghost" data-effres="miss">ハズレ</button></div>` : ""}
+    <div>${cur.length>0 ? cur.map((e,i)=>`<span class="effchip ${e.r==="hit"?"hit":"miss"}">${escHtml(e.n)}${e.p?" ★":""} ${e.r==="hit"?"当たり":"ハズレ"}<button type="button" data-effdel="${i}">✕</button></span>`).join("") : '<span class="muted" style="font-size:0.7rem">この記録の演出メモはまだありません</span>'}</div>
+    <button type="button" class="btn ghost" data-effedit="1" style="margin-top:6px;font-size:0.72rem">${state.effEdit?"演出リストを閉じる":"演出リストを編集"}</button>
+    ${state.effEdit ? effEditorHtml() : ""}
+  </div>`;
+}
+function effectRows(){
+  const rows=[];
+  getEnriched().forEach(s=>effectsOf(s).forEach(e=>rows.push({n:e.n,r:e.r==="hit"?"hit":"miss",p:!!e.p,model:s.modelName||"(機種未設定)",date:s.date||""})));
+  return rows;
+}
+function effAgg(rows){
+  const m={}; rows.forEach(r=>{ const g=m[r.n]||(m[r.n]={n:r.n,c:0,hit:0,p:false}); g.c++; if(r.r==="hit") g.hit++; if(r.p) g.p=true; });
+  return Object.values(m).sort((a,b)=>b.c-a.c||b.hit-a.hit);
+}
+function effTableHtml(list){
+  if(list.length===0) return '<div class="muted" style="font-size:0.72rem">まだ記録がありません</div>';
+  return `<div class="rptlist">
+    <div class="rptrow" style="font-size:0.66rem;color:var(--muted)"><span>演出</span><span>出現 / 当たり / 当選率</span></div>
+    ${list.map(g=>`<div class="rptrow"><span>${escHtml(g.n)}${g.p?" ★":""}</span><span>${g.c}回 / ${g.hit}回 / <b>${(g.hit/g.c*100).toFixed(1)}%</b></span></div>`).join("")}
+  </div>`;
+}
+function renderEffects(){
+  const rows=effectRows();
+  const byModel={}; rows.forEach(r=>{ (byModel[r.model]||(byModel[r.model]=[])).push(r); });
+  const models=Object.keys(byModel).sort((a,b)=>byModel[b].length-byModel[a].length);
+  const prem=rows.filter(r=>r.p).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return `
+    <div class="section" style="margin-top:6px">
+      <h2 class="section-title" style="margin-bottom:8px">演出成績(全機種合計)</h2>
+      <div class="muted" style="font-size:0.68rem;margin-bottom:8px">記録した演出メモ ${rows.length}件</div>
+      ${effTableHtml(effAgg(rows))}
+    </div>
+    <div class="section">
+      <h2 class="section-title" style="margin-bottom:8px">機種別</h2>
+      ${models.length===0 ? '<div class="empty">まだ演出メモがありません。記録の入力画面で、演出をタップして追加できます。</div>' : models.map(mn=>{
+        const open=!!state.effOpen[mn];
+        return `<div class="mrow"><div class="mtop" data-effopen="${escHtml(mn)}" style="cursor:pointer"><span class="mname"><span class="muted" style="font-size:0.7rem;margin-right:4px">${open?"▾":"▸"}</span>${escHtml(mn)}</span><span class="muted" style="font-size:0.72rem">${byModel[mn].length}件</span></div>${open?effTableHtml(effAgg(byModel[mn])):""}</div>`;
+      }).join("")}
+    </div>
+    <div class="section">
+      <h2 class="section-title" style="margin-bottom:8px">★ プレミア図鑑</h2>
+      ${prem.length===0 ? '<div class="empty">まだプレミアを見ていません。「プレミア扱い」の演出を記録すると、ここに載ります。</div>' : `<div class="rptlist">${prem.map(r=>`<div class="rptrow"><span>${escHtml(r.date)} ・ ${escHtml(r.model)}</span><span>${escHtml(r.n)} ${r.r==="hit"?"当たり":"ハズレ"}</span></div>`).join("")}</div>`}
+    </div>
+    <div class="section">
+      <h2 class="section-title" style="margin-bottom:8px">演出リストの編集</h2>
+      ${effEditorHtml()}
+    </div>`;
+}
+
+function saveSettings(){ persist("settings",[state.settings]); }
+function saveLife(){
+  const v=Number(String(state.lifeForm||"").replace(/,/g,""));
+  if(!(v>0)){ state.lifeMsg="予算の金額を1円以上で入力してください。"; render(); return; }
+  state.settings=Object.assign({},state.settings,{lifeBudget:Math.round(v)});
+  saveSettings(); state.lifeMsg="保存しました。ホームとカレンダーにライフゲージが出ます。"; render();
+}
+function clearLife(){
+  const st=Object.assign({},state.settings); delete st.lifeBudget; state.settings=st;
+  state.lifeForm=""; saveSettings(); state.lifeMsg="ライフゲージを解除しました。"; render();
+}
+function pWorkMin(v){
+  const t=String(v||"").trim(); if(!t) return 0;
+  if(t.indexOf(":")>=0){ const p=t.split(":"); const h=parseInt(p[0],10), m=parseInt(p[1],10)||0; return (isFinite(h)?h*60:0)+m; }
+  const h=parseFloat(t); return (isFinite(h)&&h>0)?Math.round(h*60):0;
+}
+function workLabel(min){ const m=Number(min)||0; if(m<=0) return ""; const h=Math.floor(m/60), r=m%60; return (h>0?h+"時間":"")+(r>0?r+"分":(h>0?"":"0分")); }
+function bytesToB64u(bytes){
+  let bin=""; for(let i=0;i<bytes.length;i+=0x8000){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); }
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64uToBytes(t){
+  let b=String(t).replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b+="=";
+  const bin=atob(b); const out=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i); return out;
+}
+async function deflateB64(str){
+  const stream=new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  return bytesToB64u(new Uint8Array(await new Response(stream).arrayBuffer()));
+}
+async function inflateB64(t){
+  const stream=new Blob([b64uToBytes(t)]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new TextDecoder("utf-8").decode(await new Response(stream).arrayBuffer());
+}
+async function buildBackup(json){
+  if(typeof CompressionStream==="undefined" || typeof DecompressionStream==="undefined" || typeof Blob==="undefined") return {code:json, fmt:"JSON"};
+  try{
+    const code="PTB1:"+await deflateB64(json);
+    const back=await inflateB64(code.slice(5));
+    if(back===json) return {code:code, fmt:"PTB1"};
+  }catch(e){}
+  return {code:json, fmt:"JSON"};
+}
+let _bkBusy=false;
+async function ensureBackup(){
+  const json=backupCode(); if(state.backupSrc===json || _bkBusy) return;
+  _bkBusy=true;
+  let r; try{ r=await buildBackup(json); }catch(e){ r={code:json, fmt:"JSON"}; }
+  state.backupSrc=json; state.backupOut=r.code; state.backupFmt=r.fmt; _bkBusy=false; render();
+}
+function backupShown(){ const json=backupCode(); return state.backupSrc===json ? {code:state.backupOut, fmt:state.backupFmt} : {code:json, fmt:"JSON"}; }
+async function saveBackupFile(){
+  try{
+    const r=await buildBackup(backupCode());
+    const d=new Date(), pad=n=>String(n).padStart(2,"0");
+    const name="pachitaro-backup-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".txt";
+    const blob=new Blob([r.code],{type:"text/plain"});
+    const file=new File([blob],name,{type:"text/plain"});
+    if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); state.backupMsg="バックアップファイルを共有しました。"; render(); return; }catch(e){ if(e && e.name==="AbortError") return; }
+    }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
+    state.backupMsg="バックアップファイルを保存しました("+name+")。"; render();
+  }catch(e){ state.backupMsg="バックアップファイルを作れませんでした。"; render(); }
+}
+function onRestoreFile(file){
+  if(!file) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ state.restoreText=String(rd.result||"").trim(); state.restoreStage=0; state.restoreMsg="ファイルを読み込みました。内容を確認して「復元する」を押してください。"; render(); };
+  rd.onerror=()=>{ state.restoreMsg="ファイルを読み込めませんでした。"; render(); };
+  rd.readAsText(file);
+}
+function backupCode(){
+  return JSON.stringify({v:1, models:state.models, sessions:state.sessions, stores:state.stores, carry:state.carry, settings:state.settings||{}});
+}
+async function doRestore(){
   let obj;
-  try{ obj = JSON.parse(state.restoreText.trim()); }catch(e){ state.restoreMsg="コードを読み取れませんでした。全体をコピーできているか確認してください。"; state.restoreStage=0; render(); return; }
+  try{ const t=String(state.restoreText||"").trim(); obj = (t.indexOf("PTB1:")===0) ? JSON.parse(await inflateB64(t.slice(5).replace(/\s+/g,""))) : JSON.parse(t); }catch(e){ state.restoreMsg="コードを読み取れませんでした。全体をコピーできているか確認してください。"; state.restoreStage=0; render(); return; }
   if(!obj || !Array.isArray(obj.sessions) || !Array.isArray(obj.models)){ state.restoreMsg="バックアップコードの形式が違うようです。"; state.restoreStage=0; render(); return; }
   if(state.restoreStage===0){ state.restoreStage=1; state.restoreMsg="今のデータが上書きされます。よければもう一度ボタンを押してください。"; render(); return; }
   state.models = obj.models;
@@ -1297,6 +2083,7 @@ function doRestore(){
   state.carry = obj.carry || null;
   state.carryForm = state.carry ? {investment:String(state.carry.investment||""), payout:String(state.carry.payout||""), days:String(state.carry.days||""), winRate:String(state.carry.winRate||"")} : {investment:"",payout:"",days:"",winRate:""};
   persist("carry", state.carry?[state.carry]:[]);
+  if(obj.settings && typeof obj.settings==="object" && !Array.isArray(obj.settings)){ state.settings = obj.settings; saveSettings(); }
   state.restoreText=""; state.restoreStage=0; state.restoreMsg="復元しました("+state.sessions.length+"件の記録)。";
   render();
 }
@@ -1305,7 +2092,8 @@ function renderChart(data, expanded){
   const w = expanded ? Math.min(window.innerWidth-24, 900) : 320;
   const h = expanded ? window.innerHeight-160 : 190;
   const padL=48, padR=10, padT=10, padB=24;
-  const vals = data.flatMap(d=>[d.actual,d.expected]);
+  const hasExp = data.length>0 && data[0].expected!=null;
+  const vals = data.flatMap(d=>[d.actual,d.expected].filter(v=>v!=null));
   const min = Math.min(0,...vals), max = Math.max(0,...vals);
   const range = (max-min)||1;
   const x = i => padL + (i/(Math.max(data.length-1,1)))*(w-padL-padR);
@@ -1331,10 +2119,239 @@ function renderChart(data, expanded){
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     ${gridLines}
     <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w-padR}" y2="${zeroY.toFixed(1)}" stroke="#2A3142" stroke-width="1"/>
-    <path d="${pathFor('expected')}" fill="none" stroke="#FFC94D" stroke-width="2" stroke-dasharray="4,3"/>
+    ${hasExp ? `<path d="${pathFor('expected')}" fill="none" stroke="#FFC94D" stroke-width="2" stroke-dasharray="4,3"/>` : ""}
     <path d="${pathFor('actual')}" fill="none" stroke="#3DE39A" stroke-width="2"/>
     ${xLabels}
   </svg>`;
+}
+
+// ---------- スクショモード(カレンダーの表示だけを整える。データ・計算は変えない) ----------
+const SHOT_DEF={hide:false,exp:false,hm:false,top:false,d1:true,d2:true,d3:true,d4:true};
+function shotSet(){ const s=(state.settings&&state.settings.shot)||{}; return Object.assign({},SHOT_DEF,s); }
+function shotToggle(k){ const cur=shotSet(); cur[k]=!cur[k]; state.settings=Object.assign({},state.settings,{shot:cur}); saveSettings(); }
+let shotTimer=null, shotBarOn=false;
+function shotBarShow(){
+  shotBarOn=true;
+  const bar=document.getElementById("shotBar"); if(bar) bar.classList.add("on");
+  clearTimeout(shotTimer);
+  if(!state.shotPanel) shotTimer=setTimeout(()=>{ if(state.shotPanel) return; shotBarOn=false; const b=document.getElementById("shotBar"); if(b) b.classList.remove("on"); },2000);
+}
+function shotData(){
+  const y=state.calYear, m=state.calMonth, pad=n=>String(n).padStart(2,"0");
+  const key=`${y}-${pad(m+1)}`;
+  const hk=(state.homeKind==="pachi"||state.homeKind==="slot")?state.homeKind:"all";
+  const all=getEnriched();
+  const L=hk==="all"?all:all.filter(s=>kindOf(s)===hk);
+  const dt=dayTotalsMap(L);
+  const N=new Date(y,m+1,0).getDate();
+  let mp=0,me=0,days=0,wins=0; const dayP={};
+  Object.entries(dt).forEach(([d,v])=>{ if(d.slice(0,7)===key){ mp+=v.profit; me+=v.expected; days++; if(v.profit>0) wins++; dayP[Number(d.slice(8,10))]=v.profit; } });
+  let hMax=0, mrun=0, renMax=0;
+  [...L].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+    if(kindOf(s)!=="pachi") return;
+    const inM=String(s.date||"").slice(0,7)===key;
+    if(inM) renMax=Math.max(renMax,maxRenOf(s));
+    if(s.cut){ if(inM){ mrun+=(s.rotations||0); if(mrun>hMax) hMax=mrun; if((s.hitCount||0)>0) mrun=0; } }
+    else if((s.hitCount||0)>0){ if(inM) mrun=0; }
+    else if(inM){ mrun+=(s.rotations||0); if(mrun>hMax) hMax=mrun; }
+  });
+  let hMaxS=0, mrunS=0, hasSlot=false;
+  [...L].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+    if(kindOf(s)!=="slot") return;
+    const inM=String(s.date||"").slice(0,7)===key, g=(s.games||0), hit=((s.bigCount||0)+(s.regCount||0))>0;
+    if(inM && g>0) hasSlot=true;
+    if(s.cut){ if(inM){ mrunS+=g; if(mrunS>hMaxS) hMaxS=mrunS; if(hit) mrunS=0; } }
+    else if(hit){ if(inM) mrunS=0; }
+    else if(inM){ mrunS+=g; if(mrunS>hMaxS) hMaxS=mrunS; }
+  });
+  const mm={};
+  L.forEach(s=>{ if(String(s.date||"").slice(0,7)!==key) return; const nm=s.modelName||"(未設定)"; const k=kindOf(s)+":"+nm; if(!mm[k]) mm[k]={name:nm,n:0,p:0}; mm[k].n+=1; mm[k].p+=s.profit; });
+  const top=Object.values(mm).sort((a,b)=>b.n-a.n||b.p-a.p).slice(0,3);
+  const now=new Date(), cy=now.getFullYear(), cm=now.getMonth();
+  let drawN=(y===cy&&m===cm)?now.getDate():((y*12+m)>(cy*12+cm)?0:N);
+  const lastRec=Math.max(0,...Object.keys(dayP).map(Number)); drawN=Math.max(drawN,lastRec);
+  const cum=[]; let c=0; for(let d=1; d<=drawN; d++){ c+=dayP[d]||0; cum.push(c); }
+  return {y,m,N,hk,mp,me,days,wins,lose:days-wins,hMax,renMax,hMaxS,hasSlot,top,dayP,cum};
+}
+function shotChartSvg(cum,N,w,h,hide,opt){
+  const padL=hide?6:38, padR=8, padT=9, padB=17, iw=w-padL-padR, ih=h-padT-padB;
+  const rawMx=Math.max(0,...cum), rawMn=Math.min(0,...cum);
+  let mx=rawMx, mn=rawMn;
+  if(mx===mn){ mx=1000; mn=-1000; } else { const sp=(mx-mn)*0.08; mx+=sp; mn-=sp; }
+  const X=d=>padL+(N>1?(d-1)/(N-1)*iw:iw/2), Y=v=>padT+(mx-v)/(mx-mn)*ih;
+  const last=cum.length?cum[cum.length-1]:0, col=last>=0?"#3DE39A":"#FF6B82";
+  const F="font-family:'Barlow Semi Condensed',sans-serif";
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block">`;
+  s+=`<line x1="${padL}" y1="${Y(0).toFixed(1)}" x2="${w-padR}" y2="${Y(0).toFixed(1)}" stroke="#3A4458" stroke-width="1"/>`;
+  if(!hide){
+    let prevY=-99;
+    [rawMx,0,rawMn].forEach(v=>{
+      const yy=Y(v); if(Math.abs(yy-prevY)<10) return; prevY=yy;
+      const t=v===0?"0":(v>0?"+":"")+(Math.abs(v)>=10000?Math.round(v/1000):(v/1000).toFixed(1).replace(/\.0$/,""))+"k";
+      s+=`<text x="${padL-4}" y="${(yy+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#A9B5CC" style="${F}">${t}</text>`;
+    });
+  }
+  if(cum.length>=2){ s+=`<path d="${cum.map((v,i)=>(i?"L":"M")+X(i+1).toFixed(1)+" "+Y(v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; }
+  if(cum.length>=1){ s+=`<circle cx="${X(cum.length).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="2.8" fill="${col}"/>`; }
+  const xs=(opt&&opt.xs)||(()=>{ const a=[1,5,10,15,20,25]; if(N-25>=4) a.push(N); return a; })();
+  xs.forEach(d=>{ if(d<=N) s+=`<text x="${X(d).toFixed(1)}" y="${h-3}" text-anchor="middle" font-size="10" fill="#A9B5CC" style="${F}">${opt&&opt.lab?opt.lab(d):d}</text>`; });
+  return s+`</svg>`;
+}
+function shotBarHtml(){
+  const v=state.shotView==="day"?"day":"month";
+  const seg=`<div class="shotseg"><button data-sv="month" class="${v==="month"?"on":""}">月</button><button data-sv="day" class="${v==="day"?"on":""}">1日</button></div>`;
+  let nav=seg;
+  if(v==="day"){
+    const [y,m,d]=shotDayStr().split("-").map(Number), t=new Date(y,m-1,d), td=new Date(); td.setHours(0,0,0,0);
+    nav=`<div class="shotnav"><button data-sd="-1">◀</button>${seg}<button data-sd="1"${t>=td?" disabled":""}>▶</button></div>`;
+  }
+  return `<div class="shotbar${(shotBarOn||state.shotPanel)?" on":""}" id="shotBar"><button id="shotBack">✕ 戻る</button>${nav}<button id="shotGear">⚙</button></div>`;
+}
+function shotMoveDay(n){
+  const [y,m,d]=shotDayStr().split("-").map(Number), t=new Date(y,m-1,d+n), td=new Date(); td.setHours(0,0,0,0);
+  if(t>td) return;
+  const pad=x=>String(x).padStart(2,"0");
+  state.selectedDay=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+  state.calYear=t.getFullYear(); state.calMonth=t.getMonth();
+}
+function shotDayStr(){
+  if(state.selectedDay) return state.selectedDay;
+  const n=new Date(), pad=x=>String(x).padStart(2,"0");
+  return `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+}
+function shotDayHtml(){
+  const S=shotSet(), hide=S.hide;
+  const ds=shotDayStr(), [yy,mm,dd]=ds.split("-").map(Number);
+  const wd=["日","月","火","水","木","金","土"][new Date(yy,mm-1,dd).getDay()];
+  const hk=(state.homeKind==="pachi"||state.homeKind==="slot")?state.homeKind:"all";
+  const all=getEnriched();
+  const L=(hk==="all"?all:all.filter(s=>kindOf(s)===hk)).filter(s=>s.date===ds);
+  const sum=f=>L.reduce((a,s)=>a+(f(s)||0),0);
+  const profit=sum(s=>s.profit), inv=sum(s=>s.investment), pay=sum(s=>s.payout), exp=sum(s=>s.expectedProfit);
+  const pach=L.filter(s=>kindOf(s)==="pachi");
+  const rot=sum(s=>kindOf(s)==="pachi"?s.rotations:0);
+  const pInv=pach.reduce((a,s)=>a+((s.rotations||0)>0?s.rotInvest:0),0);
+  const hits=pach.reduce((a,s)=>a+firstHitOf(s),0);
+  const renMax=Math.max(0,...pach.map(maxRenOf));
+  const tag=hk==="pachi"?"パチ":(hk==="slot"?"スロ":"");
+  const col=profit>=0?"var(--green)":"var(--red)";
+  const has=L.length>0;
+  const big=!has?"記録なし":(hide?(profit>0?"勝ち":(profit<0?"負け":"±0")):((profit>0?"+":"")+jpy(profit)));
+  const sub=!has?"":(hide?`実戦 ${L.length}回`:`実戦 ${L.length}回 ・ 投資 ${jpy(inv)} → 回収 ${jpy(pay)}`);
+  const cap=6;
+  const showChart=S.d4 && L.length>=2;
+  const rows=L.slice(0,cap).map((s,i)=>{
+    const sl=kindOf(s)==="slot", p=s.profit;
+    const bits=[]; if(s.store) bits.push(escHtml(s.store));
+    bits.push(sl?`${(s.games||0).toLocaleString("ja-JP")}G`:`${(s.rotations||0).toLocaleString("ja-JP")}回転`);
+    if(!sl && showF("rot") && s.rotRate!=null) bits.push(`回転率${s.rotRate.toFixed(1)}`);
+    const amt=hide?`<span class="amt led" style="color:${p>=0?"var(--green)":"var(--red)"}">${p>0?"勝ち":(p<0?"負け":"±0")}</span>`:`<span class="amt">${led(p,"1.05rem")}</span>`;
+    return `<div class="shotrow ${p>=0?"pos":"neg"}"><div class="l"><div class="nm">${showChart?`<span class="no">${i+1}</span>`:""}<span class="kb${sl?" slot":""}">${sl?"スロ":"パチ"}</span>${escHtml(s.modelName||"(未設定)")}</div><div class="sb">${bits.join(" ・ ")}</div></div>${amt}</div>`;
+  }).join("")+(L.length>cap?`<div class="shotsub" style="text-align:right">ほか${L.length-cap}件</div>`:"");
+  let chart="";
+  if(showChart){
+    let c=0; const cum=[0]; L.forEach(s=>{ c+=s.profit; cum.push(c); });
+    const n=cum.length, xs=[]; for(let d=2; d<=n; d++){ if(n-1<=10 || (d-1)%2===0 || d===n) xs.push(d); }
+    chart=`<div>${shotChartSvg(cum,n,Math.min(window.innerWidth||375,480)-24,84,hide,{xs,lab:d=>d-1})}</div>`;
+  }
+  const st=[];
+  if(showF("rot") && pInv>0) st.push(`<div class="shotbox"><div class="shotcap">回転率</div><div class="shotval orb">${(rot/(pInv/1000)).toFixed(1)}</div></div>`);
+  if(showF("hamari") && pach.length>0){
+    st.push(`<div class="shotbox"><div class="shotcap">初当たり</div><div class="shotval orb">${hits.toLocaleString("ja-JP")}回</div></div>`);
+    st.push(`<div class="shotbox"><div class="shotcap">最大連チャン</div><div class="shotval orb">${renMax>0?renMax+"連":"-"}</div></div>`);
+  }
+  const showExp=S.d3 && showF("ev") && !hide && has && L.some(s=>s.expectedProfit!=null);
+  const tg=(k,label)=>`<button data-shot="${k}" class="${S[k]?"on":""}">${label}</button>`;
+  const panel=state.shotPanel?`<div class="shotpanel" id="shotPanel">
+    ${tg("hide","金額を隠す")}
+    ${tg("d4","実戦ごとのグラフ")}
+    ${tg("d1","実戦ごとの内訳")}
+    ${(showF("rot")||showF("hamari"))?tg("d2","回転率・初当たり・最大連チャン"):""}
+    ${showF("ev")?tg("d3","期待収支と差分"):""}
+    ${(S.hide&&S.d3&&showF("ev"))?`<div class="shotnote">金額を隠している間は、期待収支と差分は表示されません。</div>`:""}
+    <button class="shotclose" id="shotClose">閉じる</button>
+  </div>`:"";
+  return `
+    ${shotBarHtml()}
+    ${panel}
+    <div class="shotbody">
+      <div>
+        <div class="shotym">${yy}年${mm}月${dd}日(${wd})${tag?`<span class="tag">${tag}</span>`:""}</div>
+        <div class="shotbig" style="color:${has?col:"var(--muted)"}">${big}</div>
+        ${sub?`<div class="shotsub">${sub}</div>`:""}
+      </div>
+      ${chart}
+      ${(S.d1 && has)?`<div class="shotlist${(showChart&&L.length>=5)?" dense":""}">${rows}</div>`:""}
+      ${(S.d2 && st.length)?`<div class="shotst">${st.join("")}</div>`:""}
+      ${showExp?`<div class="shotst"><div class="shotbox"><div class="shotcap">期待収支</div><div class="shotval">${led(exp,"0.9rem")}</div></div><div class="shotbox"><div class="shotcap">差分(実際 − 期待)</div><div class="shotval">${led(profit-exp,"0.9rem")}</div></div></div>`:""}
+      <div class="shotlogo">サラリーマン<span class="gold">パチ太郎</span></div>
+    </div>`;
+}
+function shotHtml(){
+  if(state.shotView==="day") return shotDayHtml();
+  const D=shotData(), S=shotSet(), hide=S.hide, pad=n=>String(n).padStart(2,"0");
+  const col=D.mp>=0?"var(--green)":"var(--red)";
+  const big=hide?`${D.wins}勝${D.lose}敗`:((D.mp>0?"+":"")+jpy(D.mp));
+  const wr=D.days>0?(D.wins/D.days*100).toFixed(1)+"%":"-";
+  const tag=D.hk==="pachi"?"パチ":(D.hk==="slot"?"スロ":"");
+  const w=Math.min(window.innerWidth||375,480)-24;
+  const first=new Date(D.y,D.m,1).getDay();
+  let cells=""; for(let i=0;i<first;i++) cells+=`<div></div>`;
+  for(let d=1; d<=D.N; d++){
+    const has=Object.prototype.hasOwnProperty.call(D.dayP,d), p=D.dayP[d]||0;
+    cells+=`<div class="calcell${has?(p>=0?" pos":" neg"):""}"><span class="d">${d}</span>${(has&&!hide)?`<span class="p" style="color:${p>=0?"var(--green)":"var(--red)"}">${p>=0?"+":""}${Math.round(p/1000)}k</span>`:""}</div>`;
+  }
+  const ex=[];
+  if(S.exp && showF("ev") && !hide) ex.push(`<div class="shotbox"><div class="shotcap">今月の期待収支</div><div class="shotval">${led(D.me,"0.8rem")}</div></div>`);
+  if(S.hm && showF("hamari") && (D.hk!=="slot" || D.hasSlot)){
+    const parts=[];
+    if(D.hk!=="slot") parts.push(`${D.hMax>0?D.hMax.toLocaleString("ja-JP")+"回転":"-"} / ${D.renMax>0?D.renMax+"連":"-"}`);
+    if(D.hk!=="pachi" && D.hasSlot) parts.push(`${D.hk==="all"?"スロ ":""}${D.hMaxS>0?D.hMaxS.toLocaleString("ja-JP")+"G":"-"}`);
+    ex.push(`<div class="shotbox"><div class="shotcap">${D.hk==="slot"?"今月の最大ハマり":"今月の最大ハマり・最大連チャン"}</div><div class="shotval orb" style="white-space:normal;line-height:18px">${parts.join(" ・ ")}</div></div>`);
+  }
+  if(S.top) ex.push(`<div class="shotbox"><div class="shotcap">今月よく打った機種(上位3つ)</div>${D.top.length?D.top.map((t,i)=>`<div class="shotmd"><span>${i+1}. ${escHtml(t.name)}</span><span class="orb">${t.n}回</span></div>`).join(""):`<div class="shotmd"><span>-</span></div>`}</div>`);
+  const tg=(k,label)=>`<button data-shot="${k}" class="${S[k]?"on":""}">${label}</button>`;
+  const panel=state.shotPanel?`<div class="shotpanel" id="shotPanel">
+    ${tg("hide","金額を隠す")}
+    ${showF("ev")?tg("exp","期待収支"):""}
+    ${showF("hamari")?tg("hm","今月の最大ハマり・最大連チャン"):""}
+    ${tg("top","今月よく打った機種(上位3つ)")}
+    ${(S.hide&&S.exp&&showF("ev"))?`<div class="shotnote">金額を隠している間は、期待収支は表示されません。</div>`:""}
+    <button class="shotclose" id="shotClose">閉じる</button>
+  </div>`:"";
+  return `
+    ${shotBarHtml()}
+    ${panel}
+    <div class="shotbody">
+      <div>
+        <div class="shotym">${D.y}年${D.m+1}月${tag?`<span class="tag">${tag}</span>`:""}</div>
+        <div class="shotbig" style="color:${col}">${big}</div>
+        <div class="shotsub">勝率 ${wr} ・ 稼働 ${D.days}日</div>
+      </div>
+      <div>${shotChartSvg(D.cum,D.N,w,110,hide)}</div>
+      <div class="shotcal">${["日","月","火","水","木","金","土"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
+      ${ex.length?`<div class="shotx">${ex.join("")}</div>`:""}
+      <div class="shotlogo">サラリーマン<span class="gold">パチ太郎</span></div>
+    </div>`;
+}
+function syncShot(){
+  const so=document.getElementById("shotOpen");
+  if(so) so.onclick=(e)=>{ e.stopPropagation(); state.shotMode=true; state.shotPanel=false; shotBarOn=true; render(); shotBarShow(); };
+  let root=document.getElementById("shotRoot");
+  if(!state.shotMode){ if(root){ root.remove(); document.body.style.overflow=""; clearTimeout(shotTimer); } return; }
+  if(!root){
+    root=document.createElement("div"); root.id="shotRoot"; root.className="shot"; document.body.appendChild(root);
+    root.addEventListener("click",e=>{ if(e.target.closest("#shotBar,#shotPanel")) return; shotBarShow(); });
+  }
+  document.body.style.overflow="hidden";
+  root.innerHTML=shotHtml();
+  const q=id=>document.getElementById(id);
+  q("shotBack").onclick=(e)=>{ e.stopPropagation(); state.shotMode=false; state.shotPanel=false; shotBarOn=false; clearTimeout(shotTimer); render(); };
+  q("shotGear").onclick=(e)=>{ e.stopPropagation(); state.shotPanel=!state.shotPanel; syncShot(); shotBarShow(); };
+  const cl=q("shotClose"); if(cl) cl.onclick=(e)=>{ e.stopPropagation(); state.shotPanel=false; syncShot(); shotBarShow(); };
+  root.querySelectorAll("[data-sd]").forEach(b=>{ b.onclick=(e)=>{ e.stopPropagation(); shotMoveDay(Number(b.dataset.sd)); syncShot(); shotBarShow(); }; });
+  root.querySelectorAll("[data-sv]").forEach(b=>{ b.onclick=(e)=>{ e.stopPropagation(); state.shotView=b.dataset.sv==="day"?"day":"month"; state.shotPanel=false; syncShot(); shotBarShow(); }; });
+  root.querySelectorAll("[data-shot]").forEach(b=>{ b.onclick=(e)=>{ e.stopPropagation(); shotToggle(b.dataset.shot); syncShot(); }; });
 }
 
 // ---------- SESSIONS ----------
@@ -1345,7 +2362,7 @@ function dayTotalsMap(enriched){
     const d=map[s.date];
     d.profit+=s.profit; d.expected+=s.expectedProfit||0; d.count+=1;
     d.investment+=s.investment; d.payout+=s.payout;
-    if(kindOf(s)==="pachi"){ d.rotations+=(s.rotations||0); d.hits+=(s.hitCount||0); if((s.rotations||0)>0) d.pInv+=s.rotInvest; d.hasPachi=true; }
+    if(kindOf(s)==="pachi"){ d.rotations+=(s.rotations||0); d.hits+=firstHitOf(s); if((s.rotations||0)>0) d.pInv+=s.rotInvest; d.hasPachi=true; }
     else { d.games+=(s.games||0); d.hasSlot=true; }
   }
   return map;
@@ -1354,6 +2371,11 @@ function renderSessions(){
   const enriched = getEnriched();
   const sorted = [...enriched].sort((a,b)=>new Date(b.date)-new Date(a.date));
   const dayTotals = dayTotalsMap(enriched);
+  let calHamari=0, calHasPachi=false;
+  [...enriched].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+    if(kindOf(s)!=="pachi") return; calHasPachi=true;
+    if((s.hitCount||0)>0) calHamari=0; else calHamari+=(s.rotations||0);
+  });
   const displayList = state.viewMode==="calendar" ? (state.selectedDay ? sorted.filter(s=>s.date===state.selectedDay) : []) : sorted;
 
   let formHtml="";
@@ -1391,6 +2413,10 @@ function renderSessions(){
       </div>
       ${!sf.modelId ? `<div class="field"><span class="field-label">機種名(未登録の場合)</span><input class="inp" id="sf_modelname" value="${sf.modelName}" placeholder="機種名"></div>` : ""}
     `;
+    const cutRow = showF("hamari") ? `<label style="display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer">
+      <input type="checkbox" id="sf_cut" ${sf.cut?"checked":""} style="margin-top:2px">
+      <span style="font-size:0.74rem;line-height:1.5"><b>当たりで区切って記録する</b><br><span class="muted" style="font-size:0.66rem">オンにすると、この記録の回転数を「当たるまで(または台を移るまで)のハマり」として数えます。当たったあとに打った回転数は、次の記録に分けて入れてください。</span></span>
+    </label>` : "";
     const pachiBody = `
       <div style="display:flex;gap:8px">
         <div style="flex:1" class="field"><span class="field-label">現金投資(円)</span><input class="inp" type="number" id="sf_cash" value="${sf.cash}" placeholder="0"></div>
@@ -1405,21 +2431,31 @@ function renderSessions(){
         <div style="flex:1" class="field"><span class="field-label">打ち終わり回転数</span><input class="inp" type="number" id="sf_rotend" value="${sf.rotEnd}" placeholder="例: 480"></div>
       </div>
       <div id="rotHint" class="muted" style="font-size:0.68rem;margin:-6px 0 10px;line-height:1.5">${rotHintText()}</div>
+      ${cutRow}
       <div style="display:flex;gap:8px">
         <div style="flex:1" class="field"><span class="field-label">回転数(自動入力可)</span><input class="inp" type="number" id="sf_rotations" value="${sf.rotations}" placeholder="0"></div>
         ${sf.payoutYen!=="" ? `<div style="flex:1" class="field"><span class="field-label">回収額(円)</span><input class="inp" type="number" id="sf_payoutyen" value="${sf.payoutYen}" placeholder="0"></div>` : `<div style="flex:1" class="field"><span class="field-label">回収(発)</span><input class="inp" type="number" id="sf_payout" value="${sf.payoutBalls}" placeholder="0"></div>`}
-        <div style="flex:1" class="field"><span class="field-label">大当たり回数</span><input class="inp" type="number" id="sf_hits" value="${sf.hitCount}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">初当たり回数</span><input class="inp" type="number" id="sf_hits" value="${sf.hitCount}" placeholder="0"></div>
       </div>
       <div style="display:flex;gap:8px">
         <div style="flex:1" class="field"><span class="field-label">確変突入数</span><input class="inp" type="number" id="sf_kakuhen" value="${sf.kakuhenCount}" placeholder="0"></div>
-        <div style="flex:1" class="field"><span class="field-label">連チャン数</span><input class="inp" type="number" id="sf_renchan" value="${sf.renchanCount}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">連チャン数(初当たりを除く)</span><input class="inp" type="number" id="sf_renchan" value="${sf.renchanCount}" placeholder="0"></div>
       </div>
+      <div class="muted" style="font-size:0.66rem;line-height:1.6;margin:-6px 0 10px">連チャン数は、初当たりを除いた追加の当たり数です(初当たりのあとに3回続けて当たったら3)。</div>
       <div style="display:flex;gap:8px">
         <div style="flex:1" class="field"><span class="field-label">時短(CZ)突入数</span><input class="inp" type="number" id="sf_jitan" value="${sf.jitanCount}" placeholder="0"></div>
         <div style="flex:1" class="field"><span class="field-label">チャージ(小当り)回数</span><input class="inp" type="number" id="sf_charge" value="${sf.chargeCount}" placeholder="0"></div>
       </div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">最大連チャン数(任意)</span><input class="inp" type="number" id="sf_maxren" value="${sf.maxRenchan}" placeholder="0"></div>
+        <div style="flex:1"></div>
+      </div>
     `;
     const slotRateNow = slotRateOf(sf.store);
+    const cutRowSlot = showF("hamari") ? `<label style="display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer">
+      <input type="checkbox" id="sf_cut" ${sf.cut?"checked":""} style="margin-top:2px">
+      <span style="font-size:0.74rem;line-height:1.5"><b>当たりで区切って記録する</b><br><span class="muted" style="font-size:0.66rem">オンにすると、この記録のゲーム数を「当たるまで(または台を移るまで)のハマり」として数えます。当たったあとに回したゲーム数は、次の記録に分けて入れてください。</span></span>
+    </label>` : "";
     const slotBody = `
       <div style="display:flex;gap:8px">
         <div style="flex:1" class="field"><span class="field-label">現金投資(円)</span><input class="inp" type="number" id="sf_cash" value="${sf.cash}" placeholder="0"></div>
@@ -1432,6 +2468,7 @@ function renderSessions(){
         <div style="flex:1" class="field"><span class="field-label">BIG回数</span><input class="inp" type="number" id="sf_big" value="${sf.bigCount}" placeholder="0"></div>
         <div style="flex:1" class="field"><span class="field-label">REG回数</span><input class="inp" type="number" id="sf_reg" value="${sf.regCount}" placeholder="0"></div>
       </div>
+      ${cutRowSlot}
       <span class="field-label">狙い</span>
       <div class="optrow">
         ${[["setting","設定狙い"],["ceiling","天井狙い"],["other","その他"]].map(([k,l])=>`<button class="opt ${sf.aim===k?"on":""}" data-aim="${k}">${l}</button>`).join("")}
@@ -1442,14 +2479,55 @@ function renderSessions(){
       </div>
       <div class="field"><span class="field-label">期待収支(円・任意。空欄なら推測設定と機械割から自動計算)</span><input class="inp" type="number" id="sf_expman" value="${sf.expectedManual}" placeholder="空欄でOK"></div>
     `;
+    const modeSeg = "";
+    const hiddenNote = (formMode()==="simple" && (Number(sf.stock)>0||Number(sf.win)>0||Number(sf.payoutBalls)>0||(!showF("hamari")&&Number(sf.games)>0)||Number(sf.medalIn)>0||Number(sf.medalOut)>0)) ? `<div class="muted" style="font-size:0.66rem;line-height:1.6;margin:0 0 10px">この記録には回転数・玉数などの詳細も入っています(シンプル表示では隠れていますが、そのまま残ります)。</div>` : "";
+    const pachiSimple = `
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">投資(円)</span><input class="inp" type="number" id="sf_cash" value="${sf.cash}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">回収(円)</span><input class="inp" type="number" id="sf_payoutyen" value="${sf.payoutYen}" placeholder="0"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">打ち始め回転数</span><input class="inp" type="number" id="sf_rotstart" value="${sf.rotStart}" placeholder="例: 120"></div>
+        <div style="flex:1" class="field"><span class="field-label">打ち終わり回転数</span><input class="inp" type="number" id="sf_rotend" value="${sf.rotEnd}" placeholder="例: 480"></div>
+        <div style="flex:1" class="field"><span class="field-label">回転数(自動)</span><input class="inp" type="number" id="sf_rotations" value="${sf.rotations}" placeholder="0"></div>
+      </div>
+      <div id="rotHint" class="muted" style="font-size:0.68rem;margin:-6px 0 10px;line-height:1.5">${rotHintText()}</div>
+      ${cutRow}
+      ${showF("hamari") ? `<div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">初当たり回数</span><input class="inp" type="number" id="sf_hits" value="${sf.hitCount}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">最大連チャン</span><input class="inp" type="number" id="sf_maxren" value="${sf.maxRenchan}" placeholder="0"></div>
+      </div>` : ""}
+      ${hiddenNote}
+    `;
+    const slotSimple = `
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">投資(円)</span><input class="inp" type="number" id="sf_cash" value="${sf.cash}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">回収(円)</span><input class="inp" type="number" id="sf_payoutyen" value="${sf.payoutYen}" placeholder="0"></div>
+      </div>
+      ${showF("hamari") ? `<div class="field"><span class="field-label">ゲーム数(G)</span><input class="inp" type="number" id="sf_games" value="${sf.games}" placeholder="0"></div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1" class="field"><span class="field-label">BIG回数</span><input class="inp" type="number" id="sf_big" value="${sf.bigCount}" placeholder="0"></div>
+        <div style="flex:1" class="field"><span class="field-label">REG回数</span><input class="inp" type="number" id="sf_reg" value="${sf.regCount}" placeholder="0"></div>
+      </div>
+      ${cutRowSlot}` : ""}
+      ${hiddenNote}
+    `;
     const extra = `
-      ${sf.payoutYen!=="" ? `<div class="muted" style="font-size:0.66rem;line-height:1.6;margin:0 0 10px">pRecordから取り込んだ記録です。回収は円のまま計算し、玉・枚数の換算はしません。回転数(G数)と推測設定を足すと、期待収支が計算されます。</div>` : ""}
+      ${showF("work") ? `<div class="field"><span class="field-label">稼働時間(任意)</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input class="inp" type="number" id="sf_workh" value="${sf.workH}" placeholder="0" style="flex:1"><span class="muted" style="font-size:0.74rem">時間</span>
+          <input class="inp" type="number" id="sf_workm" value="${sf.workM}" placeholder="0" style="flex:1"><span class="muted" style="font-size:0.74rem">分</span>
+        </div>
+      </div>` : ""}
+      ${sf.payoutYen!=="" && formMode()!=="simple" ? `<div class="muted" style="font-size:0.66rem;line-height:1.6;margin:0 0 10px">pRecordから取り込んだ記録です。回収は円のまま計算し、玉・枚数の換算はしません。回転数(G数)と推測設定を足すと、期待収支が計算されます。</div>` : ""}
+      ${showF("effect") ? effFormHtml() : ""}
       <div class="field"><span class="field-label">メモ(任意)</span><input class="inp" id="sf_memo" value="${escHtml(sf.memo)}" placeholder="メモ"></div>
     `;
-    formHtml = head + (kind==="slot" ? slotBody : pachiBody) + extra + `
+    formHtml = (state.sfNote?`<div class="muted" style="font-size:0.72rem;margin:0 0 10px;color:var(--green)">${state.sfNote}</div>`:"") + modeSeg + head + (formMode()==="simple" ? (kind==="slot" ? slotSimple : pachiSimple) : (kind==="slot" ? slotBody : pachiBody)) + extra + `
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn full" id="sf_save">${state.editingSessionId?"更新する":"保存する"}</button>
-        <button class="btn ghost full" id="sf_cancel">キャンセル</button>
+        <button class="btn full" id="sf_save" style="white-space:nowrap;padding-left:6px;padding-right:6px">${state.editingSessionId?"更新する":"保存する"}</button>
+        ${state.editingSessionId?"":`<button class="btn full" id="sf_savenext" style="background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);white-space:nowrap;padding-left:6px;padding-right:6px" title="保存して、同じ店・機種で続けて入力">保存→続けて</button>`}
+        <button class="btn ghost full" id="sf_cancel" style="white-space:nowrap;padding-left:6px;padding-right:6px">キャンセル</button>
       </div>
     `;
   }
@@ -1468,21 +2546,26 @@ function renderSessions(){
 
     calHtml = `
       <div class="calnav">
-        <button id="cal_prev">‹</button>
-        <span class="calmonth">${y}年${m+1}月</span>
-        <button id="cal_next">›</button>
+        <div style="flex:1;display:flex;justify-content:space-between;align-items:center">
+          <button id="cal_prev">‹</button>
+          <span class="calmonth">${y}年${m+1}月</span>
+          <button id="cal_next">›</button>
+        </div>
+        <button id="shotOpen" title="スクショモード" style="margin-left:10px;font-size:0.95rem">📷</button>
       </div>
+      ${!showF("life") ? "" : (lifeBudget() ? lifeGaugeHtml(monthKey) : `<button class="lifelink" id="lifeSetLink">ライフゲージを設定する</button>`)}
       <div class="monthsum">
         <div class="ms-top">
           <div><div class="ms-cap">今月の実際収支</div>${led(mp,"1.15rem")}</div>
-          <div><div class="ms-cap">今月の期待収支</div>${led(me,"1.15rem")}</div>
+          <div class="f-ev"><div class="ms-cap">今月の期待収支</div>${led(me,"1.15rem")}</div>
         </div>
         <div class="ms-bottom">
           <div><div class="ms-cap">勝率</div><div class="orb ms-v">${mDays>0?(mWins/mDays*100).toFixed(1)+"%":"-"}</div></div>
-          <div><div class="ms-cap">総回転</div><div class="orb ms-v">${mRot.toLocaleString("ja-JP")}</div></div>
-          <div><div class="ms-cap">大当たり</div><div class="orb ms-v">${mHits.toLocaleString("ja-JP")}<span class="ms-u">回</span></div></div>
-          <div><div class="ms-cap">回転率</div><div class="orb ms-v">${mInv>0?(mRot/(mInv/1000)).toFixed(1):"-"}</div></div>
+          <div class="f-rot"><div class="ms-cap">総回転</div><div class="orb ms-v">${mRot.toLocaleString("ja-JP")}</div></div>
+          <div class="f-hamari"><div class="ms-cap">初当たり</div><div class="orb ms-v">${mHits.toLocaleString("ja-JP")}<span class="ms-u">回</span></div></div>
+          <div class="f-rot"><div class="ms-cap">回転率</div><div class="orb ms-v">${mInv>0?(mRot/(mInv/1000)).toFixed(1):"-"}</div></div>
         </div>
+        ${calHasPachi ? `<div class="f-hamari" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;border-top:1px solid var(--border);background:#2A2412"><span style="font-size:0.74rem;font-weight:700;color:#FFC94D">🔥 現在のハマり<span class="muted" style="font-weight:400;margin-left:6px">全機種合算</span></span><span class="orb" style="font-size:1.25rem;font-weight:700;color:#FFC94D">${calHamari.toLocaleString("ja-JP")}<span style="font-size:0.7rem"> 回転</span></span></div>` : ""}
       </div>
       <div class="calgrid">
         ${["日","月","火","水","木","金","土"].map(w=>`<div class="wd">${w}</div>`).join("")}
@@ -1503,15 +2586,15 @@ function renderSessions(){
             <div class="muted" style="font-size:0.72rem;margin-bottom:4px">${state.selectedDay} の合計</div>
             <div style="display:flex;justify-content:center;gap:20px;margin-bottom:10px">
               <div><div class="muted" style="font-size:0.6rem">実際</div>${led(dt.profit,"1rem")}</div>
-              <div><div class="muted" style="font-size:0.6rem">期待</div>${led(dt.expected,"1rem")}</div>
+              <div class="f-ev"><div class="muted" style="font-size:0.6rem">期待</div>${led(dt.expected,"1rem")}</div>
             </div>
             <div style="display:flex;justify-content:center;gap:16px;margin-bottom:10px;flex-wrap:wrap">
               <div><div class="muted" style="font-size:0.58rem">総投資</div><div class="orb" style="font-size:0.85rem;font-weight:700">${jpy(dt.investment)}</div></div>
               <div><div class="muted" style="font-size:0.58rem">総回収</div><div class="orb" style="font-size:0.85rem;font-weight:700">${jpy(dt.payout)}</div></div>
               ${dt.hasPachi?`
-              <div><div class="muted" style="font-size:0.58rem">総回転数</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.rotations.toLocaleString("ja-JP")}</div></div>
-              <div><div class="muted" style="font-size:0.58rem">回転率</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.pInv>0?(dt.rotations/(dt.pInv/1000)).toFixed(1):"-"}</div></div>
-              <div><div class="muted" style="font-size:0.58rem">総当たり</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.hits.toLocaleString("ja-JP")}回</div></div>`:""}
+              <div class="f-rot"><div class="muted" style="font-size:0.58rem">総回転数</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.rotations.toLocaleString("ja-JP")}</div></div>
+              <div class="f-rot"><div class="muted" style="font-size:0.58rem">回転率</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.pInv>0?(dt.rotations/(dt.pInv/1000)).toFixed(1):"-"}</div></div>
+              <div class="f-hamari"><div class="muted" style="font-size:0.58rem">初当たり</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.hits.toLocaleString("ja-JP")}回</div></div>`:""}
               ${dt.hasSlot?`
               <div><div class="muted" style="font-size:0.58rem">総G数(スロ)</div><div class="orb" style="font-size:0.85rem;font-weight:700">${dt.games.toLocaleString("ja-JP")}</div></div>`:""}
             </div>
@@ -1528,8 +2611,10 @@ function renderSessions(){
       <div class="row">
         <div>
           <div style="font-size:0.85rem;font-weight:700"><span class="kbadge ${kindOf(s)==="slot"?"slot":""}">${kindOf(s)==="slot"?"スロ":"パチ"}</span>${s.source==="pRecord"?`<span class="kbadge src">pRecord</span>`:""}${s.date}${dayFlagLabel(s)?` <span style="font-size:0.68rem;color:var(--gold);font-weight:600">${escHtml(dayFlagLabel(s))}</span>`:""} ${s.modelName?`・${s.modelName}`:""}</div>
-          ${(s.payoutYen!=null && !(s.rotations>0) && !(s.games>0)) ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}投資${jpy(s.investment)} → 回収${jpy(s.payout)}</div>` : (kindOf(s)==="slot" ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${(s.games||0).toLocaleString("ja-JP")}G・BIG${s.bigCount||0}/REG${s.regCount||0}${s.estSetting?`・推測設定${s.estSetting}`:""}${AIM_LABEL[s.aim]?`・${AIM_LABEL[s.aim]}`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>` : `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${s.rotations}回転${(s.rotStart!=null&&s.rotEnd!=null)?`[${s.rotStart}→${s.rotEnd}]`:""}${s.rotRate!=null?` <span style="color:${s.border?(s.rotRate>=s.border?'var(--green)':'var(--red)'):'var(--text)'}">回転率${s.rotRate.toFixed(1)}${s.border?`(ボーダー${s.border.toFixed(1)})`:""}</span>`:""}${s.hitCount?`(大当たり${s.hitCount}回${s.kakuhenCount?`・確変突入${s.kakuhenCount}回`:""}${s.renchanCount?`・連チャン${s.renchanCount}回`:""}${s.jitanCount?`・時短${s.jitanCount}回`:""}${s.chargeCount?`(チャージ${s.chargeCount}回)`:""})`:""}${s.senbare>0?` <span style="font-size:0.64rem">先バレ${s.senbare}回(当たり${s.senbareHit||0}回)</span>`:""}${(s.stroke && s.stroke!=="普通")?` <span style="font-size:0.64rem">ストローク:${s.stroke}</span>`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>`)}
-          ${rushHtml(s)}
+          ${((s.payoutYen!=null && !(s.rotations>0) && !(s.games>0)) || !showF("rot")) ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}投資${jpy(s.investment)} → 回収${jpy(s.payout)}</div>` : (kindOf(s)==="slot" ? `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${(s.games||0).toLocaleString("ja-JP")}G・BIG${s.bigCount||0}/REG${s.regCount||0}${s.estSetting?`・推測設定${s.estSetting}`:""}${AIM_LABEL[s.aim]?`・${AIM_LABEL[s.aim]}`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>` : `<div style="font-size:0.72rem" class="muted">${s.store?`${s.store} / `:""}${s.rotations}回転${(s.rotStart!=null&&s.rotEnd!=null)?`[${s.rotStart}→${s.rotEnd}]`:""}${s.rotRate!=null?` <span style="color:${s.border?(s.rotRate>=s.border?'var(--green)':'var(--red)'):'var(--text)'}">回転率${s.rotRate.toFixed(1)}${s.border?`(ボーダー${s.border.toFixed(1)})`:""}</span>`:""}${s.hitCount?`(大当たり${s.hitCount}回${s.kakuhenCount?`・確変突入${s.kakuhenCount}回`:""}${s.renchanCount?`・連チャン${s.renchanCount}回`:""}${s.jitanCount?`・時短${s.jitanCount}回`:""}${s.chargeCount?`(チャージ${s.chargeCount}回)`:""})`:""}${s.senbare>0?` <span style="font-size:0.64rem">先バレ${s.senbare}回(当たり${s.senbareHit||0}回)</span>`:""}${(s.stroke && s.stroke!=="普通")?` <span style="font-size:0.64rem">ストローク:${s.stroke}</span>`:""} / 投資${jpy(s.investment)} → 回収${jpy(s.payout)}${s.expectedProfit!=null?` / 期待${jpy(s.expectedProfit)}`:""}</div>`)}
+          ${showF("kn") ? rushHtml(s) : ""}
+          ${stageHtml(s)}
+          ${(()=>{ const p=[]; if(showF("hamari") && s.payoutYen!=null && !(s.rotations>0) && !(s.games>0) && kindOf(s)==="pachi" && firstHitOf(s)>0) p.push("初当たり"+firstHitOf(s)+"回"); if(showF("hamari") && s.maxRenchan>0) p.push("最大連チャン"+s.maxRenchan); if(showF("work") && s.workMinutes>0) p.push("稼働"+workLabel(s.workMinutes)); return p.length?`<div style="font-size:0.66rem;margin-top:2px" class="muted">${p.join(" ・ ")}</div>`:""; })()}
           ${s.memo?`<div style="font-size:0.66rem;margin-top:2px" class="muted">${escHtml(s.memo)}</div>`:""}
         </div>
         <div style="display:flex;align-items:center;gap:6px">
@@ -1685,12 +2770,29 @@ function renderModels(){
 }
 
 // ---------- STORES ----------
+const STORE_PRESETS={
+  p4:{label:"パチ 4円",pachi:{exchangeRate:"4",ballsPer1000:"250",evRule:"model"}},
+  p2:{label:"パチ 2円",pachi:{exchangeRate:"2",ballsPer1000:"500",evRule:"rate"}},
+  p1:{label:"パチ 1円",pachi:{exchangeRate:"1",ballsPer1000:"1000",evRule:"rate"}},
+  p05:{label:"パチ 0.5円",pachi:{exchangeRate:"0.5",ballsPer1000:"2000",evRule:"rate"}},
+  s20:{label:"スロ 20円",slot:{slotUnit:"yen",slotRate:"20",slotLend:"50"}},
+  s5:{label:"スロ 5円",slot:{slotUnit:"yen",slotRate:"5",slotLend:"200"}},
+  s2:{label:"スロ 2円",slot:{slotUnit:"yen",slotRate:"2",slotLend:"500"}},
+  s1:{label:"スロ 1円",slot:{slotUnit:"yen",slotRate:"1",slotLend:"1000"}}
+};
 function renderStores(){
   let formHtml="";
   if(state.showStoreForm){
     const stf=state.stf;
     formHtml=`
       <div class="field"><span class="field-label">店舗名</span><input class="inp" id="stf_name" value="${stf.name}" placeholder="例: ◯◯会館"></div>
+      <div class="field"><span class="field-label">貸し区分のプリセット(タップで下の欄に入力)</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+          ${["p4","p2","p1","p05"].map(k=>`<button type="button" class="chip" data-preset="${k}" style="cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text)">${STORE_PRESETS[k].label}</button>`).join("")}
+          ${["s20","s5","s2","s1"].map(k=>`<button type="button" class="chip" data-preset="${k}" style="cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text)">${STORE_PRESETS[k].label}</button>`).join("")}
+        </div>
+        <div class="muted" style="font-size:0.66rem;margin-top:4px;line-height:1.6">パチンコは「換金率・貸玉・計算方法」、スロットは「交換率・貸出枚数」だけが変わります(店舗名や貯玉は変わりません)。低貸しは公表ボーダーが合わないため、計算方法を『貸出・換金から計算』にします。</div>
+      </div>
       <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;margin-bottom:12px">
         <input type="checkbox" id="stf_equal" ${stf.isEqual?"checked":""}> 等価交換の店舗
       </label>
@@ -1921,11 +3023,35 @@ function wireEvents(){
     b.onclick = ()=>{ state.tab=b.dataset.tab; render(); };
   });
 
+  document.querySelectorAll("[data-pmpick],[data-pmode]").forEach(el=>{ el.onclick=()=>setPlayMode(el.dataset.pmpick||el.dataset.pmode); });
+  document.querySelectorAll("[data-tog]").forEach(el=>{ el.onchange=()=>toggleShow(el.dataset.tog, el.checked); });
+  const evInp=document.getElementById("evStartInp"); if(evInp) evInp.onchange=()=>{
+    const ns=Object.assign({},state.settings); if(/^\d{4}-\d{2}-\d{2}$/.test(evInp.value)) ns.evStart=evInp.value; else delete ns.evStart;
+    state.settings=ns; saveSettings(); render(); };
+  const evAuto=document.getElementById("evStartAuto"); if(evAuto) evAuto.onclick=()=>{ const ns=Object.assign({},state.settings); delete ns.evStart; state.settings=ns; saveSettings(); render(); };
+  const dreset=document.getElementById("dispReset"); if(dreset) dreset.onclick=()=>setPlayMode(playMode());
+  document.querySelectorAll("[data-effpick]").forEach(el=>{ el.onclick=()=>{ const i=Number(el.dataset.effpick); state.effPick=(state.effPick===i)?null:i; render(); }; });
+  document.querySelectorAll("[data-effres]").forEach(el=>{ el.onclick=()=>{
+    const L=effectList(), e=L[state.effPick]; if(!e) return;
+    state.sf.effects=[...(state.sf.effects||[]), {n:e.n, r:el.dataset.effres==="hit"?"hit":"miss", p:!!e.p}];
+    state.effPick=null; render(); }; });
+  document.querySelectorAll("[data-effdel]").forEach(el=>{ el.onclick=()=>{ const i=Number(el.dataset.effdel); state.sf.effects=(state.sf.effects||[]).filter((_,k)=>k!==i); render(); }; });
+  document.querySelectorAll("[data-effedit]").forEach(el=>{ el.onclick=()=>{ state.effEdit=!state.effEdit; render(); }; });
+  document.querySelectorAll("[data-effopen]").forEach(el=>{ el.onclick=()=>{ const k=el.dataset.effopen; state.effOpen=Object.assign({},state.effOpen,{[k]:!state.effOpen[k]}); render(); }; });
+  const effnew=document.getElementById("effnew"); if(effnew) effnew.oninput=()=>{ state.effNew=effnew.value; };
+  const effnewp=document.getElementById("effnewp"); if(effnewp) effnewp.onchange=()=>{ state.effNewP=effnewp.checked; };
+  const effadd=document.getElementById("effadd"); if(effadd) effadd.onclick=()=>{
+    const n=String(state.effNew||"").trim(); if(!n) return;
+    const L=effectList(); if(L.some(e=>e.n===n)) return;
+    setEffectList([...L, state.effNewP?{n,p:true}:{n}]); state.effNew=""; state.effNewP=false; render(); };
+  document.querySelectorAll("[data-effrm]").forEach(el=>{ el.onclick=()=>{ const i=Number(el.dataset.effrm); setEffectList(effectList().filter((_,k)=>k!==i)); state.effPick=null; render(); }; });
+  const effreset=document.getElementById("effreset"); if(effreset) effreset.onclick=()=>{ setEffectList(DEFAULT_EFFECTS.map(x=>Object.assign({},x))); state.effPick=null; render(); };
   if(state.tab==="home"){
+    document.querySelectorAll("[data-cmode]").forEach(el=>{ el.onclick=()=>{ state.settings=Object.assign({},state.settings,{chartMode:el.dataset.cmode==="profit"?"profit":"ev"}); saveSettings(); render(); }; });
     document.querySelectorAll("[data-hp]").forEach(el=>{ el.onclick=()=>{ state.homePeriod=el.dataset.hp; render(); }; });
     document.querySelectorAll("[data-hk]").forEach(el=>{ el.onclick=()=>{ state.homeKind=el.dataset.hk; render(); }; });
     document.querySelectorAll("[data-ftoggle]").forEach(el=>{ el.onclick=()=>{
-      const k=el.dataset.ftoggle; const msgKey={carry:"carryMsg",import:"importMsg",backup:"restoreMsg"}[k];
+      const k=el.dataset.ftoggle; const msgKey={carry:"carryMsg",life:"lifeMsg",import:"importMsg",backup:"restoreMsg"}[k];
       const open=!!state.homeFold[k] || !!state[msgKey];
       state.homeFold=Object.assign({},state.homeFold,{[k]:!open});
       if(open) state[msgKey]="";
@@ -1934,6 +3060,9 @@ function wireEvents(){
     const exp = document.getElementById("expandChartBtn");
     if(exp) exp.onclick=()=>{ state.chartExpanded=!state.chartExpanded; render(); };
     const bt=document.getElementById("backupToggle"); if(bt) bt.onclick=()=>{ state.backupShow=!state.backupShow; render(); };
+    if(state.backupShow && document.getElementById("backupText")) ensureBackup();
+    const bfb=document.getElementById("backupFileBtn"); if(bfb) bfb.onclick=()=>{ state.backupMsg=""; saveBackupFile(); };
+    const rfl=document.getElementById("restoreFile"); if(rfl) rfl.onchange=e=>{ const fl=e.target.files&&e.target.files[0]; e.target.value=""; onRestoreFile(fl); };
     const bx=document.getElementById("backupText"); if(bx) bx.onclick=()=>{ bx.select(); };
     const rt=document.getElementById("restoreText"); if(rt) rt.oninput=e=>{ state.restoreText=e.target.value; state.restoreStage=0; state.restoreMsg=""; };
     const rb=document.getElementById("restoreBtn"); if(rb) rb.onclick=doRestore;
@@ -1954,6 +3083,13 @@ function wireEvents(){
     const cfp=document.getElementById("cf_pay"); if(cfp) cfp.oninput=e=>state.carryForm.payout=e.target.value;
     const cfd=document.getElementById("cf_days"); if(cfd) cfd.oninput=e=>state.carryForm.days=e.target.value;
     const cfr=document.getElementById("cf_rate"); if(cfr) cfr.oninput=e=>state.carryForm.winRate=e.target.value;
+    document.querySelectorAll("[data-rpt]").forEach(el=>{ el.onclick=()=>reportShift(state.reportYear?Number(el.dataset.rpt)*12:Number(el.dataset.rpt)); });
+    const rib=document.getElementById("rptImgBtn"); if(rib) rib.onclick=()=>{ state.reportImgMsg=""; saveReportImage(); };
+    const rip=document.getElementById("rptImgProfit"); if(rip) rip.onchange=e=>{ state.reportImgProfit=e.target.checked; state.reportImgMsg=""; render(); };
+    document.querySelectorAll("[data-rptyear]").forEach(el=>{ el.onclick=()=>{ state.reportYear=el.dataset.rptyear==="1"; render(); }; });
+    const lb=document.getElementById("life_budget"); if(lb) lb.oninput=e=>{ state.lifeForm=e.target.value; };
+    const lsv=document.getElementById("lifeSave"); if(lsv) lsv.onclick=saveLife;
+    const lcl=document.getElementById("lifeClear"); if(lcl) lcl.onclick=clearLife;
     const cs=document.getElementById("carrySave"); if(cs) cs.onclick=saveCarry;
     const cc=document.getElementById("carryClear"); if(cc) cc.onclick=clearCarry;
   }
@@ -2015,7 +3151,12 @@ function wireEvents(){
     const renchan=document.getElementById("sf_renchan"); if(renchan) renchan.oninput=e=>state.sf.renchanCount=e.target.value;
     const jitan=document.getElementById("sf_jitan"); if(jitan) jitan.oninput=e=>state.sf.jitanCount=e.target.value;
     const charge=document.getElementById("sf_charge"); if(charge) charge.oninput=e=>state.sf.chargeCount=e.target.value;
-    const save=document.getElementById("sf_save"); if(save) save.onclick=saveSessionForm;
+    sfNum("sf_workh","workH"); sfNum("sf_workm","workM"); sfNum("sf_maxren","maxRenchan");
+    document.querySelectorAll("[data-fmode]").forEach(el=>{ el.onclick=()=>{ state.settings=Object.assign({},state.settings,{formMode:el.dataset.fmode}); saveSettings(); render(); }; });
+    const lsl=document.getElementById("lifeSetLink"); if(lsl) lsl.onclick=()=>{ state.tab="home"; state.homeFold=Object.assign({},state.homeFold,{life:true}); render(); window.scrollTo(0,document.body.scrollHeight); };
+    const save=document.getElementById("sf_save"); if(save) save.onclick=()=>saveSessionForm();
+    const savenext=document.getElementById("sf_savenext"); if(savenext) savenext.onclick=()=>saveSessionForm(true);
+    const cutEl=document.getElementById("sf_cut"); if(cutEl) cutEl.onchange=e=>{ state.sf.cut=e.target.checked; };
     const cancel=document.getElementById("sf_cancel"); if(cancel) cancel.onclick=()=>{ resetSessionForm(); render(); };
 
     document.querySelectorAll("[data-day]").forEach(el=>{
@@ -2076,6 +3217,12 @@ function wireEvents(){
     const updSlHint=()=>{ const h=document.getElementById("slotRateHint"); if(h) h.textContent=slotRateHintText(); };
     const srate=document.getElementById("stf_slotrate"); if(srate) srate.oninput=e=>{ state.stf.slotRate=e.target.value; updSlHint(); };
     const sev=document.getElementById("stf_ev"); if(sev) sev.onchange=e=>{ state.stf.evRule=e.target.value; };
+    document.querySelectorAll("[data-preset]").forEach(el=>{ el.onclick=()=>{
+      const p=STORE_PRESETS[el.dataset.preset]; if(!p) return;
+      Object.assign(state.stf, p.pachi||{}, p.slot||{});
+      if(p.pachi) state.stf.isEqual=true;
+      render();
+    }; });
     const sballs=document.getElementById("stf_balls"); if(sballs) sballs.oninput=e=>state.stf.ballsPer1000=e.target.value;
     const slend=document.getElementById("stf_slotlend"); if(slend) slend.oninput=e=>{ state.stf.slotLend=e.target.value; updSlHint(); };
     document.querySelectorAll("[data-slunit]").forEach(el=>{
@@ -2127,19 +3274,23 @@ function shiftMonth(delta){
 }
 
 function resetSessionForm(){
-  state.editingSessionId=null;
-  state.sf={date:new Date().toISOString().slice(0,10),store:"",modelId:"",modelName:"",cash:"",stock:"",win:"",rotStart:"",rotEnd:"",rotations:"",payoutBalls:"",hitCount:"",kakuhenCount:"",renchanCount:"",jitanCount:"",chargeCount:"",cashAsStock:false,kind:"pachi",medalIn:"",medalOut:"",games:"",bigCount:"",regCount:"",aim:"",estSetting:"",expectedManual:"",memo:"",payoutYen:""};
+  state.editingSessionId=null; state.sfNote="";
+  state.sf={effects:[],date:new Date().toISOString().slice(0,10),store:"",modelId:"",modelName:"",cash:"",stock:"",win:"",rotStart:"",rotEnd:"",rotations:"",payoutBalls:"",hitCount:"",kakuhenCount:"",renchanCount:"",jitanCount:"",chargeCount:"",cashAsStock:false,kind:"pachi",medalIn:"",medalOut:"",games:"",bigCount:"",regCount:"",aim:"",estSetting:"",expectedManual:"",memo:"",payoutYen:"",workH:"",workM:"",maxRenchan:"",cut:true};
   state.newStoreMode=false;
   state.showSessionForm=false;
 }
-function saveSessionForm(){
+function saveSessionForm(cont){
   const sf=state.sf;
   const kind = sf.kind==="slot" ? "slot" : "pachi";
+  const simple = formMode()==="simple";
   if(kind==="pachi"){
-    if(!sf.rotations && !(sf.rotStart!==""&&sf.rotEnd!=="") && sf.payoutYen==="") return;
+    if(simple){ if(!(Number(sf.cash)>0 || sf.payoutYen!=="" || Number(sf.rotations)>0 || sf.rotStart!=="")) return; }
+    else if(!sf.rotations && !(sf.rotStart!==""&&sf.rotEnd!=="") && sf.payoutYen==="") return;
   } else {
-    if(!(Number(sf.games)>0 || Number(sf.cash)>0 || Number(sf.medalIn)>0 || Number(sf.medalOut)>0)) return;
+    if(!(Number(sf.games)>0 || Number(sf.cash)>0 || Number(sf.medalIn)>0 || Number(sf.medalOut)>0 || (simple && sf.payoutYen!==""))) return;
   }
+  // シンプル入力: 回収が空欄なら0円(玉・枚で入っている記録はそのまま)
+  if(simple && sf.payoutYen==="" && !(Number(sf.payoutBalls)>0) && !(Number(sf.medalOut)>0)) sf.payoutYen="0";
   const trimmed=(sf.store||"").trim();
   if(trimmed && !state.stores.some(st=>st.name===trimmed)){
     state.stores=[...state.stores, {id:"st_"+Date.now(), name:trimmed, isEqual:true, exchangeRate:4, slotRate:20, slotLend:50, ballsPer1000:250, stockBalance:0}];
@@ -2157,10 +3308,17 @@ function saveSessionForm(){
     cash:Number(sf.cash)||0, stock:Number(sf.stock)||0, win:Number(sf.win)||0,
     rotations:(Number(sf.rotations)||((sf.rotStart!==""&&sf.rotEnd!==""&&Number(sf.rotEnd)>=Number(sf.rotStart))?Number(sf.rotEnd)-Number(sf.rotStart):0)),
     rotStart:sf.rotStart===""?null:Number(sf.rotStart), rotEnd:sf.rotEnd===""?null:Number(sf.rotEnd), payoutBalls:Number(sf.payoutBalls)||0, cashAsStock:!!sf.cashAsStock,
-    hitCount:Number(sf.hitCount)||0, kakuhenCount:Number(sf.kakuhenCount)||0, renchanCount:Number(sf.renchanCount)||0, jitanCount:Number(sf.jitanCount)||0, chargeCount:Number(sf.chargeCount)||0,
+    hitCount:(Number(sf.hitCount)||0)+(Number(sf.renchanCount)||0), kakuhenCount:Number(sf.kakuhenCount)||0, renchanCount:Number(sf.renchanCount)||0, jitanCount:Number(sf.jitanCount)||0, chargeCount:Number(sf.chargeCount)||0,
   };
   data.memo=(sf.memo||"").trim();
+  data.cut=(showF("hamari")||state.editingSessionId)?!!sf.cut:false;
+  if(Array.isArray(sf.effects) && sf.effects.length>0) data.effects=sf.effects.map(e=>({n:e.n,r:e.r==='hit'?'hit':'miss',p:!!e.p})); else if(state.editingSessionId) data.effects=[];
   if(sf.payoutYen!=="") data.payoutYen=Number(sf.payoutYen)||0;
+  const wmin=(Number(sf.workH)||0)*60+(Number(sf.workM)||0);
+  if(wmin>0) data.workMinutes=wmin; else if(state.editingSessionId) data.workMinutes=null;
+  if(kind==="pachi"){
+    if(sf.maxRenchan!=="" && sf.maxRenchan!=null) data.maxRenchan=Number(sf.maxRenchan)||0; else if(state.editingSessionId) data.maxRenchan=null;
+  }
   let next;
   if(state.editingSessionId){
     next = state.sessions.map(s=>{
@@ -2174,7 +3332,9 @@ function saveSessionForm(){
     next = [...state.sessions, Object.assign({id:Date.now().toString()}, data)];
   }
   saveStores(state.stores);
+  const carry = (cont===true && !state.editingSessionId) ? {kind:sf.kind, date:sf.date, store:(sf.store||"").trim(), modelId:sf.modelId, modelName:sf.modelName, cut:sf.cut} : null;
   resetSessionForm();
+  if(carry){ Object.assign(state.sf, carry); state.showSessionForm=true; state.sfNote="1件保存しました。続けて入力できます。"; try{ window.scrollTo(0,0); }catch(e){} }
   saveSessions(next);
 }
 function startEditSession(id){
@@ -2185,14 +3345,16 @@ function startEditSession(id){
     date:s.date, store:s.store||"", modelId:s.modelId||"", modelName: s.modelId? "": (s.modelName||""),
     cash:s.cash?String(s.cash):"", stock:s.stock?String(s.stock):"", win:s.win?String(s.win):"",
     rotStart:s.rotStart!=null?String(s.rotStart):"", rotEnd:s.rotEnd!=null?String(s.rotEnd):"",
-    rotations:s.rotations?String(s.rotations):"", payoutBalls:s.payoutBalls?String(s.payoutBalls):"",
+    rotations:s.rotations?String(s.rotations):"", payoutBalls:s.payoutBalls?String(s.payoutBalls):"", cut:!!s.cut,
     kind:kindOf(s),
+    effects:(Array.isArray(s.effects)?s.effects.filter(e=>e&&e.n).map(e=>Object.assign({},e)):[]),
     memo:s.memo||"", payoutYen:(s.payoutYen!=null)?String(s.payoutYen):"",
     medalIn:s.medalIn?String(s.medalIn):"", medalOut:s.medalOut?String(s.medalOut):"", games:s.games?String(s.games):"",
     bigCount:s.bigCount?String(s.bigCount):"", regCount:s.regCount?String(s.regCount):"",
     aim:AIM_LABEL[s.aim]?s.aim:"", estSetting:s.estSetting?String(s.estSetting):"",
     expectedManual:(s.expectedManual!==null&&s.expectedManual!==undefined&&s.expectedManual!=="")?String(s.expectedManual):"",
-    cashAsStock:!!s.cashAsStock, hitCount:s.hitCount?String(s.hitCount):"", kakuhenCount:s.kakuhenCount?String(s.kakuhenCount):"", renchanCount:s.renchanCount?String(s.renchanCount):"", jitanCount:s.jitanCount?String(s.jitanCount):"", chargeCount:s.chargeCount?String(s.chargeCount):"",
+    workH:(s.workMinutes>0)?String(Math.floor(s.workMinutes/60)):"", workM:(s.workMinutes>0)?String(s.workMinutes%60):"", maxRenchan:(s.maxRenchan!=null&&s.maxRenchan!=="")?String(s.maxRenchan):"",
+    cashAsStock:!!s.cashAsStock, hitCount:(()=>{ const f=Math.max(0,(s.hitCount||0)-(s.renchanCount||0)); return f?String(f):""; })(), kakuhenCount:s.kakuhenCount?String(s.kakuhenCount):"", renchanCount:s.renchanCount?String(s.renchanCount):"", jitanCount:s.jitanCount?String(s.jitanCount):"", chargeCount:s.chargeCount?String(s.chargeCount):"",
   };
   state.newStoreMode = !!s.store && !state.stores.some(st=>st.name===s.store);
   state.showSessionForm=true;
