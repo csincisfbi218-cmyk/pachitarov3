@@ -2126,7 +2126,7 @@ function renderChart(data, expanded){
 }
 
 // ---------- スクショモード(カレンダーの表示だけを整える。データ・計算は変えない) ----------
-const SHOT_DEF={hide:false,exp:false,hm:false,top:false,d1:true,d2:true,d3:true,d4:true};
+const SHOT_DEF={hide:false,exp:false,hm:false,top:false,d1:true,d2:true,d3:true,d4:true,hs:false};
 function shotSet(){ const s=(state.settings&&state.settings.shot)||{}; return Object.assign({},SHOT_DEF,s); }
 function shotToggle(k){ const cur=shotSet(); cur[k]=!cur[k]; state.settings=Object.assign({},state.settings,{shot:cur}); saveSettings(); }
 let shotTimer=null, shotBarOn=false;
@@ -2242,7 +2242,7 @@ function shotDayHtml(){
   const showChart=S.d4 && L.length>=2;
   const rows=L.slice(0,cap).map((s,i)=>{
     const sl=kindOf(s)==="slot", p=s.profit;
-    const bits=[]; if(s.store) bits.push(escHtml(s.store));
+    const bits=[]; if(s.store && !S.hs) bits.push(escHtml(s.store));
     bits.push(sl?`${(s.games||0).toLocaleString("ja-JP")}G`:`${(s.rotations||0).toLocaleString("ja-JP")}回転`);
     if(!sl && showF("rot") && s.rotRate!=null) bits.push(`回転率${s.rotRate.toFixed(1)}`);
     const amt=hide?`<span class="amt led" style="color:${p>=0?"var(--green)":"var(--red)"}">${p>0?"勝ち":(p<0?"負け":"±0")}</span>`:`<span class="amt">${led(p,"1.05rem")}</span>`;
@@ -2264,6 +2264,7 @@ function shotDayHtml(){
   const tg=(k,label)=>`<button data-shot="${k}" class="${S[k]?"on":""}">${label}</button>`;
   const panel=state.shotPanel?`<div class="shotpanel" id="shotPanel">
     ${tg("hide","金額を隠す")}
+    ${tg("hs","店舗名を隠す")}
     ${tg("d4","実戦ごとのグラフ")}
     ${tg("d1","実戦ごとの内訳")}
     ${(showF("rot")||showF("hamari"))?tg("d2","回転率・初当たり・最大連チャン"):""}
