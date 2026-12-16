@@ -1,6 +1,6 @@
 // サラリーマンパチ太郎 service worker — オフライン起動用
 // 画面や機能を更新したら CACHE のバージョン文字列を変えてください
-const CACHE = 'pachitaro-v74';
+const CACHE = 'pachitaro-v76';
 const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -18,6 +18,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  { const h = new URL(req.url).hostname; if (h === 'parlors.p-lens.jp' || h === 'cdn.jsdelivr.net') return; }
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: true });

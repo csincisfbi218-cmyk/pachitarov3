@@ -178,6 +178,11 @@
   .badge{font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:999px;}
   .badge.eq{color:var(--green); background:var(--green-soft); border:1px solid rgba(61,227,154,0.25);}
   .badge.neq{color:var(--gold); background:var(--gold-soft); border:1px solid rgba(255,201,77,0.25);}
+  .plrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:6px;color:var(--text);font:inherit;cursor:pointer}
+  .plrow b{font-size:0.86rem;font-weight:700}
+  .plrow small{color:var(--muted);font-size:0.68rem;white-space:nowrap}
+  .plsub{font-size:0.68rem;color:var(--muted);line-height:1.6}
+  .plh{font-size:0.74rem;color:var(--muted);margin:14px 0 6px;font-weight:700}
   .seg{display:flex; gap:3px; background:rgba(0,0,0,0.25); border:1px solid var(--border-strong); border-radius:14px; padding:3px; margin:10px 0 0;}
   .seg button{flex:1; background:none; border:none; color:var(--muted); font-weight:700; font-size:0.82rem; font-family:'Noto Sans JP',sans-serif; padding:9px 4px; border-radius:11px; cursor:pointer;}
   .seg button.on{background:#FFFFFF; color:#07090F;}
@@ -685,6 +690,7 @@ function enrichSession(s){
     }
   }
   const rotRate = (s.rotations && rotInvest>0) ? s.rotations/(rotInvest/1000) : null;
+  { const man=s.expectedManual; if(man!==null && man!==undefined && man!=="" && isFinite(Number(man))) expectedProfit=Number(man); }
   return Object.assign({}, s, {investment, rotInvest, payout, profit, expectedProfit, rotRate, border: wb||null, modelName: model ? model.name : (s.modelName||"")});
 }
 function getEnriched(){ return state.sessions.map(enrichSession); }
@@ -1157,12 +1163,12 @@ function renderHome(){
       ${state.lifeMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.lifeMsg}</div>` : ""}
       </div>` : ""}`; })()}
       ${(()=>{ const open=!!state.homeFold["import"] || !!state.importMsg; return `
-      <div class="foldrow ${open?"open":""}" data-ftoggle="import"><span>${IMPORT_MODEL_ONLY?"機種コードを取り込む":"他アプリから記録を取り込む"}</span><span class="chev">›</span></div>
+      <div class="foldrow ${open?"open":""}" data-ftoggle="import"><span>${IMPORT_MODEL_ONLY?"機種コード・連携コードを取り込む":"他アプリから記録を取り込む"}</span><span class="chev">›</span></div>
       ${open ? `<div class="foldbody">
-      ${IMPORT_MODEL_ONLY ? `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">配られた機種コードを貼り付けると、機種登録に追加されます(同じ名前の機種は上書き、今の記録はそのまま残ります)。</div>` : `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">「パチ太郎 釘ナビ」などで出力した連携コードを貼り付けると、実戦記録として追加されます(今のデータはそのまま残ります)。同じ記録(同じID)を送り直すと、二重にならず上書き更新されます。釘ナビの機種コードも貼り付けられます(機種登録に追加されます)。</div>`}
+      ${IMPORT_MODEL_ONLY ? `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">配られた機種コードを貼り付けると、機種登録に追加されます(同じ名前の機種は上書き、今の記録はそのまま残ります)。連携アプリ(PHANTOM NAVI など)の連携コードを貼り付けると、実戦記録として追加されます(今のデータはそのまま残ります)。</div>` : `<div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">「パチ太郎 釘ナビ」などで出力した連携コードを貼り付けると、実戦記録として追加されます(今のデータはそのまま残ります)。同じ記録(同じID)を送り直すと、二重にならず上書き更新されます。釘ナビの機種コードも貼り付けられます(機種登録に追加されます)。</div>`}
       ${noteLinkHtml("margin:-4px 0 10px")}
-      <textarea class="inp" id="importText" style="height:90px;font-size:0.7rem" placeholder="${IMPORT_MODEL_ONLY?"機種コード(KN2:… / KNAV-M1:…)を貼り付け":"連携コードを貼り付け"}">${state.importText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
-      <button class="btn full" id="importBtn" style="margin-top:8px">${IMPORT_MODEL_ONLY?"機種を取り込む":"記録を取り込む"}</button>
+      <textarea class="inp" id="importText" style="height:90px;font-size:0.7rem" placeholder="${IMPORT_MODEL_ONLY?"機種コード(KN2:… / KNAV-M1:…)または連携コードを貼り付け":"連携コードを貼り付け"}">${state.importText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+      <button class="btn full" id="importBtn" style="margin-top:8px">${IMPORT_MODEL_ONLY?"取り込む":"記録を取り込む"}</button>
       ${state.importMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.importMsg}</div>` : ""}
       ${IMPORT_MODEL_ONLY ? "" : `
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
@@ -1201,8 +1207,209 @@ function renderHome(){
       <button class="btn full" id="restoreBtn" style="margin-top:8px">${state.restoreStage===1?"本当に上書きして復元する":"復元する"}</button>
       ${state.restoreMsg ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--accent)">${state.restoreMsg}</div>` : ""}
       </div>` : ""}`; })()}
+      ${(()=>{ const open=!!state.homeFold["storecode"]; const code=storeCodeText(); return `
+      <div class="foldrow ${open?"open":""}" data-ftoggle="storecode"><span>店舗コードをコピー</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">
+      <div class="muted" style="font-size:0.72rem;line-height:1.7;margin-bottom:10px">連携アプリ(PHANTOM NAVI)に、登録済みの店舗を渡すためのコードです。1店舗1行で、「PTS1:店舗名|1000円あたりの貸玉数|換金率(円/玉)|等価なら1・非等価なら0」の形です。</div>
+      ${code ? `<textarea class="inp" id="storeCodeText" readonly style="height:${Math.min(170,Math.max(60,code.split("\n").length*19+18))}px;font-size:0.7rem">${code.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+      <button class="btn full" id="storeCodeCopy" style="margin-top:8px">コピー</button>
+      <div id="storeCodeMsg" style="margin-top:6px;font-size:0.72rem;color:var(--accent)"></div>` : `<div class="muted" style="font-size:0.74rem">登録済みの店舗がありません。</div>`}
+      </div>` : ""}`; })()}
+      ${plensFoldHtml()}
     </div>
   `;
+}
+
+// ---- P-Lens 店舗データ(店舗選択)。通信は店舗選択画面を開いた時だけ。位置情報は「近くの店を探す」を押した時だけ。
+const PL_URLS=["https://parlors.p-lens.jp/parlors.jsonl","https://cdn.jsdelivr.net/gh/p-lens-dev/p-lens-parlors@main/parlors.jsonl"];
+const PL_CLOSED_URLS=["https://parlors.p-lens.jp/closed.jsonl","https://cdn.jsdelivr.net/gh/p-lens-dev/p-lens-parlors@main/closed.jsonl"];
+const PL_TTL=7*24*3600*1000;
+const PL={shops:null,idx:[],closed:new Set(),at:0,busy:false,fail:false,tried:0,open:false,mode:"form",q:"",near:null,geoMsg:"",from:"",rows:[],favs:[]};
+function plIdb(){ return new Promise((res,rej)=>{ try{ const rq=indexedDB.open("pachitaro_plens",1); rq.onupgradeneeded=()=>rq.result.createObjectStore("kv"); rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error); }catch(e){ rej(e); } }); }
+async function plGet(k){ try{ const d=await plIdb(); return await new Promise(r=>{ const q=d.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>r(q.result); q.onerror=()=>r(undefined); }); }catch(e){ return undefined; } }
+async function plPut(k,v){ try{ const d=await plIdb(); await new Promise(r=>{ const t=d.transaction("kv","readwrite"); t.objectStore("kv").put(v,k); t.oncomplete=()=>r(); t.onerror=()=>r(); t.onabort=()=>r(); }); }catch(e){} }
+async function plFetchText(urls){
+  for(const u of urls){
+    try{ const c=new AbortController(); const t=setTimeout(()=>c.abort(),20000);
+      const r=await fetch(u,{cache:"no-store",signal:c.signal}); clearTimeout(t);
+      if(!r.ok) continue; const tx=await r.text(); if(tx && tx.length>20) return tx; }catch(e){}
+  }
+  return null;
+}
+function plNumOk(v){ return v!==null && v!==undefined && v!=="" && isFinite(Number(v)); }
+// 使う6項目(id/name/reading/prefecture/lat/lon)だけに絞る。欠けた行は読み飛ばす
+function plParse(tx){
+  const out=[];
+  String(tx).split("\n").forEach(ln=>{
+    const s=ln.trim(); if(!s) return; let o; try{ o=JSON.parse(s); }catch(e){ return; }
+    if(!o || typeof o!=="object") return;
+    if(typeof o.id!=="string" || !o.id || typeof o.name!=="string" || !o.name) return;
+    if(!plNumOk(o.lat) || !plNumOk(o.lon)) return;
+    out.push([o.id,o.name,typeof o.reading==="string"?o.reading:"",typeof o.prefecture==="string"?o.prefecture:"",Number(o.lat),Number(o.lon)]);
+  });
+  return out;
+}
+function plClosedIds(tx){ const ids=[]; String(tx).split("\n").forEach(ln=>{ const s=ln.trim(); if(!s) return; try{ const o=JSON.parse(s); if(o && typeof o.id==="string" && o.id) ids.push(o.id); }catch(e){} }); return ids; }
+function plNorm(s){ return String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・\-ー]/g,""); }
+function plIndex(){ PL.idx=(PL.shops||[]).map(s=>plNorm(s[1])+"\u0001"+plNorm(s[2])); }
+// 取得。force=true で更新確認を飛ばして取り直す。戻り値は取得に成功したか
+async function plEnsure(force){
+  if(PL.busy) return false;
+  PL.busy=true; PL.fail=false; plRefreshUi();
+  let ok=false;
+  try{
+    if(!PL.shops){
+      const c=await plGet("shops");
+      if(c && Array.isArray(c.list) && c.list.length){ PL.shops=c.list; PL.at=c.at||0; plIndex(); }
+      const cl=await plGet("closed"); if(cl && Array.isArray(cl.ids)) PL.closed=new Set(cl.ids);
+      plRefreshUi();
+    }
+    const stale = !PL.shops || (Date.now()-PL.at>=PL_TTL);
+    if(force || (stale && Date.now()-PL.tried>600000)){
+      PL.tried=Date.now();
+      const tx=await plFetchText(PL_URLS);
+      const list=tx?plParse(tx):[];
+      if(list.length){
+        PL.shops=list; PL.at=Date.now(); plIndex(); ok=true;
+        await plPut("shops",{list:list,at:PL.at});
+        const ctx=await plFetchText(PL_CLOSED_URLS);
+        if(ctx){ const ids=plClosedIds(ctx); PL.closed=new Set(ids); await plPut("closed",{ids:ids,at:PL.at}); }
+        state.settings=Object.assign({},state.settings,{plensAt:new Date(PL.at).toISOString()}); saveSettings();
+      } else if(!PL.shops) PL.fail=true;
+    } else ok=!!PL.shops;
+  }catch(e){ if(!PL.shops) PL.fail=true; }
+  PL.busy=false; plRefreshUi();
+  return ok;
+}
+function plDist(a,b,c,d){ const R=6371, r=x=>x*Math.PI/180, dl=r(c-a), dn=r(d-b); const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function plDistLabel(km){ return km<1 ? Math.max(10,Math.round(km*100)*10)+"m" : (km<10?km.toFixed(1):Math.round(km))+"km"; }
+function aliasOf(name){ const a=state.settings && state.settings.storeAlias; return (a && a[name] && a[name].name) ? a[name].name : name; }
+function plFavs(){
+  const cnt={}, ids={}; state.sessions.forEach(s=>{ if(!s.store) return; const n=aliasOf(s.store); cnt[n]=(cnt[n]||0)+1; if(s.storeId) ids[n]=s.storeId; });
+  state.stores.forEach(st=>{ if(st.plensId && !ids[st.name]) ids[st.name]=st.plensId; });
+  let names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  if(!names.length) names=state.stores.map(st=>st.name).filter(Boolean);
+  return names.slice(0,8).map(n=>({name:n,n:cnt[n]||0,id:ids[n]||""}));
+}
+function lastStoreOf(){ for(let i=state.sessions.length-1;i>=0;i--){ const s=state.sessions[i]; if(s && s.store) return {store:s.store,storeId:s.storeId||""}; } return null; }
+function plOpen(mode,from){
+  PL.mode=mode||"form"; PL.from=from||""; PL.q=""; PL.near=null; PL.geoMsg=""; PL.open=true;
+  let r=document.getElementById("plRoot"); if(r) r.remove();
+  r=document.createElement("div"); r.id="plRoot";
+  r.style.cssText="position:fixed;inset:0;z-index:9000;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 40px";
+  const merge=PL.mode==="merge";
+  r.innerHTML=`<div style="max-width:560px;margin:0 auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:1rem">${merge?"統合先のお店を選ぶ":"店舗を選ぶ"}</b><button type="button" class="btn ghost" id="plClose" style="padding:6px 14px">✕ 閉じる</button></div>
+    ${merge?`<div class="plsub" style="margin-bottom:8px">「${escHtml(PL.from)}」を紐付けるP-Lensの店舗を探してください。</div>`:""}
+    <input class="inp" id="plQ" type="search" placeholder="店名・読みで検索" autocomplete="off">
+    <button type="button" class="btn ghost full" id="plNear" style="margin-top:8px">📍 近くの店を探す</button>
+    <div class="plsub" style="margin-top:4px">位置情報は近い店を並べるためだけに使い、保存・送信しません</div>
+    <div id="plStat" class="plsub" style="margin-top:8px"></div>
+    <div id="plRes" style="margin-top:8px"></div>
+    ${merge?"":`<div id="plFav"></div>
+    <button type="button" class="btn ghost full" id="plManual" style="margin-top:12px">リストにない店を手入力</button>
+    <button type="button" class="btn ghost full" id="plNone" style="margin-top:6px">店舗なしにする</button>`}
+    <div style="margin-top:14px"><a href="https://survey.p-lens.jp/" target="_blank" rel="noopener noreferrer" class="plsub" style="color:var(--accent)">店がない・情報が違う → P-Lensに報告</a></div>
+    <div class="plsub" style="margin-top:10px">© P-Lens contributors, © OpenStreetMap contributors</div>
+  </div>`;
+  document.body.appendChild(r);
+  r.querySelector("#plClose").onclick=plClose;
+  const q=r.querySelector("#plQ"); q.oninput=()=>{ PL.q=q.value; plRefreshUi(); };
+  r.querySelector("#plNear").onclick=plNearBtn;
+  const mb=r.querySelector("#plManual"); if(mb) mb.onclick=()=>{ state.newStoreMode=true; state.sf.store=""; state.sf.storeId=""; plClose(); render(); };
+  const nb=r.querySelector("#plNone"); if(nb) nb.onclick=()=>{ state.sf.store=""; state.sf.storeId=""; plClose(); render(); };
+  plRefreshUi();
+  plEnsure(false);
+}
+function plClose(){ PL.open=false; const r=document.getElementById("plRoot"); if(r) r.remove(); }
+function plNearBtn(){
+  if(!navigator.geolocation){ PL.geoMsg="この端末では位置情報を使えません。店名の検索か手入力でどうぞ。"; plRefreshUi(); return; }
+  PL.geoMsg="位置情報を確認しています…"; plRefreshUi();
+  navigator.geolocation.getCurrentPosition(
+    p=>{ PL.near={lat:p.coords.latitude,lon:p.coords.longitude}; PL.geoMsg=""; plRefreshUi(); },
+    ()=>{ PL.near=null; PL.geoMsg="位置情報を使えませんでした。店名の検索か手入力でどうぞ。"; plRefreshUi(); },
+    {enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+}
+function plRefreshUi(){
+  const r=document.getElementById("plRoot"); if(!r || !PL.open) return;
+  const stat=r.querySelector("#plStat"), res=r.querySelector("#plRes"), fav=r.querySelector("#plFav");
+  const parts=[];
+  if(PL.geoMsg) parts.push(PL.geoMsg);
+  if(PL.busy && !PL.shops) parts.push("店舗データを読み込み中…");
+  else if(PL.fail && !PL.shops) parts.push("店舗データを取得できませんでした。よく行く店・手入力で記録できます。");
+  stat.textContent=parts.join(" ");
+  const q=plNorm(PL.q); const rows=[]; PL.rows=[];
+  const merge=PL.mode==="merge";
+  if(q && !merge){
+    state.stores.forEach(st=>{ if(st.name && plNorm(st.name).indexOf(q)>=0) PL.rows.push({k:"reg",name:st.name,id:st.plensId||""}); });
+  }
+  let more=0;
+  if(PL.shops && (q || PL.near)){
+    let hit=[]; for(let i=0;i<PL.shops.length;i++){ const s=PL.shops[i]; if(PL.closed.has(s[0])) continue; if(q && PL.idx[i].indexOf(q)<0) continue; hit.push(i); }
+    if(PL.near){ hit=hit.map(i=>({i,d:plDist(PL.near.lat,PL.near.lon,PL.shops[i][4],PL.shops[i][5])})).sort((a,b)=>a.d-b.d); }
+    else hit=hit.map(i=>({i,d:null,p:PL.idx[i].indexOf(q)===0?0:1})).sort((a,b)=>a.p-b.p || PL.shops[a.i][1].length-PL.shops[b.i][1].length);
+    more=Math.max(0,hit.length-30);
+    hit.slice(0,30).forEach(h=>PL.rows.push({k:"shop",s:PL.shops[h.i],d:h.d}));
+  }
+  let h="";
+  PL.rows.forEach((x,i)=>{
+    if(x.k==="reg") h+=`<button type="button" class="plrow" data-pr="${i}"><b>${escHtml(x.name)}</b><small>登録済み</small></button>`;
+    else h+=`<button type="button" class="plrow" data-pr="${i}"><b>${escHtml(x.s[1])}</b><small>${escHtml(x.s[3])}${x.d!=null?" ・ "+plDistLabel(x.d):""}</small></button>`;
+  });
+  if(!PL.rows.length && PL.shops && (q||PL.near)) h=`<div class="plsub">見つかりませんでした。手入力か、P-Lensへの報告をどうぞ。</div>`;
+  else if(!PL.rows.length && !q && !PL.near && !merge) h="";
+  else if(!PL.rows.length && !q && !PL.near) h=`<div class="plsub">店名を入力するか、「近くの店を探す」を押してください。</div>`;
+  if(more>0) h+=`<div class="plsub">ほか${more}件(店名をもう少し入力すると絞れます)</div>`;
+  res.innerHTML=h;
+  res.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>plPickRow(PL.rows[Number(b.dataset.pr)]));
+  if(fav){
+    PL.favs=plFavs();
+    fav.innerHTML=PL.favs.length ? `<div class="plh">よく行く店</div>`+PL.favs.map((f,i)=>`<button type="button" class="plrow" data-pf="${i}"><b>${escHtml(f.name)}</b><small>${f.n?f.n+"回":""}</small></button>`).join("") : "";
+    fav.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{ const f=PL.favs[Number(b.dataset.pf)]; plSet(f.name,f.id); });
+  }
+}
+function plSet(name,id){ state.sf.store=name; state.sf.storeId=id||""; state.newStoreMode=false; plClose(); render(); }
+function plPickRow(x){
+  if(!x) return;
+  if(PL.mode==="merge"){
+    if(x.k!=="shop") return;
+    const from=PL.from, to=x.s[1];
+    if(!from || from===to){ plClose(); return; }
+    if(!confirm("「"+from+"」を、P-Lensの「"+to+"」(" + (x.s[3]||"") + ")に紐付けますか?\n\n・過去の記録の店名は書き換えません\n・店舗別の集計で1つにまとまります\n・あとから解除できます")) return;
+    const al=Object.assign({},(state.settings&&state.settings.storeAlias)||{}); al[from]={id:x.s[0],name:to};
+    state.settings=Object.assign({},state.settings,{storeAlias:al}); saveSettings();
+    state.plMsg="「"+from+"」を「"+to+"」に紐付けました。"; plClose(); render(); return;
+  }
+  if(x.k==="reg") return plSet(x.name,x.id);
+  let name=x.s[1]; const ex=state.stores.find(st=>st.name===name);
+  if(ex && ex.plensId && ex.plensId!==x.s[0]) name=name+"("+(x.s[3]||"別店")+")";
+  plSet(name,x.s[0]);
+}
+function plensFoldHtml(){
+  const open=!!state.homeFold["plens"]; const at=state.settings&&state.settings.plensAt;
+  const al=(state.settings&&state.settings.storeAlias)||{}; const alKeys=Object.keys(al);
+  const manual=state.stores.filter(st=>st.name && !st.plensId && !al[st.name]);
+  return `
+      <div class="foldrow ${open?"open":""}" data-ftoggle="plens"><span>店舗データ(P-Lens)</span><span class="chev">›</span></div>
+      ${open ? `<div class="foldbody">
+      <div class="muted" style="font-size:0.72rem;line-height:1.7">店舗データ:© P-Lens contributors, © OpenStreetMap contributors(Open Database License)<br>収支データは外部に送信しません。店舗データを受け取るだけです。</div>
+      <div style="font-size:0.74rem;margin-top:8px">最終更新:${at?escHtml(new Date(at).toLocaleDateString("ja-JP")):"まだ取得していません(店舗選択画面を開くと取得します)"}</div>
+      <button class="btn full" id="plUpdate" style="margin-top:8px">店舗データを更新</button>
+      <div class="plh" style="margin-top:16px">店名の統合(任意)</div>
+      <div class="muted" style="font-size:0.7rem;line-height:1.7;margin-bottom:6px">手入力の店名をP-Lensの店舗に紐付けると、店舗別の集計で1つにまとまります。過去の記録は書き換えません。</div>
+      ${manual.length ? `<div style="display:flex;gap:6px"><select class="inp" id="plMergeSel" style="flex:1;margin:0">${manual.map(st=>`<option value="${escHtml(st.name)}">${escHtml(st.name)}</option>`).join("")}</select><button class="btn" id="plMergeBtn" style="white-space:nowrap">紐付ける</button></div>` : `<div class="muted" style="font-size:0.72rem">紐付けできる手入力の店名はありません。</div>`}
+      ${alKeys.length ? `<div class="plh">紐付け済み</div>`+alKeys.map(k=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.76rem;margin-bottom:6px"><span>${escHtml(k)} → ${escHtml(al[k].name)}</span><button class="btn ghost" data-plundo="${escHtml(k)}" style="padding:4px 10px;font-size:0.7rem">解除</button></div>`).join("") : ""}
+      ${state.plMsg ? `<div style="margin-top:8px;font-size:0.76rem;color:var(--accent)">${escHtml(state.plMsg)}</div>` : ""}
+      </div>` : ""}`;
+}
+
+function storeCodeText(){
+  const clean=s=>String(s==null?"":s).replace(/\r\n|\r|\n|\|/g,"｜");
+  return (state.stores||[]).filter(st=>st && String(st.name||"").length>0).map(st=>{
+    const balls=Number(st.ballsPer1000)>0?Number(st.ballsPer1000):250;
+    const rate=Number(st.exchangeRate)>0?Number(st.exchangeRate):4;
+    return "PTS1:"+clean(st.name)+"|"+balls+"|"+rate+"|"+(st.isEqual?1:0);
+  }).join("\n");
 }
 
 function sfInvestmentYen(){
@@ -1462,7 +1669,7 @@ function doModelCodeAdd(){
 }
 function doImport(){
   if(MODEL_CODE_RE.test(String(state.importText||""))) return doImportModels(String(state.importText));
-  if(IMPORT_MODEL_ONLY){ state.importMsg="機種コードだけを受け取れます。「KN2:」または「KNAV-M1:」で始まるコードを貼り付けてください。"; render(); return; }
+  if(IMPORT_MODEL_ONLY && !/"type"\s*:\s*"pachitaro-sessions"/.test(String(state.importText||""))){ state.importMsg="機種コード(「KN2:」「KNAV-M1:」で始まるもの)か、連携コード(記録)を貼り付けてください。"; render(); return; }
   let obj;
   const fail=()=>{ state.importMsg="連携コードの形式が違うようです(バックアップコードは下の「復元」へ)"; render(); };
   try{ obj = JSON.parse(state.importText.trim()); }catch(e){ return fail(); }
@@ -1736,7 +1943,7 @@ function reportCalc(R, prior){
   let mip=null; R.forEach(s=>{ const pv=s.payout||0; if(pv>0 && (!mip || pv>mip.payout)) mip={payout:pv, profit:s.profit||0, name:s.modelName||"(機種未設定)", date:s.date}; });
   o.mip=mip;
   o.buddy = mk.length ? {name:mk[0], n:mc[mk[0]].n} : null;
-  const sc={}; R.forEach(s=>{ if(s.store){ sc[s.store]=(sc[s.store]||0)+1; } });
+  const sc={}; R.forEach(s=>{ if(s.store){ const n=aliasOf(s.store); sc[n]=(sc[n]||0)+1; } });
   const sk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]); o.topStore = sk.length ? {name:sk[0], n:sc[sk[0]]} : null;
   const seenBefore=new Set(prior.map(s=>s.modelName||"(未設定)"));
   o.newModels=mk.filter(n=>n!=="(未設定)" && !seenBefore.has(n));
@@ -2401,11 +2608,7 @@ function renderSessions(){
             <button class="btn icon" id="sf_store_back">一覧</button>
           </div>
         ` : `
-          <select class="inp" id="sf_store">
-            <option value="">(店舗なし)</option>
-            ${state.stores.map(st=>`<option value="${st.name}" ${sf.store===st.name?"selected":""}>${st.name}</option>`).join("")}
-            <option value="__new__">+ 新しい店舗を追加</option>
-          </select>
+          <button type="button" class="inp" id="sf_store_btn" style="display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer"><span>${sf.store?escHtml(sf.store):"(店舗なし)"}</span><span class="muted" style="font-size:0.72rem">選ぶ ›</span></button>
         `}
       </div>
       <div class="field"><span class="field-label">機種</span>
@@ -3065,6 +3268,19 @@ function wireEvents(){
     const bt=document.getElementById("backupToggle"); if(bt) bt.onclick=()=>{ state.backupShow=!state.backupShow; render(); };
     if(state.backupShow && document.getElementById("backupText")) ensureBackup();
     const bfb=document.getElementById("backupFileBtn"); if(bfb) bfb.onclick=()=>{ state.backupMsg=""; saveBackupFile(); };
+    const plU=document.getElementById("plUpdate"); if(plU) plU.onclick=async()=>{ state.plMsg="更新中…"; render(); const ok=await plEnsure(true); state.plMsg=ok?"更新しました("+(PL.shops?PL.shops.length:0)+"店)":"更新できませんでした。通信を確認してもう一度お試しください。"; render(); };
+    const plM=document.getElementById("plMergeBtn"); if(plM) plM.onclick=()=>{ const sel=document.getElementById("plMergeSel"); if(sel&&sel.value){ state.plMsg=""; plOpen("merge",sel.value); } };
+    document.querySelectorAll("[data-plundo]").forEach(b=>b.onclick=()=>{ const k=b.dataset.plundo; if(!confirm("「"+k+"」の紐付けを解除しますか?")) return; const al=Object.assign({},(state.settings&&state.settings.storeAlias)||{}); delete al[k]; state.settings=Object.assign({},state.settings,{storeAlias:al}); saveSettings(); state.plMsg="紐付けを解除しました。"; render(); });
+    const scTa=document.getElementById("storeCodeText"); if(scTa) scTa.onclick=()=>{ scTa.focus(); scTa.select(); };
+    const scBtn=document.getElementById("storeCodeCopy"); if(scBtn) scBtn.onclick=async()=>{
+      const ta=document.getElementById("storeCodeText"), msg=document.getElementById("storeCodeMsg"); if(!ta) return;
+      const fallback=()=>{ ta.focus(); ta.select(); try{ ta.setSelectionRange(0,ta.value.length); }catch(e){} if(msg) msg.textContent="自動でコピーできませんでした。全選択したので、コピーしてください。"; };
+      try{
+        if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
+        await navigator.clipboard.writeText(ta.value);
+        if(msg) msg.textContent="コピーしました("+ta.value.split("\n").length+"店舗)";
+      }catch(e){ fallback(); }
+    };
     const rfl=document.getElementById("restoreFile"); if(rfl) rfl.onchange=e=>{ const fl=e.target.files&&e.target.files[0]; e.target.value=""; onRestoreFile(fl); };
     const bx=document.getElementById("backupText"); if(bx) bx.onclick=()=>{ bx.select(); };
     const rt=document.getElementById("restoreText"); if(rt) rt.oninput=e=>{ state.restoreText=e.target.value; state.restoreStage=0; state.restoreMsg=""; };
@@ -3124,7 +3340,8 @@ function wireEvents(){
       else { state.sf.store=e.target.value; if(state.sf.kind==="slot") render(); }
     };
     const storeNew=document.getElementById("sf_store_new");
-    if(storeNew) storeNew.oninput=e=>state.sf.store=e.target.value;
+    if(storeNew) storeNew.oninput=e=>{ state.sf.store=e.target.value; state.sf.storeId=""; };
+    const sfb=document.getElementById("sf_store_btn"); if(sfb) sfb.onclick=()=>plOpen("form");
     const storeBack=document.getElementById("sf_store_back");
     if(storeBack) storeBack.onclick=()=>{ state.newStoreMode=false; render(); };
     const modelSel=document.getElementById("sf_model");
@@ -3279,6 +3496,7 @@ function shiftMonth(delta){
 function resetSessionForm(){
   state.editingSessionId=null; state.sfNote="";
   state.sf={effects:[],date:new Date().toISOString().slice(0,10),store:"",modelId:"",modelName:"",cash:"",stock:"",win:"",rotStart:"",rotEnd:"",rotations:"",payoutBalls:"",hitCount:"",kakuhenCount:"",renchanCount:"",jitanCount:"",chargeCount:"",cashAsStock:false,kind:"pachi",medalIn:"",medalOut:"",games:"",bigCount:"",regCount:"",aim:"",estSetting:"",expectedManual:"",memo:"",payoutYen:"",workH:"",workM:"",maxRenchan:"",cut:true};
+  { const L=lastStoreOf(); if(L){ state.sf.store=L.store; state.sf.storeId=L.storeId; } }
   state.newStoreMode=false;
   state.showSessionForm=false;
 }
@@ -3296,7 +3514,9 @@ function saveSessionForm(cont){
   if(simple && sf.payoutYen==="" && !(Number(sf.payoutBalls)>0) && !(Number(sf.medalOut)>0)) sf.payoutYen="0";
   const trimmed=(sf.store||"").trim();
   if(trimmed && !state.stores.some(st=>st.name===trimmed)){
-    state.stores=[...state.stores, {id:"st_"+Date.now(), name:trimmed, isEqual:true, exchangeRate:4, slotRate:20, slotLend:50, ballsPer1000:250, stockBalance:0}];
+    state.stores=[...state.stores, Object.assign({id:"st_"+Date.now(), name:trimmed, isEqual:true, exchangeRate:4, slotRate:20, slotLend:50, ballsPer1000:250, stockBalance:0}, sf.storeId?{plensId:sf.storeId}:{})];
+  } else if(trimmed && sf.storeId){
+    state.stores=state.stores.map(st=>(st.name===trimmed && !st.plensId)?Object.assign({},st,{plensId:sf.storeId}):st);
   }
   const data = kind==="slot" ? {
     kind:"slot",
@@ -3314,6 +3534,8 @@ function saveSessionForm(cont){
     hitCount:(Number(sf.hitCount)||0)+(Number(sf.renchanCount)||0), kakuhenCount:Number(sf.kakuhenCount)||0, renchanCount:Number(sf.renchanCount)||0, jitanCount:Number(sf.jitanCount)||0, chargeCount:Number(sf.chargeCount)||0,
   };
   data.memo=(sf.memo||"").trim();
+  if(sf.storeId && trimmed) data.storeId=String(sf.storeId);
+  else if(state.editingSessionId){ const o0=state.sessions.find(x=>x.id===state.editingSessionId); if(o0 && o0.storeId) data.storeId=null; }
   data.cut=(showF("hamari")||state.editingSessionId)?!!sf.cut:false;
   if(Array.isArray(sf.effects) && sf.effects.length>0) data.effects=sf.effects.map(e=>({n:e.n,r:e.r==='hit'?'hit':'miss',p:!!e.p})); else if(state.editingSessionId) data.effects=[];
   if(sf.payoutYen!=="") data.payoutYen=Number(sf.payoutYen)||0;
@@ -3335,7 +3557,7 @@ function saveSessionForm(cont){
     next = [...state.sessions, Object.assign({id:Date.now().toString()}, data)];
   }
   saveStores(state.stores);
-  const carry = (cont===true && !state.editingSessionId) ? {kind:sf.kind, date:sf.date, store:(sf.store||"").trim(), modelId:sf.modelId, modelName:sf.modelName, cut:sf.cut} : null;
+  const carry = (cont===true && !state.editingSessionId) ? {kind:sf.kind, date:sf.date, store:(sf.store||"").trim(), storeId:sf.storeId||"", modelId:sf.modelId, modelName:sf.modelName, cut:sf.cut} : null;
   resetSessionForm();
   if(carry){ Object.assign(state.sf, carry); state.showSessionForm=true; state.sfNote="1件保存しました。続けて入力できます。"; try{ window.scrollTo(0,0); }catch(e){} }
   saveSessions(next);
@@ -3345,7 +3567,7 @@ function startEditSession(id){
   if(!s) return;
   state.editingSessionId=id;
   state.sf={
-    date:s.date, store:s.store||"", modelId:s.modelId||"", modelName: s.modelId? "": (s.modelName||""),
+    date:s.date, store:s.store||"", storeId:s.storeId||"", modelId:s.modelId||"", modelName: s.modelId? "": (s.modelName||""),
     cash:s.cash?String(s.cash):"", stock:s.stock?String(s.stock):"", win:s.win?String(s.win):"",
     rotStart:s.rotStart!=null?String(s.rotStart):"", rotEnd:s.rotEnd!=null?String(s.rotEnd):"",
     rotations:s.rotations?String(s.rotations):"", payoutBalls:s.payoutBalls?String(s.payoutBalls):"", cut:!!s.cut,
