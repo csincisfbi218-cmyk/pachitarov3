@@ -1245,13 +1245,13 @@ function plParse(tx){
     if(!o || typeof o!=="object") return;
     if(typeof o.id!=="string" || !o.id || typeof o.name!=="string" || !o.name) return;
     if(!plNumOk(o.lat) || !plNumOk(o.lon)) return;
-    out.push([o.id,o.name,typeof o.reading==="string"?o.reading:"",typeof o.prefecture==="string"?o.prefecture:"",Number(o.lat),Number(o.lon)]);
+    out.push([o.id,o.name,typeof o.reading==="string"?o.reading:"",typeof o.prefecture==="string"?o.prefecture:"",Number(o.lat),Number(o.lon),typeof o.address==="string"?o.address:""]);
   });
   return out;
 }
 function plClosedIds(tx){ const ids=[]; String(tx).split("\n").forEach(ln=>{ const s=ln.trim(); if(!s) return; try{ const o=JSON.parse(s); if(o && typeof o.id==="string" && o.id) ids.push(o.id); }catch(e){} }); return ids; }
 function plNorm(s){ return String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・\-ー]/g,""); }
-function plIndex(){ PL.idx=(PL.shops||[]).map(s=>plNorm(s[1])+"\u0001"+plNorm(s[2])); }
+function plIndex(){ PL.idx=(PL.shops||[]).map(s=>plNorm(s[1])+"\u0001"+plNorm(s[2])); PL.idx2=(PL.shops||[]).map(s=>plNorm(s[1])+"\u0001"+plNorm(s[2])+"\u0001"+plNorm(s[3])+"\u0001"+plNorm(s[6])); }
 // 取得。force=true で更新確認を飛ばして取り直す。戻り値は取得に成功したか
 async function plEnsure(force){
   if(PL.busy) return false;
@@ -1260,7 +1260,7 @@ async function plEnsure(force){
   try{
     if(!PL.shops){
       const c=await plGet("shops");
-      if(c && Array.isArray(c.list) && c.list.length){ PL.shops=c.list; PL.at=c.at||0; plIndex(); }
+      if(c && Array.isArray(c.list) && c.list.length){ PL.shops=c.list; PL.at=(c.v>=2)?(c.at||0):0; plIndex(); }
       const cl=await plGet("closed"); if(cl && Array.isArray(cl.ids)) PL.closed=new Set(cl.ids);
       plRefreshUi();
     }
@@ -1271,7 +1271,7 @@ async function plEnsure(force){
       const list=tx?plParse(tx):[];
       if(list.length){
         PL.shops=list; PL.at=Date.now(); plIndex(); ok=true;
-        await plPut("shops",{list:list,at:PL.at});
+        await plPut("shops",{list:list,at:PL.at,v:2});
         const ctx=await plFetchText(PL_CLOSED_URLS);
         if(ctx){ const ids=plClosedIds(ctx); PL.closed=new Set(ids); await plPut("closed",{ids:ids,at:PL.at}); }
         state.settings=Object.assign({},state.settings,{plensAt:new Date(PL.at).toISOString()}); saveSettings();
@@ -1301,7 +1301,7 @@ function plOpen(mode,from){
   r.innerHTML=`<div style="max-width:560px;margin:0 auto">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:1rem">${merge?"統合先のお店を選ぶ":"店舗を選ぶ"}</b><button type="button" class="btn ghost" id="plClose" style="padding:6px 14px">✕ 閉じる</button></div>
     ${merge?`<div class="plsub" style="margin-bottom:8px">「${escHtml(PL.from)}」を紐付けるP-Lensの店舗を探してください。</div>`:""}
-    <input class="inp" id="plQ" type="search" placeholder="店名・読みで検索" autocomplete="off">
+    <input class="inp" id="plQ" type="search" placeholder="店名・地名で検索(例:マルハン 長野)" autocomplete="off">
     <button type="button" class="btn ghost full" id="plNear" style="margin-top:8px">📍 近くの店を探す</button>
     <div class="plsub" style="margin-top:4px">位置情報は近い店を並べるためだけに使い、保存・送信しません</div>
     <div id="plStat" class="plsub" style="margin-top:8px"></div>
@@ -1338,16 +1338,18 @@ function plRefreshUi(){
   if(PL.busy && !PL.shops) parts.push("店舗データを読み込み中…");
   else if(PL.fail && !PL.shops) parts.push("店舗データを取得できませんでした。よく行く店・手入力で記録できます。");
   stat.textContent=parts.join(" ");
-  const q=plNorm(PL.q); const rows=[]; PL.rows=[];
+  const toks=String(PL.q||"").split(/[\s\u3000]+/).map(plNorm).filter(Boolean);
+  const multi=toks.length>1;
+  const q=multi?toks.join(""):plNorm(PL.q); const rows=[]; PL.rows=[];
   const merge=PL.mode==="merge";
   if(q && !merge){
-    state.stores.forEach(st=>{ if(st.name && plNorm(st.name).indexOf(q)>=0) PL.rows.push({k:"reg",name:st.name,id:st.plensId||""}); });
+    state.stores.forEach(st=>{ if(st.name && (multi?toks.every(t=>plNorm(st.name).indexOf(t)>=0):plNorm(st.name).indexOf(q)>=0)) PL.rows.push({k:"reg",name:st.name,id:st.plensId||""}); });
   }
   let more=0;
   if(PL.shops && (q || PL.near)){
-    let hit=[]; for(let i=0;i<PL.shops.length;i++){ const s=PL.shops[i]; if(PL.closed.has(s[0])) continue; if(q && PL.idx[i].indexOf(q)<0) continue; hit.push(i); }
+    let hit=[]; for(let i=0;i<PL.shops.length;i++){ const s=PL.shops[i]; if(PL.closed.has(s[0])) continue; if(multi){ const ix=PL.idx2[i]||PL.idx[i]; if(!toks.every(t=>ix.indexOf(t)>=0)) continue; } else if(q && PL.idx[i].indexOf(q)<0) continue; hit.push(i); }
     if(PL.near){ hit=hit.map(i=>({i,d:plDist(PL.near.lat,PL.near.lon,PL.shops[i][4],PL.shops[i][5])})).sort((a,b)=>a.d-b.d); }
-    else hit=hit.map(i=>({i,d:null,p:PL.idx[i].indexOf(q)===0?0:1})).sort((a,b)=>a.p-b.p || PL.shops[a.i][1].length-PL.shops[b.i][1].length);
+    else hit=hit.map(i=>({i,d:null,p:PL.idx[i].indexOf(multi?toks[0]:q)===0?0:1})).sort((a,b)=>a.p-b.p || PL.shops[a.i][1].length-PL.shops[b.i][1].length);
     more=Math.max(0,hit.length-30);
     hit.slice(0,30).forEach(h=>PL.rows.push({k:"shop",s:PL.shops[h.i],d:h.d}));
   }
