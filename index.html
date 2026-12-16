@@ -1513,6 +1513,8 @@ function doImport(){
         specialDay:(r.specialDay===true||r.specialDay==="true"), dayFlags:(Array.isArray(r.dayFlags)?r.dayFlags.map(x=>String(x==null?"":x).trim()).filter(x=>x):[])
       });
     }
+    rec.cut = (r.cut===true || r.cut==="true");
+    if(kind==="pachi") rec.expectedManual = nul(r.expectedManual);
     if(kind==="pachi"){
       if(r.stageIn!=null && r.stageIn!=="" && isFinite(Number(r.stageIn))) rec.stageIn=Math.max(0,Number(r.stageIn));
       if(r.stageRot!=null && r.stageRot!=="" && isFinite(Number(r.stageRot))) rec.stageRot=Math.max(0,Number(r.stageRot));
