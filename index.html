@@ -431,6 +431,13 @@ async function initStorage(){
       if(m && m.data && m.data.list){ state.models = m.data.list; dbLoadedOk = true; }
       if(s && s.data && s.data.list){ state.sessions = s.data.list; dbLoadedOk = true; }
       if(st && st.data && st.data.list){ state.stores = normalizeStores(st.data.list); dbLoadedOk = true; }
+      const se = await col.doc("settings").get().catch(()=>null);
+      if(se && se.data && Array.isArray(se.data.list) && se.data.list[0] && typeof se.data.list[0]==="object"){ state.settings = se.data.list[0]; }
+      const cr = await col.doc("carry").get().catch(()=>null);
+      if(cr && cr.data && Array.isArray(cr.data.list) && cr.data.list[0]){
+        state.carry = cr.data.list[0];
+        state.carryForm = {investment:String(state.carry.investment||""), payout:String(state.carry.payout||""), days:String(state.carry.days||""), winRate:String(state.carry.winRate||"")};
+      }
     }catch(e){}
   }
 
@@ -447,7 +454,7 @@ async function initStorage(){
   const lsSettings = lsGet("settings");
   if((!state.settings || Object.keys(state.settings).length===0) && Array.isArray(lsSettings) && lsSettings[0] && typeof lsSettings[0]==="object") state.settings = lsSettings[0];
   const lsCarry = lsGet("carry");
-  if(Array.isArray(lsCarry) && lsCarry[0]){
+  if(!state.carry && Array.isArray(lsCarry) && lsCarry[0]){
     state.carry = lsCarry[0];
     state.carryForm = {investment:String(lsCarry[0].investment||""), payout:String(lsCarry[0].payout||""), days:String(lsCarry[0].days||""), winRate:String(lsCarry[0].winRate||"")};
   }
@@ -2337,7 +2344,7 @@ function renderChart(data, expanded){
 }
 
 // ---------- スクショモード(カレンダーの表示だけを整える。データ・計算は変えない) ----------
-const SHOT_DEF={hide:false,exp:false,hm:false,top:false,d1:true,d2:true,d3:true,d4:true,hs:false};
+const SHOT_DEF={hide:false,exp:false,hm:false,top:false,d1:true,d2:true,d3:true,d4:true,hs:false,ec:false,hc:false,mx:false};
 function shotSet(){ const s=(state.settings&&state.settings.shot)||{}; return Object.assign({},SHOT_DEF,s); }
 function shotToggle(k){ const cur=shotSet(); cur[k]=!cur[k]; state.settings=Object.assign({},state.settings,{shot:cur}); saveSettings(); }
 let shotTimer=null, shotBarOn=false;
@@ -2355,8 +2362,14 @@ function shotData(){
   const L=hk==="all"?all:all.filter(s=>kindOf(s)===hk);
   const dt=dayTotalsMap(L);
   const N=new Date(y,m+1,0).getDate();
-  let mp=0,me=0,days=0,wins=0; const dayP={};
-  Object.entries(dt).forEach(([d,v])=>{ if(d.slice(0,7)===key){ mp+=v.profit; me+=v.expected; days++; if(v.profit>0) wins++; dayP[Number(d.slice(8,10))]=v.profit; } });
+  let mp=0,me=0,days=0,wins=0; const dayP={}, dayE={};
+  Object.entries(dt).forEach(([d,v])=>{ if(d.slice(0,7)===key){ mp+=v.profit; me+=v.expected; days++; if(v.profit>0) wins++; dayP[Number(d.slice(8,10))]=v.profit; dayE[Number(d.slice(8,10))]=v.expected; } });
+  let maxPay=0; L.forEach(s=>{ if(String(s.date||"").slice(0,7)===key && (s.payout||0)>maxPay) maxPay=s.payout; });
+  let curH=0, curHS=0, hasSlotAll=false;
+  [...L].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+    if(kindOf(s)==="pachi"){ const hit=(s.hitCount||0)>0; if(s.cut){ curH+=(s.rotations||0); if(hit) curH=0; } else if(hit) curH=0; else curH+=(s.rotations||0); }
+    else { hasSlotAll=true; const g=(s.games||0), hit=((s.bigCount||0)+(s.regCount||0))>0; if(s.cut){ curHS+=g; if(hit) curHS=0; } else if(hit) curHS=0; else curHS+=g; }
+  });
   let hMax=0, mrun=0, renMax=0;
   [...L].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
     if(kindOf(s)!=="pachi") return;
@@ -2381,12 +2394,13 @@ function shotData(){
   const now=new Date(), cy=now.getFullYear(), cm=now.getMonth();
   let drawN=(y===cy&&m===cm)?now.getDate():((y*12+m)>(cy*12+cm)?0:N);
   const lastRec=Math.max(0,...Object.keys(dayP).map(Number)); drawN=Math.max(drawN,lastRec);
-  const cum=[]; let c=0; for(let d=1; d<=drawN; d++){ c+=dayP[d]||0; cum.push(c); }
-  return {y,m,N,hk,mp,me,days,wins,lose:days-wins,hMax,renMax,hMaxS,hasSlot,top,dayP,cum};
+  const cum=[], cumE=[]; let c=0, ce=0; for(let d=1; d<=drawN; d++){ c+=dayP[d]||0; cum.push(c); ce+=dayE[d]||0; cumE.push(ce); }
+  return {y,m,N,hk,mp,me,days,wins,lose:days-wins,hMax,renMax,hMaxS,hasSlot,top,dayP,cum,cumE,maxPay,curH,curHS,hasSlotAll};
 }
 function shotChartSvg(cum,N,w,h,hide,opt){
   const padL=hide?6:38, padR=8, padT=9, padB=17, iw=w-padL-padR, ih=h-padT-padB;
-  const rawMx=Math.max(0,...cum), rawMn=Math.min(0,...cum);
+  const ex=(opt&&opt.exp&&opt.exp.length)?opt.exp:null;
+  const rawMx=Math.max(0,...cum,...(ex||[])), rawMn=Math.min(0,...cum,...(ex||[]));
   let mx=rawMx, mn=rawMn;
   if(mx===mn){ mx=1000; mn=-1000; } else { const sp=(mx-mn)*0.08; mx+=sp; mn-=sp; }
   const X=d=>padL+(N>1?(d-1)/(N-1)*iw:iw/2), Y=v=>padT+(mx-v)/(mx-mn)*ih;
@@ -2402,8 +2416,10 @@ function shotChartSvg(cum,N,w,h,hide,opt){
       s+=`<text x="${padL-4}" y="${(yy+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#A9B5CC" style="${F}">${t}</text>`;
     });
   }
+  if(ex && ex.length>=2){ s+=`<path d="${ex.map((v,i)=>(i?"L":"M")+X(i+1).toFixed(1)+" "+Y(v).toFixed(1)).join(" ")}" fill="none" stroke="#F5C451" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>`; }
   if(cum.length>=2){ s+=`<path d="${cum.map((v,i)=>(i?"L":"M")+X(i+1).toFixed(1)+" "+Y(v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; }
   if(cum.length>=1){ s+=`<circle cx="${X(cum.length).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="2.8" fill="${col}"/>`; }
+  if(ex){ const lx=padL+6; s+=`<line x1="${lx}" y1="8" x2="${lx+14}" y2="8" stroke="${col}" stroke-width="2"/><text x="${lx+18}" y="11" font-size="9" fill="#A9B5CC" style="${F}">収支</text><line x1="${lx+46}" y1="8" x2="${lx+60}" y2="8" stroke="#F5C451" stroke-width="1.8" stroke-dasharray="4 3"/><text x="${lx+64}" y="11" font-size="9" fill="#A9B5CC" style="${F}">期待値</text>`; }
   const xs=(opt&&opt.xs)||(()=>{ const a=[1,5,10,15,20,25]; if(N-25>=4) a.push(N); return a; })();
   xs.forEach(d=>{ if(d<=N) s+=`<text x="${X(d).toFixed(1)}" y="${h-3}" text-anchor="middle" font-size="10" fill="#A9B5CC" style="${F}">${opt&&opt.lab?opt.lab(d):d}</text>`; });
   return s+`</svg>`;
@@ -2521,14 +2537,24 @@ function shotHtml(){
     if(D.hk!=="pachi" && D.hasSlot) parts.push(`${D.hk==="all"?"スロ ":""}${D.hMaxS>0?D.hMaxS.toLocaleString("ja-JP")+"G":"-"}`);
     ex.push(`<div class="shotbox"><div class="shotcap">${D.hk==="slot"?"今月の最大ハマり":"今月の最大ハマり・最大連チャン"}</div><div class="shotval orb" style="white-space:normal;line-height:18px">${parts.join(" ・ ")}</div></div>`);
   }
+  if(S.hc && showF("hamari") && (D.hk!=="slot" || D.hasSlotAll)){
+    const hp=[];
+    if(D.hk!=="slot") hp.push(`${D.curH.toLocaleString("ja-JP")}回転`);
+    if(D.hk!=="pachi" && D.hasSlotAll) hp.push(`${D.hk==="all"?"スロ ":""}${D.curHS.toLocaleString("ja-JP")}G`);
+    ex.push(`<div class="shotbox"><div class="shotcap">現在のハマり</div><div class="shotval orb" style="white-space:normal;line-height:18px">${hp.join(" ・ ")}</div></div>`);
+  }
+  if(S.mx && !hide) ex.push(`<div class="shotbox"><div class="shotcap">今月の最高出玉</div><div class="shotval orb">${D.maxPay>0?"¥"+Math.round(D.maxPay).toLocaleString("ja-JP"):"-"}</div></div>`);
   if(S.top) ex.push(`<div class="shotbox"><div class="shotcap">今月よく打った機種(上位3つ)</div>${D.top.length?D.top.map((t,i)=>`<div class="shotmd"><span>${i+1}. ${escHtml(t.name)}</span><span class="orb">${t.n}回</span></div>`).join(""):`<div class="shotmd"><span>-</span></div>`}</div>`);
   const tg=(k,label)=>`<button data-shot="${k}" class="${S[k]?"on":""}">${label}</button>`;
   const panel=state.shotPanel?`<div class="shotpanel" id="shotPanel">
     ${tg("hide","金額を隠す")}
     ${showF("ev")?tg("exp","期待収支"):""}
     ${showF("hamari")?tg("hm","今月の最大ハマり・最大連チャン"):""}
+    ${showF("ev")?tg("ec","グラフに期待値推移を重ねる"):""}
+    ${showF("hamari")?tg("hc","現在のハマり"):""}
+    ${tg("mx","今月の最高出玉(1実戦の最高回収額)")}
     ${tg("top","今月よく打った機種(上位3つ)")}
-    ${(S.hide&&S.exp&&showF("ev"))?`<div class="shotnote">金額を隠している間は、期待収支は表示されません。</div>`:""}
+    ${(S.hide&&(S.exp||S.mx))?`<div class="shotnote">金額を隠している間は、期待収支と最高出玉は表示されません。</div>`:""}
     <button class="shotclose" id="shotClose">閉じる</button>
   </div>`:"";
   return `
@@ -2540,7 +2566,7 @@ function shotHtml(){
         <div class="shotbig" style="color:${col}">${big}</div>
         <div class="shotsub">勝率 ${wr} ・ 稼働 ${D.days}日</div>
       </div>
-      <div>${shotChartSvg(D.cum,D.N,w,110,hide)}</div>
+      <div>${shotChartSvg(D.cum,D.N,w,ex.length>=4?92:110,hide,(S.ec&&showF("ev"))?{exp:D.cumE}:null)}</div>
       <div class="shotcal">${["日","月","火","水","木","金","土"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
       ${ex.length?`<div class="shotx">${ex.join("")}</div>`:""}
       <div class="shotlogo">サラリーマン<span class="gold">パチ太郎</span></div>
@@ -3698,6 +3724,7 @@ initStorage();
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
 }
+
 
 </script>
 </body>
